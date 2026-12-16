@@ -142,6 +142,16 @@ nav{display:flex;align-items:center;gap:16px;min-height:68px;padding-inline:max(
 .mwin{text-align:center}.mst{font-size:96px;display:block;animation:mpop .6s}
 .mwin p{font:600 24px "Baloo 2",sans-serif}.mwb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .stk p{margin-top:20px;font-weight:600}.stk div{display:flex;flex-wrap:wrap;gap:4px;font-size:32px;margin-top:4px}
+.fam .act{grid-column:1/-1}
+.act{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--ink);text-align:left}
+.act h3{font:600 22px "Baloo 2",sans-serif;margin-bottom:12px}.act h4{font-size:16px;margin-bottom:8px;color:var(--soft)}
+.acols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}@media(max-width:860px){.acols{grid-template-columns:minmax(0,1fr)}}
+.wg{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--sf)}.wg summary{padding:10px 12px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:8px}.wg summary span{color:var(--soft);font-weight:600;font-size:14px}
+.wg ul{list-style:none;padding:0 12px 8px;margin:0;display:grid;gap:8px}.wg li{background:var(--card);border-radius:8px;padding:8px 12px;border-left:4px solid var(--no)}
+.wq{font-weight:600}.wn{font-size:13px;color:var(--no);font-weight:700}.wc{font-size:15px;margin-top:2px}.wc b{color:var(--ok)}.wf{font-size:14px;color:var(--soft);margin-top:2px}
+.recent{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:14px}.recent li{display:grid;grid-template-columns:96px 1fr;gap:2px 8px;padding:6px 10px;border-radius:8px;background:var(--sf);border-left:4px solid var(--line)}
+.recent li.y{border-left-color:var(--ok)}.recent li.n{border-left-color:var(--no)}.recent li.e{border-left-color:var(--p)}
+.recent time{color:var(--soft);grid-row:span 2}.rg{font-weight:700}.aempty,.anote2{color:var(--soft);font-size:14px}.anote2{margin-top:12px}
 /* library */
 .lib{background:var(--sf)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
@@ -580,6 +590,7 @@ section[hidden],.adultbar[hidden]{display:none!important}
       <div><b>2</b><span><strong>Cevabı tartışın</strong><p>“Bunun doğru olduğunu nereden anlarız?” diye sorun.</p></span></div>
       <div><b>3</b><span><strong>Günlük hayata taşıyın</strong><p>Gördüğünüz bir videoyu ya da haberi birlikte doğrulayın.</p></span></div>
     </div>
+    <div class="act" id="actA"></div>
   </div>
 </section>
 
@@ -627,6 +638,7 @@ section[hidden],.adultbar[hidden]{display:none!important}
       <thead><tr><th>Oyun</th><th>Deneme</th><th>Doğru oranı</th><th>En zor soru</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
+    <div class="act" id="actT"></div>
     <div class="tact">
       <button class="btn o" type="button" id="treset">Bu cihazın verilerini sıfırla</button>
       <p id="tnote">Sıfırlama yıldızları, seviyeleri ve tüm istatistikleri siler.</p>
@@ -707,6 +719,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let alog=load('kultursense-log',[]);if(!Array.isArray(alog))alog=[];
 
 /* mobile menu */
 const links=$('links'),burger=$('burger');
@@ -944,6 +957,20 @@ function answer(){
 }
 $('cevap').onclick=()=>{answer();$('ans').scrollIntoView({behavior:'smooth',block:'nearest'})};
 
+
+/* ---------- etkinlik raporu (aile + öğretmen) ---------- */
+function gName(e){if(e.k==='fin')return 'Büyük Final';if(e.k==='mini')return 'Minikler: '+e.g;const i=+String(e.k).slice(2);return typeof LV!=='undefined'&&LV[i]?`${i+1}. ${LV[i].t}`:e.k}
+function tFmt(t){const d=new Date(t);return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}
+function actDraw(){['actA','actT'].forEach(id=>{const box=$(id);if(!box)return;
+ if(!alog.length){box.innerHTML='<h3>Çocuğun yaptıkları</h3><p class="aempty">Henüz oyun oynanmadı. Çocuk oynadıkça burada hangi oyunu oynadığı ve hangi soruda yanıldığı görünür.</p>';return}
+ const wr={};alog.filter(e=>e.ok===false).forEach(e=>{const g=gName(e),key=g+'|'+e.q;(wr[key]||(wr[key]={g,q:e.q,c:e.c,fb:e.fb,n:0,t:0})).n++;wr[key].t=Math.max(wr[key].t,e.t)});
+ const byG={};Object.values(wr).sort((a,b)=>b.t-a.t).forEach(w=>(byG[w.g]||(byG[w.g]=[])).push(w));
+ const games=Object.keys(byG);
+ const wrong=games.length?games.map(g=>`<details class="wg" open><summary>${esc(g)} <span>${byG[g].length} soru</span></summary><ul>${byG[g].map(w=>`<li><p class="wq">${esc(w.q)}${w.n>1?` <span class="wn">${w.n} kez</span>`:''}</p>${w.c?`<p class="wc">Doğru cevap: <b>${esc(w.c)}</b></p>`:''}${w.fb?`<p class="wf">${esc(w.fb)}</p>`:''}</li>`).join('')}</ul></details>`).join(''):'<p class="aempty">Hiç yanlış yok.</p>';
+ const recent=alog.slice(-15).reverse().map(e=>`<li class="${e.end!=null?'e':e.ok?'y':'n'}"><time>${tFmt(e.t)}</time><span class="rg">${esc(gName(e))}</span><span class="rt">${e.end!=null?(e.k==='mini'?'Oyunu bitirdi, çıkartma kazandı':`Oyunu bitirdi: %${e.end} doğru`):(e.ok?'Doğru: ':'Yanlış: ')+esc(e.q||'')}</span></li>`).join('');
+ box.innerHTML=`<h3>Çocuğun yaptıkları</h3><div class="acols"><div><h4>Yanlış yaptığı sorular</h4>${wrong}</div><div><h4>Son etkinlikler</h4><ol class="recent">${recent}</ol></div></div><p class="anote2">Bu bilgiler yalnızca bu cihazda tutulur; ad ya da kişisel bilgi yoktur.</p>`})}
+actDraw();
+
 /* ---------- about + results ---------- */
 const MO=['Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara','Oca'];
 const G=[['Literatür taraması',3,6],['Arazi çalışması',5,8],['Verilerin toplanması ve analizi',6,7],['Proje raporu yazımı',7,9]];
@@ -976,10 +1003,10 @@ function mPlay(i){stopSpeak();MS={i,lock:0};
  mg.innerHTML=`<div class="mtop"><button type="button" id="mback" aria-label="Oyunlardan çık">⬅</button><div class="mdots" id="mdots"></div><button type="button" id="msay" aria-label="Bir daha dinle" ${canSpeak()?'':'hidden'}>🔊</button></div><p class="mq" id="mq"></p><div id="marea"></div><p class="mfb" id="mfb"></p>`;
  $('mback').onclick=mMenu;$('msay').onclick=()=>say(MS.voice);MG[i].run()}
 const mDots=(t,c)=>$('mdots').innerHTML=Array.from({length:t},(_,k)=>`<i class="${k<c?'ok':k===c?'cur':''}"></i>`).join('');
-function mAsk(t,v){$('mq').textContent=t;MS.voice=v||t;$('mfb').textContent='';$('mfb').className='mfb';MS.lock=0;say(MS.voice)}
+function mAsk(t,v){MS.c=MS.fb='';$('mq').textContent=t;MS.voice=v||t;$('mfb').textContent='';$('mfb').className='mfb';MS.lock=0;say(MS.voice)}
 function mOk(el,msg,next){const tok=MS;MS.lock=1;if(el)el.classList.add('ok');const p=rnd(MPR);$('mfb').textContent=p+'. '+msg;$('mfb').className='mfb ok';sayW(p+'! '+msg).then(()=>{if(MS===tok)next()})}
-function mNo(el,msg){if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}$('mfb').textContent=msg;$('mfb').className='mfb no';say(msg)}
-function mWin(lesson){const i=MS.i;let s=STK.find(x=>!mstk.includes(x));if(s){mstk.push(s);store(MSTK,mstk);mstkDraw()}else s=rnd(STK);
+function mNo(el,msg){logA({k:'mini',g:MG[MS.i].t,q:$('mq').textContent,ok:false,c:MS.c||'',fb:MS.fb||''});if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}$('mfb').textContent=msg;$('mfb').className='mfb no';say(msg)}
+function mWin(lesson){const i=MS.i;logA({k:'mini',g:MG[i].t,end:100});let s=STK.find(x=>!mstk.includes(x));if(s){mstk.push(s);store(MSTK,mstk);mstkDraw()}else s=rnd(STK);
  $('mdots').innerHTML='';$('mq').textContent='Oyun bitti';$('mfb').textContent=lesson;$('mfb').className='mfb';
  $('marea').innerHTML=`<div class="mwin"><span class="mst">${s}</span><p>Yeni çıkartma kazandın</p><div class="mwb"><button class="btn p" id="magain" type="button">Bir daha oyna</button><button class="btn o" id="mmenu" type="button">Başka oyun</button></div></div>`;
  $('magain').onclick=()=>mPlay(i);$('mmenu').onclick=mMenu;say('Oyun bitti. Yeni bir çıkartma kazandın. '+lesson)}
@@ -992,7 +1019,7 @@ function gMak(){const R=5,tg=shuffle([0,0,0,1,1]),cs=shuffle(CANLI),ms=shuffle(M
  const round=()=>{if(r>=R)return mWin('Robot, telefon ve bilgisayar makinedir. Yapay zekâ da makinelerde çalışır, canlı değildir.');mDots(R,r);
   const fm=!tg[r],ans=fm?ms[r]:cs[r],opts=shuffle([ans,...shuffle(fm?cs:ms).slice(0,2)]);
   mAsk(fm?'Hangisi bir makine?':'Hangisi canlı?',(fm?'Hangisi bir makine?':'Hangisi canlı?')+' Resme dokun.');
-  mPics(opts,0,(k,b)=>{const o=opts[k];if(o===ans)mOk(b,fm?`${cap(o[1])} bir makinedir. Makineleri insanlar yapar.`:`${cap(o[1])} canlıdır. Canlılar beslenir ve büyür.`,()=>{r++;round()});
+  MS.c=ans[1];mPics(opts,0,(k,b)=>{const o=opts[k];if(o===ans)mOk(b,fm?`${cap(o[1])} bir makinedir. Makineleri insanlar yapar.`:`${cap(o[1])} canlıdır. Canlılar beslenir ve büyür.`,()=>{r++;round()});
    else mNo(b,`Bu ${o[1]}. ${fm?'O bir canlı.':'O bir makine.'} Bir daha bak.`)})};round()}
 
 const NE=[
@@ -1010,7 +1037,7 @@ function gNe(){const R=5,qs=shuffle(NE).slice(0,R);let r=0;
  const round=()=>{if(r>=R)return mWin('Ekranda da hayatta da doğru olanı seçiyorsun. Takıldığında bir büyüğüne sor.');mDots(R,r);
   const q=qs[r],opts=shuffle([q[1],q[2]]);
   mAsk(q[0],`${q[0]} Ne yapmalısın? ${opts[0][1]} mı, ${opts[1][1]} mı?`);
-  mPics(opts,1,(k,b)=>{if(opts[k]===q[1])mOk(b,q[3],()=>{r++;round()});else mNo(b,'Bu iyi bir fikir değil. Öbür resme bak.')})};round()}
+  MS.c=q[1][1];MS.fb=q[3];mPics(opts,1,(k,b)=>{if(opts[k]===q[1])mOk(b,q[3],()=>{r++;round()});else mNo(b,'Bu iyi bir fikir değil. Öbür resme bak.')})};round()}
 
 const RT=[['🌷','laleye'],['🧿','nazar boncuğuna'],['🍎','elmaya'],['🫖','çaydanlığa'],['⭐','yıldıza']];
 function gRob(){const R=4,N=4,ts=shuffle(RT);let r=0;
@@ -1072,7 +1099,7 @@ function teacher(){
 let armed=false;const tr=$('treset');
 tr.onclick=()=>{
  if(!armed){armed=true;tr.textContent='Emin misiniz? Silmek için tekrar basın';setTimeout(()=>{armed=false;tr.textContent='Bu cihazın verilerini sıfırla'},4000);return}
- armed=false;done=[];stats={};store('kultursense-done',done);store('kultursense-stats',stats);store('kultursense-mini-seen',[]);adv={done:[],stars:{}};heroI=null;store('kultursense-levels',adv);try{localStorage.removeItem('kultursense-hero')}catch(e){}renderAdv();tr.textContent='Bu cihazın verilerini sıfırla';$('tnote').textContent='Veriler sıfırlandı.';render();
+ armed=false;done=[];stats={};store('kultursense-done',done);store('kultursense-stats',stats);store('kultursense-mini-seen',[]);adv={done:[],stars:{}};heroI=null;store('kultursense-levels',adv);try{localStorage.removeItem('kultursense-hero')}catch(e){}alog=[];store('kultursense-log',[]);actDraw();renderAdv();tr.textContent='Bu cihazın verilerini sıfırla';$('tnote').textContent='Veriler sıfırlandı.';render();
 };
 
 /* ---------- dijital macera ---------- */
@@ -1136,7 +1163,8 @@ function pickHero(then){
   if(typeof then==='string'){then==='f'?startFinal():startLevel(+then)}else adlg.close()});
 }
 function drawADots(){adots.innerHTML=aRun.items.map((q,k)=>`<i class="${k<aRun.res.length?(aRun.res[k]?'ok':'no'):k===aRun.i?'cur':''}"></i>`).join('')}
-function track(key,it,r){const s=stats[key]||(stats[key]={tries:0,best:null,ans:0,cor:0,miss:{}});if(it){s.ans++;if(r)s.cor++;else s.miss[it.q]=(s.miss[it.q]||0)+1}else{s.tries++;s.best=Math.max(s.best??0,Math.round(r*100))}store('kultursense-stats',stats);if(typeof teacher==='function')teacher()}
+function logA(e){e.t=Date.now();alog.push(e);if(alog.length>400)alog=alog.slice(-400);store('kultursense-log',alog);if(typeof actDraw==='function')actDraw()}
+function track(key,it,r){if(it){const c=(it.o||[]).find(x=>x[1]);logA({k:key,q:it.q,ok:!!r,c:c?c[0]:'',fb:it.fb||(c&&typeof c[2]==='string'?c[2]:'')})}else logA({k:key,end:Math.round(r*100)});const s=stats[key]||(stats[key]={tries:0,best:null,ans:0,cor:0,miss:{}});if(it){s.ans++;if(r)s.cor++;else s.miss[it.q]=(s.miss[it.q]||0)+1}else{s.tries++;s.best=Math.max(s.best??0,Math.round(r*100))}store('kultursense-stats',stats);if(typeof teacher==='function')teacher()}
 function startLevel(i){
  const l=LV[i];aStop();
  aOpen(`Seviye ${i+1}: ${l.t}`,l.d);
