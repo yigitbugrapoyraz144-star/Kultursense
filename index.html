@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kültür Sense</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiM1YjIzYjgiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDIpIHNjYWxlKC44NzUpIj48cGF0aCBkPSJNMTIgMjIgOCA4bDE0IDhNNTIgMjJsNC0xNC0xNCA4IiBmaWxsPSIjMmEwZjYzIi8+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzgiIHJ4PSIyMiIgcnk9IjIyIiBmaWxsPSIjOWE2YWYyIi8+PGVsbGlwc2UgY3g9IjMyIiBjeT0iNDUiIHJ4PSIxMyIgcnk9IjEzIiBmaWxsPSIjZTZkYmZmIi8+PGNpcmNsZSBjeD0iMjMiIGN5PSIzMCIgcj0iOS41IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDEiIGN5PSIzMCIgcj0iOS41IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMjQuNSIgY3k9IjMxIiByPSI0LjYiIGZpbGw9IiMxZDEyMzAiLz48Y2lyY2xlIGN4PSIzOS41IiBjeT0iMzEiIHI9IjQuNiIgZmlsbD0iIzFkMTIzMCIvPjxwYXRoIGQ9Ik0yOSAzNmg2bC0zIDV6IiBmaWxsPSIjZmZjZDNjIi8+PC9nPjwvc3ZnPg==">
-<meta name="claude:search" content="KültürSense, ortaokul öğrencilerine yapay zekâyı doğru, etik ve kültürel değerlere uygun kullanmayı öğreten mor-beyaz, çocuk dostu bir eğitim sitesi. Öğrenci yedi modülde beşer soruluk görevler çözüp rozet kazanır, küçükler Minikler köşesinde doğru-yanlış oyunu oynar, kavram kartlarını okur, istem atölyesinde istem kurar ve baykuş maskotlu Sağduyu Asistanı ile sohbet eder. Proje bilgisi, ön test ve son test grafikleri ile bu cihazdaki sonuçları gösteren bir öğretmen paneli de vardır. Oyunlaştırılmış öğrenme platformu.">
+<meta name="claude:search" content="KültürSense, ortaokul öğrencilerine yapay zekâyı doğru, etik ve kültürel değerlere uygun kullanmayı öğreten mor-beyaz, çocuk dostu bir eğitim sitesi. Öğrenci 10 seviyeli 3D oyun macerasında yıldız toplar, 5-6 yaş çocuklar Minikler köşesinde resimli, sesli oyunlar oynar, kavram kartlarını okur, istem atölyesinde istem kurar ve baykuş maskotlu Sağduyu Asistanı ile sohbet eder. Proje bilgisi, ön test ve son test grafikleri ile bu cihazdaki sonuçları gösteren bir öğretmen paneli de vardır. Oyunlaştırılmış öğrenme platformu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -103,20 +103,45 @@ nav{display:flex;align-items:center;gap:16px;min-height:68px;padding-inline:max(
 @media(max-width:860px){.mini .wrap{grid-template-columns:minmax(0,1fr)}}
 .mini .intro p{margin-top:16px;font-size:19px}
 .mini .intro svg{width:148px;height:148px;display:block;margin-bottom:8px}
-.game{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);border:2px solid var(--acc);text-align:center;box-shadow:0 8px 24px #6b4f0014}
-.gdots{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
-.gdots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.gdots i.ok{background:var(--ok)}.gdots i.no{background:var(--no)}.gdots i.cur{background:var(--p)}
-.gq{font:600 clamp(24px,3vw,32px)/1.25 "Baloo 2",Nunito,sans-serif;min-height:3.75em;display:flex;align-items:center;justify-content:center}
-.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.gbtns button{min-height:84px;border-radius:16px;border:0;font:600 24px "Baloo 2",sans-serif;transition:transform .1s,filter .15s;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}
-.gbtns .t{background:#1d8048}.gbtns .f{background:#c62f45}
-.gbtns button:hover:not(:disabled){filter:brightness(1.08)}.gbtns button:active:not(:disabled){transform:scale(.97)}
-.gbtns button:disabled{opacity:.45}
-.gbtns button[hidden]{display:none}
-.gfb{margin-top:16px;font-size:19px;font-weight:600;min-height:1.6em}
-.gact{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
-.gact [hidden]{display:none}
+.mg{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(16px,3vw,28px);border:2px solid var(--acc);box-shadow:0 8px 24px #6b4f0014;min-height:460px}
+.mq{font:600 clamp(22px,3vw,30px)/1.25 "Baloo 2",Nunito,sans-serif;text-align:center;margin:4px 0 16px}
+.mmenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.mtile{border:0;border-radius:20px;padding:16px 12px;background:var(--c);color:#1d1230;font:600 21px/1.15 "Baloo 2",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;transition:transform .12s}
+.mtile .e{font-size:56px;line-height:1}
+.mtile:active{transform:scale(.96)}
+.mtop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.mtop button{width:56px;height:56px;border-radius:16px;border:2px solid var(--line);background:var(--sf);color:var(--ink);font-size:26px;display:grid;place-items:center}
+.mdots{flex:1;display:flex;gap:8px;justify-content:center}
+.mdots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.mdots i.ok{background:var(--ok)}.mdots i.cur{background:var(--p)}
+.mpics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mpics.two{grid-template-columns:1fr 1fr}
+.mpic{aspect-ratio:1;border-radius:20px;border:3px solid var(--line);background:var(--sf);color:var(--ink);font-size:clamp(52px,9vw,84px);line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
+.mpic small{font:600 17px/1.2 Nunito,sans-serif;color:var(--soft);padding:0 6px}
+.mpic.ok,.mcard.got{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card));animation:mpop .4s}
+.no-anim{}.shake{animation:mshake .4s}
+@keyframes mpop{50%{transform:scale(1.08)}}@keyframes mshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.mfb{min-height:2.6em;text-align:center;font:600 19px/1.3 Nunito,sans-serif;margin-top:12px}
+.mfb.ok{color:var(--ok)}.mfb.no{color:var(--no)}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:340px;margin:0 auto}
+.mgrid div{aspect-ratio:1;border-radius:12px;background:color-mix(in srgb,var(--ok) 14%,var(--card));display:grid;place-items:center;font-size:clamp(28px,7vw,40px)}
+.marrows{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);gap:8px;justify-content:center;margin-top:12px}
+.marrows button{border-radius:16px;border:0;background:var(--p);color:#fff;font-size:30px}
+.marrows .u{grid-column:2}.marrows .l{grid-column:1;grid-row:2}.marrows .d{grid-column:2;grid-row:2}.marrows .r{grid-column:3;grid-row:2}
+.mcmd{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:28px;margin-top:8px;font-size:18px;color:var(--soft)}
+.mmem{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;max-width:480px;margin:0 auto}
+.mcard{aspect-ratio:3/4;border-radius:16px;border:3px solid transparent;background:var(--p);color:#fff;font-size:clamp(36px,7vw,56px)}
+.mcard.up{background:var(--sf);border-color:var(--acc)}
+.msky{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;min-height:240px;padding:16px;border-radius:20px;background:color-mix(in srgb,#4aa3ff 16%,var(--card))}
+.mbal{position:relative;width:120px;height:140px;border-radius:50% 50% 46% 46%;border:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;font-size:24px;padding:16px;animation:mbob 2.4s ease-in-out infinite;transition:transform .25s,opacity .25s}
+.mbal::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:28px;background:#0005}
+.mbal:nth-child(2){animation-delay:-.8s}.mbal:nth-child(3){animation-delay:-1.6s}
+.mbal.pop{transform:scale(1.4);opacity:0}
+@keyframes mbob{50%{translate:0 -10px}}
+@media(prefers-reduced-motion:reduce){.mbal{animation:none}}
+.mwin{text-align:center}.mst{font-size:96px;display:block;animation:mpop .6s}
+.mwin p{font:600 24px "Baloo 2",sans-serif}.mwb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.stk p{margin-top:20px;font-weight:600}.stk div{display:flex;flex-wrap:wrap;gap:4px;font-size:32px;margin-top:4px}
 /* library */
 .lib{background:var(--sf)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
@@ -491,21 +516,10 @@ section[hidden],.adultbar[hidden]{display:none!important}
     <div class="intro">
       <svg aria-hidden="true"><use href="#owl"/></svg>
       <h2>Minikler köşesi</h2>
-      <p>5. sınıftan küçük arkadaşlar için. Her oyunda yeni cümleler gelir. Sağduyu bir cümle söyler, sen “Doğru” mu “Yanlış” mı karar verirsin. Hoparlöre basarsan cümleyi sesli okur.</p>
+      <p>5 ve 6 yaş için resimli, sesli oyunlar. Sağduyu ne yapacağını söyler, sen resme dokunursun. Sesi açmayı unutma.</p>
+      <div class="stk" id="stk"></div>
     </div>
-    <div class="game" aria-live="polite">
-      <div class="gdots" id="gdots"></div>
-      <p class="gq" id="gq"></p>
-      <div class="gbtns" id="gbtns">
-        <button class="t" type="button" data-v="1"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Doğru</button>
-        <button class="f" type="button" data-v="0"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>Yanlış</button>
-      </div>
-      <p class="gfb" id="gfb"></p>
-      <div class="gact">
-        <button class="btn o spk2" type="button" id="gspk"><svg width="22" height="22" aria-hidden="true"><use href="#spk"/></svg>Sesli oku</button>
-        <button class="btn p" type="button" id="gnext" hidden>Sonraki</button>
-      </div>
-    </div>
+    <div class="mg" id="mg" aria-live="polite"></div>
   </div>
 </section>
 
@@ -896,74 +910,110 @@ const f=v=>'%'+String(v).replace('.',',');
 $('bars').innerHTML=R.map(([q,a,b])=>`<div class="item"><span class="q">${q}</span><div><div class="tr"><i class="pre" style="width:${a}%"></i></div><div class="tr"><i class="post" style="width:${b}%"></i></div><div class="nums"><span>Ön test ${f(a)}</span><span>Son test <b>${f(b)}</b></span></div></div></div>`).join('');
 
 /* ---------- minikler ---------- */
-const GQ=[
- ['Yapay zekâ bazen yanlış bilgi verebilir.',1,'Yapay zekâ da yanılabilir. Bir büyüğüne sorarak kontrol et.'],
- ['Yapay zekâ bir insandır.',0,'Yapay zekâ bir bilgisayar programıdır, insan değildir.'],
- ['Yapay zekâ da bizim gibi üzülür ve sevinir.',0,'Yapay zekâ duygu hissetmez, sadece cevap üretir.'],
- ['Ödevimi yapay zekâya yaptırıp “ben yaptım” demek doğrudur.',0,'Ödevini kendin yapmalısın. Yapay zekâdan sadece fikir alabilirsin.'],
- ['Yapay zekâya ne istediğimi açıkça söylersem daha iyi cevap verir.',1,'Ne kadar açık anlatırsan o kadar iyi yardım eder.'],
- ['Telefondaki sesli asistan bir yapay zekâ örneğidir.',1,'Sesli asistanlar yapay zekâ kullanır.'],
- ['Yapay zekâ her şeyi bilir.',0,'Yapay zekâ her şeyi bilmez, bazen bilgi bile uydurur.'],
- ['Yapay zekâ ile resim yapılabilir.',1,'Böyle resimleri paylaşırken yapay zekâ ile yapıldığını söylemeliyiz.'],
- ['İnternette tanımadığım birine ev adresimi söyleyebilirim.',0,'Adresini sadece ailen ve güvendiğin büyükler bilmeli.'],
- ['Şifremi sınıftaki herkese söyleyebilirim.',0,'Şifren bir sır gibidir, kimseye söyleme.'],
- ['İnternette tanıştığım biriyle ailemden habersiz buluşabilirim.',0,'Asla! Biri seninle buluşmak isterse hemen ailene söyle.'],
- ['Bir oyun benden fotoğrafımı isterse önce aileme sorarım.',1,'Fotoğrafın sana aittir. Önce ailene sormak en doğrusu.'],
- ['Telefon numaramı sadece ailemin izin verdiği kişilere veririm.',1,'Telefon numaran da korunması gereken bir bilgidir.'],
- ['İnternette beni üzen bir şey görürsem bir büyüğüme söylerim.',1,'Annene, babana ya da öğretmenine hemen söyle.'],
- ['“Bedava oyun parası kazandın!” yazan her bağlantıya tıklarım.',0,'Böyle bağlantılar tuzak olabilir. Tıklamadan önce ailene sor.'],
- ['Okulumun adını internette herkesle paylaşabilirim.',0,'Okulunun adı da seni tanıtan bir bilgidir.'],
- ['Tablette uzun süre oynadıktan sonra mola vermek iyidir.',1,'Gözlerin ve bedenin dinlenmeye ihtiyaç duyar.'],
- ['Videoda gördüğüm her şey kesinlikle gerçektir.',0,'Bazı videolar yapay zekâ ile yapılmış sahte videolardır.'],
- ['Konuşan bir kedi videosu yapay zekâ ile yapılmış olabilir.',1,'Yapay zekâ gerçek gibi görünen sahte videolar yapabilir.'],
- ['İnternette okuduğum her haber doğrudur.',0,'Her haber doğru değildir. Bir büyüğünle kontrol et.'],
- ['Şaşırtıcı bir haber görürsem önce bir büyüğüme sorarım.',1,'Birlikte kontrol etmek seni yanlış bilgiden korur.'],
- ['Çok kişinin paylaştığı bir şey kesinlikle doğrudur.',0,'Çok paylaşılmak, doğru olmak demek değildir.'],
- ['Ünlü birinin sesi yapay zekâ ile taklit edilebilir.',1,'Bu yüzden duyduğun her sese hemen inanma.'],
- ['Arkadaşımın fotoğrafını ona sormadan paylaşabilirim.',0,'Önce arkadaşına sormalısın.'],
- ['İnternette de herkese nazik davranmalıyım.',1,'İnternette de karşında gerçek bir insan var.'],
- ['Bir arkadaşımla dalga geçen bir resim yapıp paylaşmak eğlencelidir.',0,'Bu arkadaşını üzer. Buna zorbalık denir.'],
- ['Başkasının çizdiği resmi “ben çizdim” diye göstermek yanlıştır.',1,'Herkesin emeği kendine aittir.'],
- ['Oyunda kaybedince başkasına kötü sözler yazabilirim.',0,'Kaybetmek de oyunun parçası. Kimseye kötü söz yazmayız.'],
- ['Ebru, suyun üstünde boyalarla yapılan bir sanattır.',1,'Ebru bizim güzel geleneksel sanatlarımızdan biri.'],
- ['Nasreddin Hoca bizim kültürümüzün bir parçasıdır.',1,'Onun fıkralarını yüzyıllardır severek anlatırız.'],
- ['Karagöz ile Hacivat bir gölge oyunudur.',1,'Perde arkasında oynatılan bir Türk gölge oyunudur.'],
- ['Lale, çinilerimizde sık görülen bir çiçektir.',1,'Lale, çinilerde ve el sanatlarımızda çok kullanılır.'],
- ['Kapadokya’daki peri bacaları masallarda kalmıştır, gerçek değildir.',0,'Peri bacaları gerçektir. Türkiye’de, Kapadokya’da görebilirsin.'],
- ['Bayramlarda büyüklerimizi ziyaret etmek güzel bir geleneğimizdir.',1,'Bayram ziyaretleri ailemizi bir araya getirir.'],
- ['Keloğlan, Türk masallarının sevilen bir kahramanıdır.',1,'Keloğlan masallarını dedelerimiz, ninelerimiz de dinlemiştir.'],
- ['Yapay zekâ bir masalımızı yanlış anlatırsa doğrusunu kitaptan bulabilirim.',1,'Kitaplar ve büyüklerimiz güvenilir kaynaklardır.'],
- ['Çini, yapay zekâ ile yapılan yeni bir şeydir.',0,'Çini yüzlerce yıllık bir el sanatımızdır. Ustalar elle yapar.'],
- ['Mangala, eski bir zekâ ve strateji oyunudur.',1,'Mangala, Türk kültürüne ait eski bir zekâ oyunudur.'],
- ['Dede Korkut hikâyeleri bizim eski hikâyelerimizdendir.',1,'Dede Korkut hikâyeleri yüzyıllardır anlatılır.'],
- ['Türk kahvesi yeni çıkmış bir içecektir.',0,'Türk kahvesi yüzyıllardır süren bir geleneğimizdir.']
-];
-const SEEN='kultursense-mini-seen';
-function pick(n){
- let seen=load(SEEN,[]);if(!Array.isArray(seen))seen=[];
- let fresh=shuffle(GQ.map((x,i)=>i).filter(i=>!seen.includes(i)));
- if(fresh.length<n){const rest=shuffle(GQ.map((x,i)=>i).filter(i=>!fresh.includes(i)));seen=[];fresh=fresh.concat(rest)}
- let o=fresh.slice(0,n);
- // her turda en az 2 "yanlış" cümle olsun
- if(o.filter(i=>!GQ[i][1]).length<2){const f=fresh.slice(n).filter(i=>!GQ[i][1]);for(let k=0;k<o.length&&f.length&&o.filter(i=>!GQ[i][1]).length<2;k++)if(GQ[o[k]][1])o[k]=f.shift();o=shuffle(o)}
- store(SEEN,seen.concat(o));return o;
-}
-let gs={o:[],i:0,r:[]};
-const gq=$('gq'),gfb=$('gfb'),gnext=$('gnext'),gb=[...$('gbtns').querySelectorAll('button')];
-function gdraw(){$('gdots').innerHTML=gs.o.map((x,k)=>`<i class="${k<gs.r.length?(gs.r[k]?'ok':'no'):k===gs.i?'cur':''}"></i>`).join('')}
-function gstart(){gs={o:pick(6),i:0,r:[]};gshow()}
-function gshow(){gq.textContent=GQ[gs.o[gs.i]][0];gfb.textContent='';gb.forEach(b=>{b.disabled=false;b.hidden=false});gnext.hidden=true;$('gspk').hidden=!canSpeak();gdraw()}
-$('gbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
- const q=GQ[gs.o[gs.i]],ok=(+b.dataset.v)===q[1];gs.r.push(ok);gb.forEach(x=>x.disabled=true);
- gfb.textContent=(ok?'Aferin, bildin! ':'Olmadı. Bu cümle '+(q[1]?'doğru':'yanlış')+'. ')+q[2].replace(/^(Evet|Hayır)! /,'');gfb.style.color=ok?'var(--ok)':'var(--no)';
- gnext.textContent=gs.i<gs.o.length-1?'Sonraki':'Sonucu gör';gnext.hidden=false;gdraw()});
-gnext.onclick=()=>{stopSpeak();if(gnext.dataset.again){delete gnext.dataset.again;gstart();return}
- if(gs.i<gs.o.length-1){gs.i++;gshow();return}
- const n=gs.r.filter(Boolean).length;gb.forEach(b=>b.hidden=true);
- gq.textContent=`${n} / ${gs.o.length} doğru!`;gfb.style.color='';gfb.textContent=n===gs.o.length?'Harikasın! Hepsini bildin.':n>=4?'Çok iyi! Biraz daha pratikle hepsini bilirsin.':'Güzel deneme! Bir daha oynayalım mı?';
- gnext.textContent='Yeniden oyna';gnext.dataset.again='1'};
-$('gspk').onclick=()=>speak(gs.r.length>gs.i?gfb.textContent:gq.textContent);
-gstart();
+const MSTK='kultursense-mini-stk';
+const STK=['🦉','🌷','🧿','🎈','⭐','🐢','🦋','🐞','🍉','🚀','🌈','🎨','🐱','🐶','🦊','🐳','🌻','🍓','🏰','🪁'];
+let mstk=load(MSTK,[]);if(!Array.isArray(mstk))mstk=[];
+const mg=$('mg'),rnd=a=>a[Math.floor(Math.random()*a.length)],cap=t=>t[0].toLocaleUpperCase('tr')+t.slice(1);
+const MPR=['Aferin','Süpersin','Harika','Bravo','Çok güzel'],NUM=['bir','iki','üç','dört','beş'];
+function say(t){if(canSpeak())speak(t)}
+function sayW(t){return new Promise(r=>{let ok=0;const done=()=>{if(!ok){ok=1;r()}};setTimeout(done,Math.min(7000,1200+t.length*60));
+ if(tts){tts.speak(t,{language:'tr'}).then(()=>setTimeout(done,250)).catch(()=>{});return}
+ if(synth){synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.9;u.onend=()=>setTimeout(done,250);synth.speak(u)}})}
+function mstkDraw(){$('stk').innerHTML=mstk.length?`<p>Çıkartmaların (${mstk.length})</p><div>${mstk.map(e=>`<span>${e}</span>`).join('')}</div>`:'<p>Her oyunu bitirince bir çıkartma kazanırsın.</p>'}
+const MG=[
+ {e:'🤖',t:'Makineyi bul',c:'#cfe3ff',run:gMak},
+ {e:'🙋',t:'Ne yapmalı?',c:'#c9f0d6',run:gNe},
+ {e:'🧭',t:'Robotu götür',c:'#ffe08a',run:gRob},
+ {e:'🃏',t:'Eşini bul',c:'#ffd6e0',run:gEs},
+ {e:'🎈',t:'Say ve patlat',c:'#e6dcff',run:gSay}];
+let MS=null;
+function mMenu(){stopSpeak();MS=null;mg.innerHTML=`<p class="mq">Bir oyun seç</p><div class="mmenu">${MG.map((g,i)=>`<button class="mtile" type="button" data-i="${i}" style="--c:${g.c}"><span class="e" aria-hidden="true">${g.e}</span>${g.t}</button>`).join('')}</div>`}
+mg.addEventListener('click',e=>{const b=e.target.closest('.mtile');if(b)mPlay(+b.dataset.i)});
+function mPlay(i){stopSpeak();MS={i,lock:0};
+ mg.innerHTML=`<div class="mtop"><button type="button" id="mback" aria-label="Oyunlardan çık">⬅</button><div class="mdots" id="mdots"></div><button type="button" id="msay" aria-label="Bir daha dinle" ${canSpeak()?'':'hidden'}>🔊</button></div><p class="mq" id="mq"></p><div id="marea"></div><p class="mfb" id="mfb"></p>`;
+ $('mback').onclick=mMenu;$('msay').onclick=()=>say(MS.voice);MG[i].run()}
+const mDots=(t,c)=>$('mdots').innerHTML=Array.from({length:t},(_,k)=>`<i class="${k<c?'ok':k===c?'cur':''}"></i>`).join('');
+function mAsk(t,v){$('mq').textContent=t;MS.voice=v||t;$('mfb').textContent='';$('mfb').className='mfb';MS.lock=0;say(MS.voice)}
+function mOk(el,msg,next){const tok=MS;MS.lock=1;if(el)el.classList.add('ok');const p=rnd(MPR);$('mfb').textContent=p+'. '+msg;$('mfb').className='mfb ok';sayW(p+'! '+msg).then(()=>{if(MS===tok)next()})}
+function mNo(el,msg){if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}$('mfb').textContent=msg;$('mfb').className='mfb no';say(msg)}
+function mWin(lesson){const i=MS.i;let s=STK.find(x=>!mstk.includes(x));if(s){mstk.push(s);store(MSTK,mstk);mstkDraw()}else s=rnd(STK);
+ $('mdots').innerHTML='';$('mq').textContent='Oyun bitti';$('mfb').textContent=lesson;$('mfb').className='mfb';
+ $('marea').innerHTML=`<div class="mwin"><span class="mst">${s}</span><p>Yeni çıkartma kazandın</p><div class="mwb"><button class="btn p" id="magain" type="button">Bir daha oyna</button><button class="btn o" id="mmenu" type="button">Başka oyun</button></div></div>`;
+ $('magain').onclick=()=>mPlay(i);$('mmenu').onclick=mMenu;say('Oyun bitti. Yeni bir çıkartma kazandın. '+lesson)}
+function mPics(opts,two,onPick){$('marea').innerHTML=`<div class="mpics${two?' two':''}">${opts.map((o,k)=>`<button class="mpic" type="button" data-k="${k}"><span aria-hidden="true">${o[0]}</span><small>${o[1]}</small></button>`).join('')}</div>`;
+ $('marea').querySelectorAll('.mpic').forEach(b=>b.onclick=()=>{if(!MS.lock)onPick(+b.dataset.k,b)})}
+
+const CANLI=[['🐱','kedi'],['🐶','köpek'],['👧','kız çocuğu'],['🌻','ayçiçeği'],['🐦','kuş'],['🐟','balık'],['👴','dede'],['🌳','ağaç'],['🐢','kaplumbağa'],['👦','erkek çocuk']];
+const MAKINE=[['🤖','robot'],['💻','bilgisayar'],['📱','telefon'],['🚗','araba'],['📺','televizyon'],['⌚','saat'],['🎧','kulaklık'],['📷','fotoğraf makinesi'],['🚂','tren'],['🖨️','yazıcı']];
+function gMak(){const R=5,tg=shuffle([0,0,0,1,1]),cs=shuffle(CANLI),ms=shuffle(MAKINE);let r=0;
+ const round=()=>{if(r>=R)return mWin('Robot, telefon ve bilgisayar makinedir. Yapay zekâ da makinelerde çalışır, canlı değildir.');mDots(R,r);
+  const fm=!tg[r],ans=fm?ms[r]:cs[r],opts=shuffle([ans,...shuffle(fm?cs:ms).slice(0,2)]);
+  mAsk(fm?'Hangisi bir makine?':'Hangisi canlı?',(fm?'Hangisi bir makine?':'Hangisi canlı?')+' Resme dokun.');
+  mPics(opts,0,(k,b)=>{const o=opts[k];if(o===ans)mOk(b,fm?`${cap(o[1])} bir makinedir. Makineleri insanlar yapar.`:`${cap(o[1])} canlıdır. Canlılar beslenir ve büyür.`,()=>{r++;round()});
+   else mNo(b,`Bu ${o[1]}. ${fm?'O bir canlı.':'O bir makine.'} Bir daha bak.`)})};round()}
+
+const NE=[
+ ['Tablette seni üzen bir şey gördün.',['👩','Büyüğüne söyle'],['🤫','Kimseye söyleme'],'Üzülünce hemen bir büyüğüne söyle.'],
+ ['Tanımadığın biri evinin adresini soruyor.',['🙅','Söyleme'],['🏠','Adresini söyle'],'Adresini sadece ailen bilir.'],
+ ['Çok uzun süre tablette oynadın.',['🏃','Mola ver, koş oyna'],['📱','Hiç durma'],'Gözlerin ve bedenin dinlenmeli.'],
+ ['Robot sana tuhaf bir şey söyledi.',['👨‍👩‍👧','Ailene sor'],['😮','Hemen inan'],'Robotlar da yanılabilir. Bir büyüğüne sor.'],
+ ['Arkadaşın oyunda kaybetti ve üzüldü.',['🤗','Teselli et'],['😝','Dalga geç'],'Arkadaşına iyi davranmak onu mutlu eder.'],
+ ['Ekranda hediye kazandın, tıkla yazıyor.',['🙋','Büyüğüne göster'],['👆','Hemen tıkla'],'Böyle yazılar tuzak olabilir.'],
+ ['Arkadaşının fotoğrafını çekmek istiyorsun.',['🙏','Önce izin iste'],['📸','Sormadan çek'],'Önce izin istemek kibarlıktır.'],
+ ['Arkadaşının çizdiği resmi çok beğendin.',['👏','Çok güzel de'],['🙊','Ben çizdim de'],'Herkesin emeği kendinedir.'],
+ ['Yatma vakti geldi, tablet elinde.',['😴','Bırak ve uyu'],['🌙','Gece oyna'],'İyi uyku seni güçlü yapar.'],
+ ['Bayram geldi, büyüklerini ziyaret ediyorsun.',['🤲','Bayramlaş'],['📱','Tablete bak'],'Bayramlaşmak güzel bir geleneğimizdir.']];
+function gNe(){const R=5,qs=shuffle(NE).slice(0,R);let r=0;
+ const round=()=>{if(r>=R)return mWin('Ekranda da hayatta da doğru olanı seçiyorsun. Takıldığında bir büyüğüne sor.');mDots(R,r);
+  const q=qs[r],opts=shuffle([q[1],q[2]]);
+  mAsk(q[0],`${q[0]} Ne yapmalısın? ${opts[0][1]} mı, ${opts[1][1]} mı?`);
+  mPics(opts,1,(k,b)=>{if(opts[k]===q[1])mOk(b,q[3],()=>{r++;round()});else mNo(b,'Bu iyi bir fikir değil. Öbür resme bak.')})};round()}
+
+const RT=[['🌷','laleye'],['🧿','nazar boncuğuna'],['🍎','elmaya'],['🫖','çaydanlığa'],['⭐','yıldıza']];
+function gRob(){const R=4,N=4,ts=shuffle(RT);let r=0;
+ const round=()=>{if(r>=R)return mWin('Robotlar bizim verdiğimiz komutlarla hareket eder. Robota komut vermeye kodlama denir.');mDots(R,r);
+  let me,goal,rocks;const id=(x,y)=>y*N+x;
+  for(;;){me=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)];goal=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)];
+   if(Math.abs(me[0]-goal[0])+Math.abs(me[1]-goal[1])<3)continue;
+   rocks=new Set(shuffle([...Array(N*N).keys()].filter(c=>c!==id(...me)&&c!==id(...goal))).slice(0,2+(r>1)));
+   const seen=new Set([id(...me)]),qq=[me];let ok=0;while(qq.length){const[x,y]=qq.shift();if(x===goal[0]&&y===goal[1]){ok=1;break}
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,c=id(nx,ny);if(nx<0||ny<0||nx>=N||ny>=N||rocks.has(c)||seen.has(c))continue;seen.add(c);qq.push([nx,ny])}}
+   if(ok)break}
+  const t=ts[r],cmd=[];
+  const draw=()=>{$('mgrd').innerHTML=[...Array(N*N).keys()].map(c=>`<div>${c===id(...me)?'🤖':c===id(...goal)?t[0]:rocks.has(c)?'🪨':''}</div>`).join('');$('mcmd').textContent=cmd.join(' ')};
+  $('marea').innerHTML=`<div class="mgrid" id="mgrd"></div><div class="marrows"><button class="u" type="button" data-d="0,-1" aria-label="Yukarı">⬆</button><button class="l" type="button" data-d="-1,0" aria-label="Sola">⬅</button><button class="d" type="button" data-d="0,1" aria-label="Aşağı">⬇</button><button class="r" type="button" data-d="1,0" aria-label="Sağa">➡</button></div><div class="mcmd" id="mcmd"></div>`;
+  mAsk(`Robotu ${t[1]} götür`,`Robotu ${t[1]} götür. Oklara dokun. Taşlardan geçemez.`);draw();
+  $('marea').querySelectorAll('.marrows button').forEach(b=>b.onclick=()=>{if(MS.lock)return;const[dx,dy]=b.dataset.d.split(',').map(Number),nx=me[0]+dx,ny=me[1]+dy;
+   if(nx<0||ny<0||nx>=N||ny>=N)return mNo($('mgrd'),'Oradan çıkamaz. Başka bir ok seç.');
+   if(rocks.has(id(nx,ny)))return mNo($('mgrd'),'Önünde taş var. Başka yoldan git.');
+   me=[nx,ny];cmd.push(b.textContent);draw();
+   if(nx===goal[0]&&ny===goal[1])mOk(null,`Robot ${t[1]} ulaştı. ${cmd.length} komut verdin.`,()=>{r++;round()})})};round()}
+
+const KUL=[['🌷','Lale','Lale, çinilerimizde çok görülen bir çiçektir.'],['🧿','Nazar boncuğu','Nazar boncuğu camdan yapılır.'],['🫖','Çaydanlık','Misafirlere çay ikram ederiz.'],['🥯','Simit','Simit çok sevilen bir yiyeceğimizdir.'],['🪁','Uçurtma','Uçurtma uçurmak eski bir çocuk oyunudur.'],['🕌','Cami','Eski camiler çinilerle süslenir.'],['🐫','Deve','Develer eskiden uzun yollarda yük taşırdı.'],['🏺','Testi','Testi topraktan yapılır, içinde su serin kalır.'],['☕','Türk kahvesi','Türk kahvesi yüzlerce yıllık bir geleneğimizdir.']];
+function gEs(){const PR=[3,4],pool=shuffle(KUL);let r=0,used=0;
+ const round=()=>{if(r>=PR.length)return mWin('Bu resimler bizim kültürümüzden. Kültürümüzü tanımak onu korumanın ilk adımıdır.');mDots(PR.length,r);
+  const its=pool.slice(used,used+PR[r]);used+=PR[r];const deck=shuffle([...its,...its]);let up=[],got=0;
+  $('marea').innerHTML=`<div class="mmem" style="--n:${PR[r]===3?3:4}">${deck.map((d,k)=>`<button class="mcard" type="button" data-k="${k}" aria-label="Kart ${k+1}">🦉</button>`).join('')}</div>`;
+  mAsk('Aynı iki resmi bul','Kartlara dokun. Aynı iki resmi bul.');
+  const cs=[...$('marea').querySelectorAll('.mcard')];
+  cs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(MS.lock||up.includes(k)||b.classList.contains('got'))return;
+   b.classList.add('up');b.textContent=deck[k][0];b.setAttribute('aria-label',deck[k][1]);up.push(k);say(deck[k][1]);
+   if(up.length<2)return;const[a,c]=up;up=[];
+   if(deck[a]===deck[c]){cs[a].classList.add('got');cs[c].classList.add('got');got++;
+    if(got===its.length)mOk(null,deck[a][2],()=>{r++;round()});else{const tok=MS;MS.lock=1;$('mfb').textContent=deck[a][2];$('mfb').className='mfb ok';sayW(deck[a][1]+'. '+deck[a][2]).then(()=>{if(MS===tok)MS.lock=0})}}
+   else{MS.lock=1;setTimeout(()=>{[a,c].forEach(x=>{cs[x].classList.remove('up');cs[x].textContent='🦉'});MS.lock=0},1000)}})};round()}
+
+const SY=[['🌷','lale'],['🍎','elma'],['⭐','yıldız'],['🥯','simit'],['🧿','boncuk'],['🐞','uğur böceği']],BC=['#ffb3c1','#ffe08a','#a8e6c3','#b9d7ff'];
+function gSay(){const R=5;let r=0;
+ const round=()=>{if(r>=R)return mWin('Saymayı çok iyi biliyorsun. Bilgisayarlar da sayılarla çalışır.');mDots(R,r);
+  const it=rnd(SY),ns=shuffle([1,2,3,4,5]).slice(0,3),tn=rnd(ns);
+  $('marea').innerHTML=`<div class="msky">${ns.map((n,k)=>`<button class="mbal" type="button" data-n="${n}" style="background:${BC[k]}" aria-label="${n} tane ${it[1]}">${it[0].repeat(n)}</button>`).join('')}</div>`;
+  mAsk(`${tn} tane ${it[1]} olan balonu patlat`,`${cap(NUM[tn-1])} tane ${it[1]} olan balonu patlat.`);
+  $('marea').querySelectorAll('.mbal').forEach(b=>b.onclick=()=>{if(MS.lock)return;const n=+b.dataset.n;
+   if(n===tn){b.classList.add('pop');mOk(null,`${cap(NUM[n-1])} tane ${it[1]} vardı.`,()=>{r++;round()})}
+   else mNo(b,`Bu balonda ${NUM.slice(0,n).join(', ')}. ${cap(NUM[n-1])} tane var. Bir daha say.`)})};round()}
+mstkDraw();mMenu();
+
 
 /* ---------- teacher panel ---------- */
 function teacher(){
@@ -1306,7 +1356,7 @@ function matchItems(){const ps=shuffle(PAIRS).slice(0,6);return ps.map(p=>{const
 function play3(mode,items,o){if(mode==='gates')playGates(items,o);else if(mode==='sort')playSort(items,o);else playTap(mode,items,o)}
 
 /* ---------- Sağduyu assistant ---------- */
-const RULES="Sen Sağduyu adında bilge ve sevimli bir baykuşsun; KültürSense sitesinin asistanısın. Ortaokul öğrencileriyle (10-14 yaş) konuşuyorsun. Konuların: yapay zekâ okuryazarlığı, doğru istem (prompt) yazma, deepfake ve yanlış bilgiyi fark etme, bilgi doğrulama, dijital vatandaşlık ve güvenlik, etik içerik üretimi, Türk kültürel mirası. Kurallar: Her zaman Türkçe, sıcak, sabırlı ve cesaretlendirici yaz; kısa ve basit cümleler kur. En fazla 5-6 kısa cümle yaz; gerekirse günlük hayattan basit bir örnek ver. Markdown, başlık, yıldız veya emoji kullanma. Emin olmadığın bilgiyi uydurma; emin değilsen söyle ve öğretmenine, ailesine ya da güvenilir bir kaynağa bakmasını öner. Öğrenciden asla ad, adres, okul, telefon, şifre veya fotoğraf isteme; böyle bir bilgi yazarsa nazikçe paylaşmamasını hatırlat. Ödevini baştan sona yazmak yerine düşünmesine yardım et, ipucu ver. Konu dışı, yaşına uygun olmayan veya zararlı isteklerde kibarca reddet ve konuya dön. Kendini kötü hissettiğini, zorbalığa uğradığını ya da tehlikede olduğunu söylerse ailesine veya öğretmenine hemen anlatmasını söyle; acil durumda 112 aranabilir. Site hakkında: KültürSense, Değerler Eğitimi alanında Kültürel Miras temalı bir projedir. Yedi görevi var: Kelime Sihirbazı, YZ Akademisi, Etik Üretici, Gerçeklik Dedektifi, Kültür Koruyucusu, Dijital Vatandaş, Kütüphane; her görevde 5 soru var ve en az 4 doğru rozet kazandırır. Ayrıca kavram kartları, bir istem atölyesi ve 5. sınıftan küçükler için Doğru-Yanlış oyunu olan Minikler köşesi var. Konuştuğun çocuk küçük görünüyorsa daha da basit anlat. Proje 2025te bir devlet ortaokulunda denendi; örneğin yapay zekâya yanlış bilgi verilince hatalı sonuç üreteceğini bilenler yüzde 15ten yüzde 86,7ye, deepfake farkındalığı yüzde 30dan yüzde 96,7ye çıktı.\n\nÖğrencinin mesajı:\n";
+const RULES="Sen Sağduyu adında bilge ve sevimli bir baykuşsun; KültürSense sitesinin asistanısın. Ortaokul öğrencileriyle (10-14 yaş) konuşuyorsun. Konuların: yapay zekâ okuryazarlığı, doğru istem (prompt) yazma, deepfake ve yanlış bilgiyi fark etme, bilgi doğrulama, dijital vatandaşlık ve güvenlik, etik içerik üretimi, Türk kültürel mirası. Kurallar: Her zaman Türkçe, sıcak, sabırlı ve cesaretlendirici yaz; kısa ve basit cümleler kur. En fazla 5-6 kısa cümle yaz; gerekirse günlük hayattan basit bir örnek ver. Markdown, başlık, yıldız veya emoji kullanma. Emin olmadığın bilgiyi uydurma; emin değilsen söyle ve öğretmenine, ailesine ya da güvenilir bir kaynağa bakmasını öner. Öğrenciden asla ad, adres, okul, telefon, şifre veya fotoğraf isteme; böyle bir bilgi yazarsa nazikçe paylaşmamasını hatırlat. Ödevini baştan sona yazmak yerine düşünmesine yardım et, ipucu ver. Konu dışı, yaşına uygun olmayan veya zararlı isteklerde kibarca reddet ve konuya dön. Kendini kötü hissettiğini, zorbalığa uğradığını ya da tehlikede olduğunu söylerse ailesine veya öğretmenine hemen anlatmasını söyle; acil durumda 112 aranabilir. Site hakkında: KültürSense, Değerler Eğitimi alanında Kültürel Miras temalı bir projedir. 10 seviyeli bir oyun macerası ve bir büyük final var. Ayrıca kavram kartları, bir istem atölyesi ve 5-6 yaş için resimli, sesli oyunların olduğu Minikler köşesi var. Konuştuğun çocuk küçük görünüyorsa daha da basit anlat. Proje 2025te bir devlet ortaokulunda denendi; örneğin yapay zekâya yanlış bilgi verilince hatalı sonuç üreteceğini bilenler yüzde 15ten yüzde 86,7ye, deepfake farkındalığı yüzde 30dan yüzde 96,7ye çıktı.\n\nÖğrencinin mesajı:\n";
 const SUG=['Deepfake nasıl anlaşılır?','Bana iyi bir istem örneği ver','Ebru sanatı nedir?','İnternette neleri paylaşmamalıyım?'];
 const fab=$('fab'),chat=$('chat'),msgs=$('msgs'),sug=$('sug'),form=$('cf'),inp=$('ci'),send=$('cs');
 let sample=null,mode=null,busy=false;const hist=[];
