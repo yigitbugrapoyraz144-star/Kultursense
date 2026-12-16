@@ -728,7 +728,7 @@ html:has(#mg.mfull){overflow:hidden}
       </div>
       <div class="daily" id="daily"></div>
       <div class="prog">
-        <strong id="progtxt">Henüz seviye açmadın. İlk oyunu seç.</strong>
+        <strong id="progtxt">Henüz oyun bitirmedin. İstediğin oyunu seç.</strong>
         <div class="stars" id="stars" aria-hidden="true"></div>
       </div>
     </div>
@@ -800,8 +800,8 @@ html:has(#mg.mfull){overflow:hidden}
     <div class="hero-c" id="herocard"></div>
     <div>
       <div class="head">
-        <h2>Dijital macera: 10 seviye</h2>
-        <p>Bir kahraman seç ve seviyeleri sırayla aç. Her seviye farklı bir oyun. Onu da geçince Büyük Final’e katılır, Dijital Rehber sertifikanı alırsın.</p>
+        <h2>Dijital macera: 10 oyun</h2>
+        <p>Bir kahraman seç, sonra istediğin oyuna gir. Sıra yok, her oyun her zaman açık. İstediğin zaman Büyük Final’e katılıp Dijital Rehber sertifikanı alabilirsin.</p>
       </div>
       <ol class="path" id="path"></ol>
     </div>
@@ -952,7 +952,7 @@ html:has(#mg.mfull){overflow:hidden}
     <div class="act" id="actT"></div>
     <div class="tact">
       <button class="btn o" type="button" id="treset">Bu cihazın verilerini sıfırla</button>
-      <p id="tnote">Sıfırlama yıldızları, seviyeleri ve tüm istatistikleri siler.</p>
+      <p id="tnote">Sıfırlama yıldızları, biten oyunları ve tüm istatistikleri siler.</p>
     </div>
   </div>
 </section>
@@ -1118,9 +1118,9 @@ function render(){
  const st=Object.values(adv.stars||{}).reduce((a,b)=>a+b,0),n=adv.done.length;
  $('score').textContent=st;
  $('stars').innerHTML=LV.map((l,i)=>starSvg(i<n)).join('');
- $('progtxt').textContent=n===0?'Henüz seviye açmadın. İlk oyunu seç.':n===10?(adv.cert?'Tüm seviyeler bitti, sertifikan hazır.':'Tüm seviyeler bitti. Büyük Final seni bekliyor.'):`${n} seviye bitti. ${10-n} seviye daha var.`;
+ $('progtxt').textContent=n===0?'Henüz oyun bitirmedin. İstediğin oyunu seç.':n===10?(adv.cert?'Tüm oyunlar bitti, sertifikan hazır.':'Tüm oyunlar bitti. Büyük Final seni bekliyor.'):`${n} oyun bitti. ${10-n} oyun daha var.`;
  $('flist').innerHTML=LV.map(l=>`<li><a href="#macera">${l.t}</a></li>`).join('');
- const kp=$('kidprog');if(kp)kp.innerHTML=`<div><b>${n}/10</b>biten seviye</div><div><b>${st}/30</b>yıldız</div><div><b>${adv.cert?'Var':'Yok'}</b>sertifika</div>`;
+ const kp=$('kidprog');if(kp)kp.innerHTML=`<div><b>${n}/10</b>biten oyun</div><div><b>${st}/30</b>yıldız</div><div><b>${adv.cert?'Var':'Yok'}</b>sertifika</div>`;
  teacher();
 }
 $('cards').innerHTML=T.map(([a,b,c])=>`<div class="term"><h3>${a}</h3><p>${b}</p><div class="ex"><b>Örnek:</b> ${c}</div></div>`).join('');
@@ -1452,8 +1452,8 @@ const LV=[
 let adv=load('kultursense-levels',{done:[],stars:{}}),heroI=load('kultursense-hero',null);
 if(!adv||!Array.isArray(adv.done))adv={done:[],stars:{}};
 const adlg=$('adlg'),abody=$('abody'),anext=$('anext'),aalt=$('aalt'),adots=$('adots');
-const unlocked=i=>i===0||adv.done.includes(i-1);
-const finalOpen=()=>LV.every((_,i)=>adv.done.includes(i));
+const unlocked=i=>true;
+const finalOpen=()=>true;
 const miniStar=on=>`<svg width="14" height="14" style="fill:${on?'#ffcd3c':'var(--line)'}" aria-hidden="true"><use href="#star"/></svg>`;
 const lockI='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>';
 function renderAdv(){
@@ -1463,7 +1463,7 @@ function renderAdv(){
  :`<div class="av" aria-hidden="true"><svg width="72" height="72"><use href="#owl"/></svg></div><h3>Kahramanını seç</h3><small>Maceraya hangi kahramanla çıkacaksın?</small><button class="btn p" type="button" id="hpick">Kahraman seç</button>`;
  $('hpick').onclick=pickHero;if(window.__ext){dDraw();togetherDraw()}
  $('path').innerHTML=LV.map((l,i)=>{const op=unlocked(i),st=adv.stars[i]||0,dn=adv.done.includes(i);
-  return `<li><button class="lv${dn?' done':''}" type="button" data-i="${i}" ${op?'':'disabled'} aria-label="Seviye ${i+1}: ${esc(l.t)}${op?'':', kilitli'}"><span class="n">${op?'':lockI}Seviye ${i+1}<span class="s">${dn?[0,1,2].map(k=>miniStar(k<st)).join(''):''}</span></span><b>${esc(l.t)}</b><small class="gel"><span>Gelişim</span>${esc(l.g)}</small><small class="gel kf"><span>Kültürel farkındalık</span>${esc(l.kf)}</small></button></li>`}).join('')
+  return `<li><button class="lv${dn?' done':''}" type="button" data-i="${i}" ${op?'':'disabled'} aria-label="Oyun ${i+1}: ${esc(l.t)}${op?'':', kilitli'}"><span class="n">${op?'':lockI}Oyun ${i+1}<span class="s">${dn?[0,1,2].map(k=>miniStar(k<st)).join(''):''}</span></span><b>${esc(l.t)}</b><small class="gel"><span>Gelişim</span>${esc(l.g)}</small><small class="gel kf"><span>Kültürel farkındalık</span>${esc(l.kf)}</small></button></li>`}).join('')
  +`<li><button class="lv fin" type="button" data-i="f" ${finalOpen()?'':'disabled'}><span class="n">${finalOpen()?'':lockI}Büyük Final</span><b>Dijital Rehber sınavı</b><small class="gel"><span>Gelişim</span>Öğrendiklerini birleştirip kullanma becerisi gelişir. Başarısını sertifikayla görmek özgüvenini artırır.</small><small class="gel kf"><span>Kültürel farkındalık</span>Teknolojiyi kültürel değerlerimizle birlikte kullanan bir dijital rehber olma bilinci kazanır.</small>${finalOpen()?'':'<small>10 seviyeyi bitirince açılır.</small>'}</button></li>`;
 }
 $('path').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;if(heroI==null){pickHero(b.dataset.i);return}b.dataset.i==='f'?startFinal():startLevel(+b.dataset.i)});
@@ -1483,7 +1483,7 @@ function logA(e){e.t=Date.now();alog.push(e);if(alog.length>400)alog=alog.slice(
 function track(key,it,r){if(it){const c=(it.o||[]).find(x=>x[1]);logA({k:key,q:it.q,ok:!!r,c:c?c[0]:'',fb:it.fb||(c&&typeof c[2]==='string'?c[2]:'')})}else logA({k:key,end:Math.round(r*100)});const s=stats[key]||(stats[key]={tries:0,best:null,ans:0,cor:0,miss:{}});if(it){s.ans++;if(r)s.cor++;else s.miss[it.q]=(s.miss[it.q]||0)+1}else{s.tries++;s.best=Math.max(s.best??0,Math.round(r*100))}store('kultursense-stats',stats);if(typeof teacher==='function')teacher()}
 function startLevelGo(i){
  const l=LV[i];aStop();
- aOpen(`Seviye ${i+1}: ${l.t}`,l.d);
+ aOpen(`Oyun ${i+1}: ${l.t}`,l.d);
  const end=r=>{track('lv'+i,null,r);endLevel(i,r)},onAns=(it,r)=>track('lv'+i,it,r);
  if(hasGL()){const m=LVG[i];if(m==='catch')playCatch({end});else if(m==='mem')playMem({end});else play3(m,m==='carousel'?matchItems():l.keep?l.src.slice(0,l.n):shuffle(l.src).slice(0,l.n),{end,onAns});return}
  if(l.k==='choice')runChoice(l.keep?l.src.slice(0,l.n):shuffle(l.src).slice(0,l.n),r=>endLevel(i,r));
@@ -1555,11 +1555,11 @@ function endLevel(i,r){
  aStop();const pass=r>=.6,stars=r>=.9?3:r>=.75?2:pass?1:0,first=pass&&!adv.done.includes(i);
  if(pass){dEvent('lv');if(!adv.done.includes(i))adv.done.push(i);adv.stars[i]=Math.max(adv.stars[i]||0,stars);store('kultursense-levels',adv);renderAdv()}
  const h=heroI!=null?HEROES[heroI]:null;
- $('as').textContent='Seviye bitti';adots.innerHTML='';
+ $('as').textContent='Oyun bitti';adots.innerHTML='';
  abody.innerHTML=`<div class="end">${h?`<div class="big-e" aria-hidden="true">${h[0]}</div>`:''}<div class="big3">${[0,1,2].map(k=>starSvg(k<stars,k<stars?'pop':'','var(--line)')).join('')}</div>
- <h3>${pass?'Seviye tamamlandı':'Biraz daha deneyelim'}</h3><p>${pass?(i===9?'Tüm seviyeler bitti. Büyük Final açıldı.':first?`Seviye ${i+2} açıldı.`:'Bu seviyeyi daha önce de geçmiştin.'):'Geçmek için cevapların en az %60’ı doğru olmalı. Açıklamaları hatırla ve yeniden dene.'}</p></div>`;
+ <h3>${pass?'Oyun tamamlandı':'Biraz daha deneyelim'}</h3><p>${pass?(adv.done.length===10&&first?'10 oyunun hepsini bitirdin. Büyük Final’de kendini dene.':first?'Harika. İstediğin başka bir oyunu seçebilirsin.':'Bu oyunu daha önce de geçmiştin.'):'Geçmek için cevapların en az %60’ı doğru olmalı. Açıklamaları hatırla ve yeniden dene.'}</p></div>`;
  aalt.textContent='Yeniden oyna';aalt.hidden=false;aalt.onclick=()=>startLevel(i);
- if(pass&&i<9){anext.textContent='Sonraki seviye';anext.onclick=()=>startLevel(i+1)}
+ if(pass&&i<9){anext.textContent='Sonraki oyun';anext.onclick=()=>startLevel(i+1)}
  else if(pass){anext.textContent='Büyük Final’e geç';anext.onclick=startFinal}
  else{anext.textContent='Haritaya dön';anext.onclick=()=>adlg.close()}
  anext.hidden=false;anext.focus();
@@ -1577,7 +1577,7 @@ function startFinal(){
 function showCert(n){
  const h=heroI!=null?HEROES[heroI]:HEROES[6],d=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
  $('as').textContent=n!=null?`${n} / 10 doğru`:'';adots.innerHTML='';
- abody.innerHTML=`<div class="cert"><div class="big-e" aria-hidden="true">${h[0]}</div><p>KültürSense</p><h3>Dijital Rehber Sertifikası</h3><div class="nm" id="cname"></div><p>10 seviyeyi ve Büyük Final’i başarıyla tamamladı.<br>Kahramanı: ${esc(h[1])} · ${esc(d)}</p></div>
+ abody.innerHTML=`<div class="cert"><div class="big-e" aria-hidden="true">${h[0]}</div><p>KültürSense</p><h3>Dijital Rehber Sertifikası</h3><div class="nm" id="cname"></div><p>${adv.done.length===10?'10 oyunu ve Büyük Final’i':'Büyük Final’i'} başarıyla tamamladı.<br>Kahramanı: ${esc(h[1])} · ${esc(d)}</p></div>
  <label class="noprint">Sertifikadaki ad (isteğe bağlı, hiçbir yere kaydedilmez)<input class="namei" id="cin" maxlength="40" autocomplete="off"></label>`;
  $('cin').oninput=e=>{$('cname').textContent=e.target.value};
  aalt.textContent='Kapat';aalt.hidden=false;aalt.onclick=()=>adlg.close();
@@ -1635,7 +1635,7 @@ function openSettings(){aOpen('Ayarlar','Seçimlerin bu cihazda saklanır');
  anext.textContent='Tamam';anext.hidden=false;anext.onclick=()=>adlg.close()}
 
 /* günün görevi */
-const DT=[['lv','Maceradan bir seviye bitir','macera'],['yz','“İnsan mı, yapay zekâ mı?” oyununu bitir','yz'],['map','Kültür haritasında 3 şehir keşfet','map'],['prompt','Kendi istemini yaz, 5 puana ulaş','prompt'],['fake','Sahte görüntü avında bir resmi çöz','fake'],['mini','Minikler’den bir oyunu kardeşinle bitir','mini']];
+const DT=[['lv','Maceradan bir oyun bitir','macera'],['yz','“İnsan mı, yapay zekâ mı?” oyununu bitir','yz'],['map','Kültür haritasında 3 şehir keşfet','map'],['prompt','Kendi istemini yaz, 5 puana ulaş','prompt'],['fake','Sahte görüntü avında bir resmi çöz','fake'],['mini','Minikler’den bir oyunu kardeşinle bitir','mini']];
 const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const today=()=>dstr(new Date()),yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
 function dTask(){const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return DT[n%DT.length]}
@@ -1652,9 +1652,9 @@ function dDraw(){if(!window.__ext)return;const t=dTask(),ok=DAY.done===today(),h
 
 /* oyun alanı */
 const TICO={"macera":"<path d=\"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z\"/><path d=\"M9 3v15M15 6v15\"/>","yz":"<rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M12 8V4H8M2 14h2M20 14h2M15 13v2M9 13v2\"/>","fake":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>","map":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z\"/>","prompt":"<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>","race":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0z\"/>","test":"<path d=\"M3 3v18h18M18 17V9M13 17V5M8 17v-3\"/>","mini":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01\"/>"};const svgI=(p,s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const TILES=[['macera','🗺️','Dijital macera','10 seviye ve Büyük Final','#ede4ff'],['yz','🤖','İnsan mı, yapay zekâ mı?','Yazıyı kimin yazdığını bul','#d6ecff'],['fake','🔍','Sahte görüntü avı','Resimdeki hataları yakala','#ffe1e6'],['map','🧭','Kültür haritası','Şehirleri keşfet, damga topla','#dff5e6'],['prompt','✍️','İstem atölyesi','Kendi istemini yaz','#fff1c7'],['race','🏆','Sınıf yarışması','Takımlarla akıllı tahtada','#ffe8d6'],['test','📊','Bilgi ölçer','Başlangıç ve bitiş testi','#e9e4f5'],['mini','🧸','Minikler','5-6 yaş için','#fff8dc']];
-function tileInfo(k){if(k==='macera')return `${adv.done.length}/10 seviye`;if(k==='map')return `${EXTRA.visited.length}/${CITY.length} şehir`;if(k==='fake')return `${EXTRA.fake.length}/${FAKE.length} resim`;if(k==='yz')return EXTRA.yzBest?`En iyi: ${EXTRA.yzBest}/6`:'';if(k==='prompt')return EXTRA.promptBest?`En iyi: ${EXTRA.promptBest}/6`:'';if(k==='test')return TEST.post?'İkisi de çözüldü':TEST.pre?'Bitiş testi seni bekliyor':'Önce başlangıç testini çöz';return ''}
-const TDEV={macera:['Karar verme, eleştirel düşünme ve sorumluluk gibi beceriler gelişir.','Ebru, çini, Karagöz gibi kültürel mirasımızı ve değerlerimizi 10 seviyede tanır.'],mini:['Sınıflandırma, sayma, görsel bellek ve ince motor beceriler gelişir.','Lale, nazar boncuğu, simit gibi kültürel ögeleri oyunla tanır.'],yz:['Dikkatli okuma ve ipuçlarından sonuç çıkarma becerisi gelişir.','İnsan yazısındaki duygunun ve kişisel deneyimin değerini fark eder. Kendi sesiyle Türkçe yazmanın önemini öğrenir.'],
+const TILES=[['macera','🗺️','Dijital macera','10 oyun ve Büyük Final','#ede4ff'],['yz','🤖','İnsan mı, yapay zekâ mı?','Yazıyı kimin yazdığını bul','#d6ecff'],['fake','🔍','Sahte görüntü avı','Resimdeki hataları yakala','#ffe1e6'],['map','🧭','Kültür haritası','Şehirleri keşfet, damga topla','#dff5e6'],['prompt','✍️','İstem atölyesi','Kendi istemini yaz','#fff1c7'],['race','🏆','Sınıf yarışması','Takımlarla akıllı tahtada','#ffe8d6'],['test','📊','Bilgi ölçer','Başlangıç ve bitiş testi','#e9e4f5'],['mini','🧸','Minikler','5-6 yaş için','#fff8dc']];
+function tileInfo(k){if(k==='macera')return `${adv.done.length}/10 oyun`;if(k==='map')return `${EXTRA.visited.length}/${CITY.length} şehir`;if(k==='fake')return `${EXTRA.fake.length}/${FAKE.length} resim`;if(k==='yz')return EXTRA.yzBest?`En iyi: ${EXTRA.yzBest}/6`:'';if(k==='prompt')return EXTRA.promptBest?`En iyi: ${EXTRA.promptBest}/6`:'';if(k==='test')return TEST.post?'İkisi de çözüldü':TEST.pre?'Bitiş testi seni bekliyor':'Önce başlangıç testini çöz';return ''}
+const TDEV={macera:['Karar verme, eleştirel düşünme ve sorumluluk gibi beceriler gelişir.','Ebru, çini, Karagöz gibi kültürel mirasımızı ve değerlerimizi 10 oyunda tanır.'],mini:['Sınıflandırma, sayma, görsel bellek ve ince motor beceriler gelişir.','Lale, nazar boncuğu, simit gibi kültürel ögeleri oyunla tanır.'],yz:['Dikkatli okuma ve ipuçlarından sonuç çıkarma becerisi gelişir.','İnsan yazısındaki duygunun ve kişisel deneyimin değerini fark eder. Kendi sesiyle Türkçe yazmanın önemini öğrenir.'],
 fake:['Görsel dikkat ve ayrıntıyı fark etme becerisi gelişir.','Tabeladaki yazım hatalarını yakalarken Türkçenin doğru yazımına özen göstermeyi öğrenir.'],
 map:['Harita okuma ve mekânsal düşünme becerisi gelişir.','16 şehrin kültürel mirasını tanır. Ülkemizin farklı bölgelerinin zenginliğini fark eder ve sahiplenir.'],
 prompt:['Yazılı anlatım ve düşünceyi düzenleme becerisi gelişir.','Yapay zekâdan kültürümüz hakkında doğru ve saygılı bilgi istemeyi öğrenir.'],
@@ -1665,7 +1665,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!
 
 /* kahraman dolabı ve rozetler */
 const ACC=[['🧢','Şapka',3],['🕶️','Gözlük',8],['🎀','Fiyonk',12],['🧣','Atkı',18],['👑','Taç',24],['🏅','Madalya',30]];
-const BADGES=[['🌱','İlk adım','İlk seviyeyi bitir',()=>adv.done.length>=1],['🔥','Üç gün seri','3 gün art arda günün görevini yap',()=>(DAY.best||0)>=3],['🧭','Harita kâşifi','Haritadaki bütün şehirleri keşfet',()=>EXTRA.visited.length>=CITY.length],['🔍','Sahte avcısı','Bütün sahte resimleri çöz',()=>EXTRA.fake.length>=FAKE.length],['🤖','Yazı dedektifi','İnsan mı, yapay zekâ mı? oyununda 6/6 yap',()=>EXTRA.yzBest>=6],['✍️','İstem ustası','Kendi isteminle 6/6 puan al',()=>EXTRA.promptBest>=6],['📊','Ölçüm tamam','Başlangıç ve bitiş testini çöz',()=>!!(TEST.pre&&TEST.post)],['🎓','Dijital Rehber','Büyük Final’i geç',()=>!!adv.cert]];
+const BADGES=[['🌱','İlk adım','İlk oyununu bitir',()=>adv.done.length>=1],['🔥','Üç gün seri','3 gün art arda günün görevini yap',()=>(DAY.best||0)>=3],['🧭','Harita kâşifi','Haritadaki bütün şehirleri keşfet',()=>EXTRA.visited.length>=CITY.length],['🔍','Sahte avcısı','Bütün sahte resimleri çöz',()=>EXTRA.fake.length>=FAKE.length],['🤖','Yazı dedektifi','İnsan mı, yapay zekâ mı? oyununda 6/6 yap',()=>EXTRA.yzBest>=6],['✍️','İstem ustası','Kendi isteminle 6/6 puan al',()=>EXTRA.promptBest>=6],['📊','Ölçüm tamam','Başlangıç ve bitiş testini çöz',()=>!!(TEST.pre&&TEST.post)],['🎓','Dijital Rehber','Büyük Final’i geç',()=>!!adv.cert]];
 const accHTML=()=>{const a=ACC.find(x=>x[0]===EXTRA.acc);return a&&starTotal()>=a[2]?`<span class="acc">${a[0]}</span>`:''};
 const badgesHTML=()=>`<div class="bdg" aria-label="Rozetler">${BADGES.map(([e,t,d,f])=>`<span class="${f()?'on':''}" title="${t}: ${d}">${e}</span>`).join('')}</div>`;
 function openDolap(){aOpen('Kahraman dolabı',`${starTotal()} yıldızın var`);const st=starTotal();
@@ -1675,7 +1675,7 @@ function openDolap(){aOpen('Kahraman dolabı',`${starTotal()} yıldızın var`);
 
 /* seviye hikâyeleri */
 const STORY=['Deniz tabletinde oyun oynarken ekranda “Bedava elmas kazandın, hemen tıkla!” yazısı belirdi. Kalbi hızlı hızlı attı. Sence tıklamalı mı? Güvenli olanları topla, tehlikelilerden kaç.','Elif yapay zekâdan ödev için yardım istedi ama sadece “anlat” yazdı. Gelen cevap çok uzun ve karışıktı. İyi bir istem nasıl yazılır? En iyi istemin balonunu patlat.','Kerem robot arkadaşına “Sen nasıl bu kadar çok şey biliyorsun?” diye sordu. Robot gülümsedi: “Çok sayıda örnekten öğrendim.” Kapıların arkasında yapay zekânın sırları var.','Ali’nin yarın bilim projesi var ve robot asistanı Akıllı yardıma hazır. Ama Ali her şeyi robota mı yaptırmalı? Taştan taşa zıpla, Ali’ye doğru yolu göster.','Yapay zekâ iyi verilerle öğrenir. Bozuk ya da yanlış veriler onu şaşırtır. Bugün sen bir veri bekçisisin: elmasları topla, virüslerden kaç.','Zeynep’in babaannesi ona eski bir sandık gösterdi. İçinde ebru kâğıtları, bir Karagöz tasviri ve çini bir tabak vardı. Kültürümüzün parçalarını eşleştir.','Mert, ünlü bir futbolcunun “Okulu bırakın” dediği bir video gördü. Ama bir şey tuhaftı: dudakları sesle tam uyuşmuyordu. Gerçeği sahteden ayırma zamanı.','Sınıfın mesaj grubunda biri, bir arkadaşının komik fotoğrafını paylaştı. Herkes gülüyordu ama Ayşe üzülmüştü. İnternette de kibar olmak gerekir. Topu en nazik cevaba at.','Sağduyu yapay zekâ dünyasının sözlüğünü hazırlıyordu ama kartlar karıştı. Dönen kartlardan doğru anlamı yakala, sözlüğü birlikte tamamlayalım.','Bir yapay zekâ, peri bacalarının Mısır’da olduğunu söyledi. Yanlış bilgi yayılırsa kültürümüz yanlış tanınır. Doğru feneri yak, adayı aydınlat.'];
-function startLevel(i){aStop();aOpen(`Seviye ${i+1}: ${LV[i].t}`,'Hikâye');
+function startLevel(i){aStop();aOpen(`Oyun ${i+1}: ${LV[i].t}`,'Hikâye');
  abody.innerHTML=`<div class="story"><svg aria-hidden="true"><use href="#owl"/></svg><p>${STORY[i]}</p></div>`;
  aalt.textContent='Dinle';aalt.hidden=!canSpeak();aalt.onclick=()=>speak(STORY[i]);
  anext.textContent='Oyuna başla';anext.hidden=false;anext.onclick=()=>{stopSpeak();startLevelGo(i)};vsay(STORY[i])}
@@ -1796,7 +1796,7 @@ function openKarne(){wide(1);aOpen('Öğrenci karnesi',new Date().toLocaleDateSt
  const acc=LV.map((l,i)=>lvAcc(i)),good=LV.filter((l,i)=>acc[i]!=null&&acc[i]>=80).map(l=>l.t),weak=LV.filter((l,i)=>acc[i]!=null&&acc[i]<60).map(l=>l.t);
  const wr={};alog.filter(e=>e.ok===false).forEach(e=>{const g=gName(e);wr[g]=(wr[g]||0)+1});const wtop=Object.entries(wr).sort((a,b)=>b[1]-a[1]).slice(0,3);
  abody.innerHTML=`<label class="namei">Öğrencinin adı (isteğe bağlı, kaydedilmez) <input id="kname" type="text" autocomplete="off"></label>
- <div class="karne"><div class="khead"><div><h2 id="kn">KültürSense karnesi</h2><p>${h?`Kahraman: ${h[0]} ${esc(h[1])} · `:''}${starTotal()}/30 yıldız · ${adv.done.length}/10 seviye${adv.cert?' · Dijital Rehber sertifikası':''}</p></div><svg width="56" height="56" aria-hidden="true"><use href="#owl"/></svg></div>
+ <div class="karne"><div class="khead"><div><h2 id="kn">KültürSense karnesi</h2><p>${h?`Kahraman: ${h[0]} ${esc(h[1])} · `:''}${starTotal()}/30 yıldız · ${adv.done.length}/10 oyun${adv.cert?' · Dijital Rehber sertifikası':''}</p></div><svg width="56" height="56" aria-hidden="true"><use href="#owl"/></svg></div>
  <table class="ptbl"><tr><th>Oyun</th><th>Yıldız</th><th>Doğru oranı</th></tr>${LV.map((l,i)=>`<tr><td>${i+1}. ${esc(l.t)}</td><td>${adv.done.includes(i)?'★'.repeat(adv.stars[i]||0)+'☆'.repeat(3-(adv.stars[i]||0)):'–'}</td><td>${acc[i]!=null?'%'+acc[i]:'–'}</td></tr>`).join('')}</table>
  <div class="kcols"><div><h4>Bilgi ölçer</h4><p>Başlangıç: <b>${TEST.pre?TEST.pre.s+'/10':'çözülmedi'}</b><br>Bitiş: <b>${TEST.post?TEST.post.s+'/10':'çözülmedi'}</b></p></div><div><h4>Güçlü olduğu konular</h4><p>${good.length?good.map(esc).join(', '):'Henüz yeterli veri yok'}</p></div><div><h4>Tekrar edilmesi önerilen</h4><p>${[...new Set([...weak,...wtop.map(x=>x[0])])].slice(0,4).map(esc).join(', ')||'Şu an yok'}</p></div></div>
  <h4>Rozetler</h4><p class="kb">${BADGES.filter(b=>b[3]()).map(b=>`${b[0]} ${b[1]}`).join(' · ')||'Henüz rozet yok'}</p><p class="small">Bu karne yalnızca bu cihazdaki oyunlardan hazırlandı.</p></div>`;
