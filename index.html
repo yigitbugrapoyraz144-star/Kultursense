@@ -399,6 +399,136 @@ section[hidden],.adultbar[hidden]{display:none!important}
 .kidprog{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
 .kidprog div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;font-weight:600;color:var(--soft)}
 .kidprog b{font:600 28px "Baloo 2",sans-serif;color:var(--p)}
+/* ek oyunlar */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;box-shadow:0 8px 24px #0003}
+.hi{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:700;opacity:.9;margin-bottom:4px}
+.daily{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-top:24px;padding:16px 20px;border-radius:16px;background:#fff;color:#1d1230}
+.daily .dtxt{display:flex;flex-direction:column;gap:2px;flex:1 1 240px}
+.daily .dl{font-size:14px;font-weight:700;color:#5b23b8}
+.daily b{font-size:18px}
+.drow{display:flex;align-items:center;gap:12px}
+.streak{font-weight:800;white-space:nowrap}
+.dok{font-weight:800;color:#1d8048}
+.daily .btn{min-height:44px;padding:0 18px;font-size:16px}
+.play .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:20px;border-radius:20px;border:2px solid transparent;background:var(--c);color:#1d1230;cursor:pointer;min-height:160px;transition:transform .12s,border-color .15s}
+.tile:hover{border-color:#5b23b8;transform:translateY(-3px)}
+.tile:active{transform:scale(.98)}
+.tile .te{font-size:44px;line-height:1;margin-bottom:8px}
+.tile b{font-family:'Baloo 2',sans-serif;font-size:20px;line-height:1.2}
+.tile small{font-size:15px;opacity:.8}
+.tile .ti{margin-top:auto;padding-top:8px;font-size:13px;font-weight:800;color:#5b23b8}
+.play .head{margin-bottom:24px}
+#adlg.wide{width:min(980px,calc(100% - 24px))}
+.story{display:flex;gap:16px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--pl);color:var(--ink)}
+.story svg{width:72px;height:72px;flex:none}
+.story p{font-size:19px;line-height:1.55;margin:0}
+.setl{display:grid;gap:8px}
+.set{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.set input{width:24px;height:24px;margin-top:2px;accent-color:#5b23b8}
+.set span{display:flex;flex-direction:column}
+.set small{opacity:.75}
+.tcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tcmp div{padding:16px;border-radius:12px;border:2px solid var(--line);text-align:center}
+.tcmp span{display:block;font-size:14px;opacity:.75}
+.tcmp b{font-size:32px;font-family:'Baloo 2',sans-serif}
+.yzg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yzc{position:relative;text-align:left;padding:20px 16px 16px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;line-height:1.5;cursor:pointer}
+.yzc:hover{border-color:#5b23b8}
+.yzl{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#5b23b8;color:#fff;font-weight:800;margin-right:8px}
+.yzc.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.yzc.w{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,var(--card))}
+.yzf{margin-top:12px;padding:12px 16px;border-radius:12px;font-size:17px}
+.yzf:empty{display:none}
+.yzf.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.yzf.no{background:color-mix(in srgb,var(--no) 12%,transparent)}
+@media(max-width:640px){.yzg{grid-template-columns:1fr}}
+.fkw{border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.fk{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.fkc{font-weight:800;margin:12px 0 4px}
+.fkl{margin:0;padding-left:20px}
+.fkl li{margin:4px 0}
+.fkhint{animation:fkp 1s ease-in-out infinite alternate}
+@keyframes fkp{to{opacity:.3}}
+.mapw{border-radius:16px;background:#d6ecff;padding:8px;overflow:hidden}
+.map{display:block;width:100%;height:auto}
+.pin{cursor:pointer}
+.pin:hover circle,.pin:focus circle{stroke-width:5}
+.pin:focus{outline:none}
+.pl{font:800 13px Nunito,sans-serif;fill:#1d1230;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.mcard2{margin-top:12px;padding:16px;border-radius:16px;border:2px solid var(--line)}
+.mcard2 h4{font-family:'Baloo 2',sans-serif;font-size:22px;margin:0 0 4px}
+.mq2{font-weight:800;margin-top:12px}
+.stamp{display:inline-block;margin-top:8px;padding:6px 12px;border:3px solid #b98700;border-radius:8px;color:#8a6500;font-weight:800;transform:rotate(-3deg)}
+.own{grid-column:1/-1;margin-top:24px;padding:24px;border-radius:20px;background:var(--card);border:2px solid var(--line)}
+.own h3{font-family:'Baloo 2',sans-serif;font-size:24px;margin:0 0 4px}
+.own textarea{width:100%;min-height:96px;margin:12px 0;padding:12px;border-radius:12px;border:2px solid var(--line);font:inherit;font-size:18px;background:var(--bg);color:var(--ink);resize:vertical}
+.own textarea:focus{outline:none;border-color:#5b23b8}
+.ownm{display:flex;align-items:center;gap:12px;font-weight:700}
+.ownm .bar{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.ownm .bar i{display:block;height:100%;background:#2fa86b;transform-origin:left;transition:transform .2s}
+.ownl{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.ownl li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:10px 12px;border-radius:12px;border:2px solid var(--line)}
+.ownl li.y{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.ownl small{flex-basis:100%;opacity:.75}
+.rbtn{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.rsc{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:16px}
+.rsc div{padding:10px 12px;border-radius:12px;border:3px solid var(--t);text-align:center}
+.rsc div.cur{background:color-mix(in srgb,var(--t) 18%,transparent)}
+.rsc span{display:block;font-weight:800;color:var(--t)}
+.rsc b{font-size:28px;font-family:'Baloo 2',sans-serif}
+.rturn{display:inline-block;padding:4px 12px;border-radius:8px;background:var(--t);color:#fff;font-weight:800}
+.rq{font-size:24px!important}
+.pod{list-style:none;padding:0;display:grid;gap:8px}
+.pod li{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:3px solid var(--t);font-size:20px}
+.pod em{margin-left:auto;font-style:normal;font-weight:800}
+.acc{position:absolute;top:-14px;right:-10px;font-size:32px}
+#herocard .av{position:relative}
+.bdg{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:8px 0}
+.bdg span{font-size:22px;filter:grayscale(1);opacity:.3}
+.bdg span.on{filter:none;opacity:1}
+.dh4{font-family:'Baloo 2',sans-serif;font-size:20px;margin:16px 0 8px}
+.accg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.accb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.accb span{font-size:34px}
+.accb.sel{border-color:#5b23b8;background:var(--pl)}
+.accb:disabled{opacity:.45;cursor:not-allowed}
+.bdl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.bdl li{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;padding:10px;border-radius:12px;border:2px solid var(--line);opacity:.55}
+.bdl li.on{opacity:1;border-color:#e0a100}
+.bdl li span{grid-row:span 2;font-size:28px}
+.together{grid-column:1/-1;padding:24px;border-radius:20px;background:#fff1c7;color:#1d1230}
+.together h3{font-family:'Baloo 2',sans-serif;font-size:24px;margin:0 0 8px}
+.together ul{margin:8px 0 16px}
+.ptbl{width:100%;border-collapse:collapse;margin:12px 0}
+.ptbl th,.ptbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.ptbl ul{margin:4px 0;padding-left:20px}
+.psel{display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:12px}
+.psel select{font:inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.plan h2,.karne h2{font-family:'Baloo 2',sans-serif;margin:0 0 8px}
+.ws2{margin-top:24px;padding-top:16px;border-top:2px dashed var(--line)}
+.wl{border-bottom:1px solid #999;height:32px}
+.khead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kcols h4{margin:8px 0 4px}
+.namei{display:flex;flex-direction:column;gap:4px;font-weight:700;margin-bottom:12px}
+.namei input,.pinl input{font:inherit;padding:10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.pinl{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.filep{cursor:pointer;margin:8px 0 16px}
+.ctop{list-style:none;padding:0}
+.ctop li{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid var(--line)}
+.ctop span{font-size:14px;opacity:.75}
+.priv{padding-left:20px}
+.priv li{margin:8px 0}
+.tbtn{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.fbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.nset{min-width:44px;min-height:44px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:800;font-size:16px;cursor:pointer}
+html.a-big header,html.a-big section,html.a-big footer,html.a-big dialog{zoom:1.12}
+html.a-read body{font-family:Verdana,Tahoma,sans-serif;letter-spacing:.02em;word-spacing:.08em;line-height:1.75}
+html.a-cb{--ok:#0b6bcb;--no:#c2410c}
+html.a-cb .opt.ok::after,html.a-cb .yzc.r::after{content:" ✓";font-weight:900}
+html.a-cb .opt.no::after,html.a-cb .yzc.w::after{content:" ✗";font-weight:900}
+@media print{body.printing .wl{border-color:#000}}
 </style>
 </head>
 <body>
@@ -427,10 +557,11 @@ section[hidden],.adultbar[hidden]{display:none!important}
     KültürSense
   </a>
   <div class="links" id="links">
-    <a href="#macera">Oyunlar</a>
+    <a href="#oyunlar">Oyunlar</a>
+    <a href="#macera">Macera</a>
     <a href="#minikler">Minikler</a>
-    <a href="#kutuphane">Sözlük</a>
     <a href="#atolye">Atölye</a>
+    <button class="nset" type="button" data-go="settings" aria-label="Ayarlar: yazı boyu, sesli mod, renkler" title="Ayarlar">Aa</button>
     <a href="#" class="ask" data-ask hidden>Sağduyu’ya sor</a>
     <button class="login" type="button" id="loginb">Aile / Öğretmen</button>
   </div>
@@ -443,12 +574,14 @@ section[hidden],.adultbar[hidden]{display:none!important}
 <section class="band hero" id="top">
   <div class="wrap">
     <div>
-      <h1>Oyna, öğren, yapay zekâyı akıllıca kullan.</h1>
-      <p class="lead">10 oyun ve bir büyük final. Kahramanını seç, seviyeleri aç, yıldızları topla.</p>
+      <p class="hi" id="hi">Merhaba</p>
+      <h1>Bugün ne oynayalım?</h1>
+      <p class="lead">Oyna, öğren, yapay zekâyı akıllıca kullan. Yıldız topla, rozet kazan, kahramanını süsle.</p>
       <div class="ctas">
-        <a class="btn y" href="#macera">Oynamaya başla</a>
+        <a class="btn y" href="#oyunlar">Oyunlara git</a>
         <a class="btn w" href="#minikler">Minikler köşesi</a>
       </div>
+      <div class="daily" id="daily"></div>
       <div class="prog">
         <strong id="progtxt">Henüz seviye açmadın. İlk oyunu seç.</strong>
         <div class="stars" id="stars" aria-hidden="true"></div>
@@ -509,6 +642,13 @@ section[hidden],.adultbar[hidden]{display:none!important}
   </div>
 </section>
 
+
+<section class="band play" id="oyunlar">
+  <div class="wrap">
+    <div class="head"><h2>Oyun alanı</h2><p>Bir oyun seç ve başla. Her oyun yapay zekâ hakkında başka bir şey öğretir.</p></div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
 
 <section class="band adv" id="macera">
   <div class="wrap">
@@ -574,6 +714,14 @@ section[hidden],.adultbar[hidden]{display:none!important}
         <button class="btn o" id="trysag" type="button" data-ask hidden>Sağduyu’ya gönder</button>
       </div>
     </div>
+    <div class="own" id="own">
+      <h3>Kendi istemini yaz</h3>
+      <p>Şimdi sıra sende. İstemini kendi cümlelerinle yaz; Sağduyu hangi parçaların olduğunu hemen kontrol etsin.</p>
+      <label for="ownt" class="sr-only" style="position:absolute;left:-9999px">Kendi istemin</label>
+      <textarea id="ownt" placeholder="Örnek: 6. sınıf öğrencisi için Karagöz’ü 5 cümlelik bir paragrafla anlat, kaynak göster."></textarea>
+      <div class="ownm"><span id="ownm"></span><div class="bar"><i id="ownbar"></i></div><b id="owns"></b></div>
+      <ul class="ownl" id="ownl"></ul>
+    </div>
   </div>
 </section>
 
@@ -590,6 +738,7 @@ section[hidden],.adultbar[hidden]{display:none!important}
       <div><b>2</b><span><strong>Cevabı tartışın</strong><p>“Bunun doğru olduğunu nereden anlarız?” diye sorun.</p></span></div>
       <div><b>3</b><span><strong>Günlük hayata taşıyın</strong><p>Gördüğünüz bir videoyu ya da haberi birlikte doğrulayın.</p></span></div>
     </div>
+    <div class="together" id="together"></div>
     <div class="act" id="actA"></div>
   </div>
 </section>
@@ -638,6 +787,13 @@ section[hidden],.adultbar[hidden]{display:none!important}
       <thead><tr><th>Oyun</th><th>Deneme</th><th>Doğru oranı</th><th>En zor soru</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
+    <div class="tbtn">
+      <button class="btn p" type="button" data-go="plan">Ders planları</button>
+      <button class="btn p" type="button" data-go="race">Sınıf yarışması</button>
+      <button class="btn o" type="button" data-go="karne">Öğrenci karnesi</button>
+      <button class="btn o" type="button" data-go="export">Sonuçları kaydet</button>
+      <button class="btn o" type="button" data-go="import">Sınıfı birleştir</button>
+    </div>
     <div class="act" id="actT"></div>
     <div class="tact">
       <button class="btn o" type="button" id="treset">Bu cihazın verilerini sıfırla</button>
@@ -662,12 +818,15 @@ section[hidden],.adultbar[hidden]{display:none!important}
         <li><a href="#minikler">Minikler köşesi</a></li>
         <li><a href="#kutuphane">Sözlük</a></li>
         <li><a href="#atolye">İstem atölyesi</a></li>
+        <li><button class="fbtn" type="button" data-go="proje">Proje hakkında</button></li>
+        <li><button class="fbtn" type="button" data-go="gizlilik">Gizlilik</button></li>
       </ul>
     </div>
   </div>
   <div class="wrap"><p class="small">Görev soruları ve kavram kartları bu site için hazırlanmış örneklerdir. Kişisel veri toplanmaz; yıldızlar, istatistikler ve aile/öğretmen şifresi yalnızca bu cihazda saklanır.</p></div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <dialog id="dlg" aria-labelledby="dt">
   <div class="dh">
     <div class="dtop"><h3 id="dt"></h3><button class="x" id="dx" type="button" aria-label="Kapat">×</button></div>
@@ -719,6 +878,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let EXTRA=Object.assign({visited:[],fake:[],yzBest:0,promptBest:0,acc:''},load('kultursense-extra',{})),DAY=load('kultursense-daily',{}),TEST=load('kultursense-test',{}),A11Y=load('kultursense-a11y',{});
+function a11yApply(){const r=document.documentElement;['big','read','cb'].forEach(k=>r.classList.toggle('a-'+k,!!A11Y[k]))}a11yApply();
 let alog=load('kultursense-log',[]);if(!Array.isArray(alog))alog=[];
 
 /* mobile menu */
@@ -959,7 +1120,7 @@ $('cevap').onclick=()=>{answer();$('ans').scrollIntoView({behavior:'smooth',bloc
 
 
 /* ---------- etkinlik raporu (aile + öğretmen) ---------- */
-function gName(e){if(e.k==='fin')return 'Büyük Final';if(e.k==='mini')return 'Minikler: '+e.g;const i=+String(e.k).slice(2);return typeof LV!=='undefined'&&LV[i]?`${i+1}. ${LV[i].t}`:e.k}
+function gName(e){if(e.k==='fin')return 'Büyük Final';if(e.k==='oyun')return e.g;if(e.k==='mini')return 'Minikler: '+e.g;const i=+String(e.k).slice(2);return typeof LV!=='undefined'&&LV[i]?`${i+1}. ${LV[i].t}`:e.k}
 function tFmt(t){const d=new Date(t);return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}
 function actDraw(){['actA','actT'].forEach(id=>{const box=$(id);if(!box)return;
  if(!alog.length){box.innerHTML='<h3>Çocuğun yaptıkları</h3><p class="aempty">Henüz oyun oynanmadı. Çocuk oynadıkça burada hangi oyunu oynadığı ve hangi soruda yanıldığı görünür.</p>';return}
@@ -1006,7 +1167,7 @@ const mDots=(t,c)=>$('mdots').innerHTML=Array.from({length:t},(_,k)=>`<i class="
 function mAsk(t,v){MS.c=MS.fb='';$('mq').textContent=t;MS.voice=v||t;$('mfb').textContent='';$('mfb').className='mfb';MS.lock=0;say(MS.voice)}
 function mOk(el,msg,next){const tok=MS;MS.lock=1;if(el)el.classList.add('ok');const p=rnd(MPR);$('mfb').textContent=p+'. '+msg;$('mfb').className='mfb ok';sayW(p+'! '+msg).then(()=>{if(MS===tok)next()})}
 function mNo(el,msg){logA({k:'mini',g:MG[MS.i].t,q:$('mq').textContent,ok:false,c:MS.c||'',fb:MS.fb||''});if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}$('mfb').textContent=msg;$('mfb').className='mfb no';say(msg)}
-function mWin(lesson){const i=MS.i;logA({k:'mini',g:MG[i].t,end:100});let s=STK.find(x=>!mstk.includes(x));if(s){mstk.push(s);store(MSTK,mstk);mstkDraw()}else s=rnd(STK);
+function mWin(lesson){const i=MS.i;dEvent('mini');logA({k:'mini',g:MG[i].t,end:100});let s=STK.find(x=>!mstk.includes(x));if(s){mstk.push(s);store(MSTK,mstk);mstkDraw()}else s=rnd(STK);
  $('mdots').innerHTML='';$('mq').textContent='Oyun bitti';$('mfb').textContent=lesson;$('mfb').className='mfb';
  $('marea').innerHTML=`<div class="mwin"><span class="mst">${s}</span><p>Yeni çıkartma kazandın</p><div class="mwb"><button class="btn p" id="magain" type="button">Bir daha oyna</button><button class="btn o" id="mmenu" type="button">Başka oyun</button></div></div>`;
  $('magain').onclick=()=>mPlay(i);$('mmenu').onclick=mMenu;say('Oyun bitti. Yeni bir çıkartma kazandın. '+lesson)}
@@ -1099,7 +1260,7 @@ function teacher(){
 let armed=false;const tr=$('treset');
 tr.onclick=()=>{
  if(!armed){armed=true;tr.textContent='Emin misiniz? Silmek için tekrar basın';setTimeout(()=>{armed=false;tr.textContent='Bu cihazın verilerini sıfırla'},4000);return}
- armed=false;done=[];stats={};store('kultursense-done',done);store('kultursense-stats',stats);store('kultursense-mini-seen',[]);adv={done:[],stars:{}};heroI=null;store('kultursense-levels',adv);try{localStorage.removeItem('kultursense-hero')}catch(e){}alog=[];store('kultursense-log',[]);actDraw();renderAdv();tr.textContent='Bu cihazın verilerini sıfırla';$('tnote').textContent='Veriler sıfırlandı.';render();
+ armed=false;done=[];stats={};store('kultursense-done',done);store('kultursense-stats',stats);store('kultursense-mini-seen',[]);adv={done:[],stars:{}};heroI=null;store('kultursense-levels',adv);try{localStorage.removeItem('kultursense-hero')}catch(e){}alog=[];store('kultursense-log',[]);actDraw();EXTRA={visited:[],fake:[],yzBest:0,promptBest:0,acc:''};DAY={};TEST={};['extra','daily','test'].forEach(k=>store('kultursense-'+k,k==='extra'?EXTRA:{}));dDraw();togetherDraw();renderAdv();tr.textContent='Bu cihazın verilerini sıfırla';$('tnote').textContent='Veriler sıfırlandı.';render();
 };
 
 /* ---------- dijital macera ---------- */
@@ -1143,9 +1304,9 @@ const lockI='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
 function renderAdv(){
  setTimeout(render);
  const h=heroI!=null?HEROES[heroI]:null,n=adv.done.length;
- $('herocard').innerHTML=h?`<div class="av" aria-hidden="true">${h[0]}</div><h3>${esc(h[1])}</h3><small>Süper gücü: ${esc(h[2])}</small><div class="lvbar" role="progressbar" aria-label="Macera ilerlemesi" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${n}"><i style="transform:scaleX(${n/10})"></i></div><small>${n} / 10 seviye${adv.cert?' · Sertifika alındı':''}</small><button class="btn o" type="button" id="hpick">Kahramanı değiştir</button>`
+ $('herocard').innerHTML=h?`<div class="av" aria-hidden="true">${h[0]}${window.__ext?accHTML():''}</div><h3>${esc(h[1])}</h3><small>Süper gücü: ${esc(h[2])}</small><div class="lvbar" role="progressbar" aria-label="Macera ilerlemesi" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${n}"><i style="transform:scaleX(${n/10})"></i></div><small>${n} / 10 seviye${adv.cert?' · Sertifika alındı':''}</small>${window.__ext?badgesHTML():''}<div class="ctas" style="justify-content:center;gap:8px"><button class="btn o" type="button" id="hpick">Kahramanı değiştir</button>${window.__ext?'<button class="btn p" type="button" data-go="dolap">Kahraman dolabı</button>':''}</div>`
  :`<div class="av" aria-hidden="true"><svg width="72" height="72"><use href="#owl"/></svg></div><h3>Kahramanını seç</h3><small>Maceraya hangi kahramanla çıkacaksın?</small><button class="btn p" type="button" id="hpick">Kahraman seç</button>`;
- $('hpick').onclick=pickHero;
+ $('hpick').onclick=pickHero;if(window.__ext){dDraw();togetherDraw()}
  $('path').innerHTML=LV.map((l,i)=>{const op=unlocked(i),st=adv.stars[i]||0,dn=adv.done.includes(i);
   return `<li><button class="lv${dn?' done':''}" type="button" data-i="${i}" ${op?'':'disabled'} aria-label="Seviye ${i+1}: ${esc(l.t)}${op?'':', kilitli'}"><span class="n">${op?'':lockI}Seviye ${i+1}<span class="s">${dn?[0,1,2].map(k=>miniStar(k<st)).join(''):''}</span></span><b>${esc(l.t)}</b><small>${esc(l.d)}</small></button></li>`}).join('')
  +`<li><button class="lv fin" type="button" data-i="f" ${finalOpen()?'':'disabled'}><span class="n">${finalOpen()?'':lockI}Büyük Final</span><b>Dijital Rehber sınavı</b><small>${finalOpen()?'Karışık sorular, sonunda sertifika.':'10 seviyeyi bitirince açılır.'}</small></button></li>`;
@@ -1165,7 +1326,7 @@ function pickHero(then){
 function drawADots(){adots.innerHTML=aRun.items.map((q,k)=>`<i class="${k<aRun.res.length?(aRun.res[k]?'ok':'no'):k===aRun.i?'cur':''}"></i>`).join('')}
 function logA(e){e.t=Date.now();alog.push(e);if(alog.length>400)alog=alog.slice(-400);store('kultursense-log',alog);if(typeof actDraw==='function')actDraw()}
 function track(key,it,r){if(it){const c=(it.o||[]).find(x=>x[1]);logA({k:key,q:it.q,ok:!!r,c:c?c[0]:'',fb:it.fb||(c&&typeof c[2]==='string'?c[2]:'')})}else logA({k:key,end:Math.round(r*100)});const s=stats[key]||(stats[key]={tries:0,best:null,ans:0,cor:0,miss:{}});if(it){s.ans++;if(r)s.cor++;else s.miss[it.q]=(s.miss[it.q]||0)+1}else{s.tries++;s.best=Math.max(s.best??0,Math.round(r*100))}store('kultursense-stats',stats);if(typeof teacher==='function')teacher()}
-function startLevel(i){
+function startLevelGo(i){
  const l=LV[i];aStop();
  aOpen(`Seviye ${i+1}: ${l.t}`,l.d);
  const end=r=>{track('lv'+i,null,r);endLevel(i,r)},onAns=(it,r)=>track('lv'+i,it,r);
@@ -1237,7 +1398,7 @@ function runMatch(cb){
 }
 function endLevel(i,r){
  aStop();const pass=r>=.6,stars=r>=.9?3:r>=.75?2:pass?1:0,first=pass&&!adv.done.includes(i);
- if(pass){if(!adv.done.includes(i))adv.done.push(i);adv.stars[i]=Math.max(adv.stars[i]||0,stars);store('kultursense-levels',adv);renderAdv()}
+ if(pass){dEvent('lv');if(!adv.done.includes(i))adv.done.push(i);adv.stars[i]=Math.max(adv.stars[i]||0,stars);store('kultursense-levels',adv);renderAdv()}
  const h=heroI!=null?HEROES[heroI]:null;
  $('as').textContent='Seviye bitti';adots.innerHTML='';
  abody.innerHTML=`<div class="end">${h?`<div class="big-e" aria-hidden="true">${h[0]}</div>`:''}<div class="big3">${[0,1,2].map(k=>starSvg(k<stars,k<stars?'pop':'','var(--line)')).join('')}</div>
@@ -1272,7 +1433,7 @@ renderAdv();render();
 const ROLEN={aile:'Aile',ogretmen:'Öğretmen'};
 let role=null;try{role=sessionStorage.getItem('kultursense-role')}catch(e){}
 async function hpin(p){const t=new TextEncoder().encode('kultursense:'+p);try{const h=await crypto.subtle.digest('SHA-256',t);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){let x=7;for(const c of 'kultursense:'+p)x=(x*31+c.charCodeAt(0))|0;return 'h'+x}}
-function applyRole(){document.querySelectorAll('[data-adult]').forEach(sec=>sec.hidden=!(role&&sec.dataset.adult.split(' ').includes(role)));$('adultbar').hidden=!role;
+function applyRole(){document.querySelectorAll('[data-adult]').forEach(sec=>sec.hidden=!(role&&sec.dataset.adult.split(' ').includes(role))&&!(window.projOpen&&(sec.id==='proje'||sec.id==='sonuclar')));$('adultbar').hidden=!role;
  if(role){$('adultwho').textContent=ROLEN[role]+' girişi açık';$('abogr').hidden=role!=='ogretmen'}$('loginb').textContent=role?ROLEN[role]+' paneli':'Aile / Öğretmen'}
 function loginDlg(){aStop();aOpen('Aile / Öğretmen girişi','Bu bölüm yetişkinler içindir');
  abody.innerHTML=`<p>Kim giriş yapıyor?</p><div class="roles"><button class="opt" data-r="aile" type="button">Aile</button><button class="opt" data-r="ogretmen" type="button">Öğretmen</button></div><div id="pinbox"></div>`;
@@ -1293,6 +1454,213 @@ function pinStep(r){const has=load('kultursense-pin-'+r,null);
 $('loginb').onclick=()=>{if(role)location.hash=role==='aile'?'#aile':'#ogretmen';else loginDlg()};
 $('logout').onclick=()=>{role=null;try{sessionStorage.removeItem('kultursense-role')}catch(e){}applyRole();location.hash='#top'};
 applyRole();
+/* ---------- ek oyunlar ve araçlar ---------- */
+const xsave=()=>store('kultursense-extra',EXTRA);
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,3200)}
+function vsay(t){if(A11Y.voice&&canSpeak())speak(t)}
+function wide(on){adlg.classList.toggle('wide',!!on)}
+adlg.addEventListener('close',()=>wide(0));
+const starTotal=()=>Object.values(adv.stars||{}).reduce((a,b)=>a+(+b||0),0);
+
+/* ayarlar */
+const A11L=[['big','Büyük yazı','Yazılar ve düğmeler büyür'],['read','Kolay okunan yazı','Harfler ve satırlar arası açılır'],['voice','Sesli mod','Sorular ve hikâyeler kendiliğinden sesli okunur'],['cb','Renk körü dostu','Doğru ve yanlış, renk yanında işaretle de gösterilir']];
+function openSettings(){aOpen('Ayarlar','Seçimlerin bu cihazda saklanır');
+ abody.innerHTML=`<div class="setl">${A11L.map(([k,t,d])=>`<label class="set"><input type="checkbox" data-k="${k}" ${A11Y[k]?'checked':''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}</div>`;
+ abody.querySelectorAll('input').forEach(i=>i.onchange=()=>{A11Y[i.dataset.k]=i.checked;store('kultursense-a11y',A11Y);a11yApply();if(i.dataset.k==='voice'&&i.checked)vsay('Sesli mod açık.')});
+ anext.textContent='Tamam';anext.hidden=false;anext.onclick=()=>adlg.close()}
+
+/* günün görevi */
+const DT=[['lv','Maceradan bir seviye bitir','macera'],['yz','“İnsan mı, yapay zekâ mı?” oyununu bitir','yz'],['map','Kültür haritasında 3 şehir keşfet','map'],['prompt','Kendi istemini yaz, 5 puana ulaş','prompt'],['fake','Sahte görüntü avında bir resmi çöz','fake'],['mini','Minikler’den bir oyunu kardeşinle bitir','mini']];
+const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const today=()=>dstr(new Date()),yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+function dTask(){const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return DT[n%DT.length]}
+const streak=()=>DAY.done===today()||DAY.done===yday()?DAY.streak||0:0;
+function dEvent(k){if(!window.__ext)return;const t=dTask(),td=today();if(t[0]!==k||DAY.done===td)return;
+ if(k==='map'){DAY.cnt=(DAY.cday===td?DAY.cnt||0:0)+1;DAY.cday=td;store('kultursense-daily',DAY);if(DAY.cnt<3){dDraw();return}}
+ DAY.streak=DAY.done===yday()?(DAY.streak||0)+1:1;DAY.best=Math.max(DAY.best||0,DAY.streak);DAY.done=td;DAY.total=(DAY.total||0)+1;store('kultursense-daily',DAY);dDraw();
+ toast(`Günün görevi tamam. Seri: ${DAY.streak} gün`);vsay('Tebrikler! Günün görevini tamamladın.')}
+function dDraw(){if(!window.__ext)return;const t=dTask(),ok=DAY.done===today(),h=heroI!=null?HEROES[heroI]:null,s=streak();
+ $('hi').textContent=h?`${h[0]} Merhaba, ${h[1]}`:'Merhaba';
+ const extra=t[0]==='map'&&!ok&&DAY.cday===today()?` (${DAY.cnt||0}/3)`:'';
+ $('daily').innerHTML=`<div class="dtxt"><span class="dl">Günün görevi</span><b>${esc(t[1])}${extra}</b></div><div class="drow">${ok?'<span class="dok">Tamamlandı</span>':`<button class="btn y" type="button" data-go="${t[2]}">Başla</button>`}<span class="streak" title="Art arda görev yaptığın gün">🔥 ${s} gün seri</span></div>`;
+ tilesDraw()}
+
+/* oyun alanı */
+const TILES=[['macera','🗺️','Dijital macera','10 seviye ve Büyük Final','#ede4ff'],['yz','🤖','İnsan mı, yapay zekâ mı?','Yazıyı kimin yazdığını bul','#d6ecff'],['fake','🔍','Sahte görüntü avı','Resimdeki hataları yakala','#ffe1e6'],['map','🧭','Kültür haritası','Şehirleri keşfet, damga topla','#dff5e6'],['prompt','✍️','İstem atölyesi','Kendi istemini yaz','#fff1c7'],['race','🏆','Sınıf yarışması','Takımlarla akıllı tahtada','#ffe8d6'],['test','📊','Bilgi ölçer','Başlangıç ve bitiş testi','#e9e4f5'],['mini','🧸','Minikler','5-6 yaş için','#fff8dc']];
+function tileInfo(k){if(k==='macera')return `${adv.done.length}/10 seviye`;if(k==='map')return `${EXTRA.visited.length}/${CITY.length} şehir`;if(k==='fake')return `${EXTRA.fake.length}/${FAKE.length} resim`;if(k==='yz')return EXTRA.yzBest?`En iyi: ${EXTRA.yzBest}/6`:'';if(k==='prompt')return EXTRA.promptBest?`En iyi: ${EXTRA.promptBest}/6`:'';if(k==='test')return TEST.post?'İkisi de çözüldü':TEST.pre?'Bitiş testi seni bekliyor':'Önce başlangıç testini çöz';return ''}
+function tilesDraw(){if(!window.__ext)return;$('tiles').innerHTML=TILES.map(([k,e,t,d,c])=>{const i=tileInfo(k);return `<button class="tile" type="button" data-go="${k}" style="--c:${c}"><span class="te" aria-hidden="true">${e}</span><b>${t}</b><small>${d}</small>${i?`<span class="ti">${i}</span>`:''}</button>`}).join('')}
+const GO={macera:()=>$('macera').scrollIntoView({behavior:'smooth'}),mini:()=>$('minikler').scrollIntoView({behavior:'smooth'}),prompt:()=>{$('own').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('ownt').focus(),500)},yz:openYZ,fake:openFake,map:openMap,race:openRace,test:openTest,settings:openSettings,plan:openPlans,karne:openKarne,export:openExport,import:openImport,dolap:openDolap,proje:showProj,gizlilik:openPriv};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const f=GO[b.dataset.go];if(f){e.preventDefault();f()}});
+
+/* kahraman dolabı ve rozetler */
+const ACC=[['🧢','Şapka',3],['🕶️','Gözlük',8],['🎀','Fiyonk',12],['🧣','Atkı',18],['👑','Taç',24],['🏅','Madalya',30]];
+const BADGES=[['🌱','İlk adım','İlk seviyeyi bitir',()=>adv.done.length>=1],['🔥','Üç gün seri','3 gün art arda günün görevini yap',()=>(DAY.best||0)>=3],['🧭','Harita kâşifi','Haritadaki bütün şehirleri keşfet',()=>EXTRA.visited.length>=CITY.length],['🔍','Sahte avcısı','Bütün sahte resimleri çöz',()=>EXTRA.fake.length>=FAKE.length],['🤖','Yazı dedektifi','İnsan mı, yapay zekâ mı? oyununda 6/6 yap',()=>EXTRA.yzBest>=6],['✍️','İstem ustası','Kendi isteminle 6/6 puan al',()=>EXTRA.promptBest>=6],['📊','Ölçüm tamam','Başlangıç ve bitiş testini çöz',()=>!!(TEST.pre&&TEST.post)],['🎓','Dijital Rehber','Büyük Final’i geç',()=>!!adv.cert]];
+const accHTML=()=>{const a=ACC.find(x=>x[0]===EXTRA.acc);return a&&starTotal()>=a[2]?`<span class="acc">${a[0]}</span>`:''};
+const badgesHTML=()=>`<div class="bdg" aria-label="Rozetler">${BADGES.map(([e,t,d,f])=>`<span class="${f()?'on':''}" title="${t}: ${d}">${e}</span>`).join('')}</div>`;
+function openDolap(){aOpen('Kahraman dolabı',`${starTotal()} yıldızın var`);const st=starTotal();
+ abody.innerHTML=`<h4 class="dh4">Aksesuarlar</h4><div class="accg">${ACC.map(([e,t,n])=>`<button class="accb${EXTRA.acc===e?' sel':''}" type="button" data-e="${e}" ${st>=n?'':'disabled'}><span>${e}</span><b>${t}</b><small>${st>=n?(EXTRA.acc===e?'Takılı':'Tak'):n+' yıldızla açılır'}</small></button>`).join('')}</div><h4 class="dh4">Rozetler</h4><ul class="bdl">${BADGES.map(([e,t,d,f])=>`<li class="${f()?'on':''}"><span>${e}</span><b>${t}</b><small>${f()?'Kazandın':d}</small></li>`).join('')}</ul>`;
+ abody.querySelectorAll('.accb').forEach(b=>b.onclick=()=>{EXTRA.acc=EXTRA.acc===b.dataset.e?'':b.dataset.e;xsave();renderAdv();openDolap()});
+ anext.textContent='Tamam';anext.hidden=false;anext.onclick=()=>adlg.close()}
+
+/* seviye hikâyeleri */
+const STORY=['Deniz tabletinde oyun oynarken ekranda “Bedava elmas kazandın, hemen tıkla!” yazısı belirdi. Kalbi hızlı hızlı attı. Sence tıklamalı mı? Güvenli olanları topla, tehlikelilerden kaç.','Elif yapay zekâdan ödev için yardım istedi ama sadece “anlat” yazdı. Gelen cevap çok uzun ve karışıktı. İyi bir istem nasıl yazılır? En iyi istemin balonunu patlat.','Kerem robot arkadaşına “Sen nasıl bu kadar çok şey biliyorsun?” diye sordu. Robot gülümsedi: “Çok sayıda örnekten öğrendim.” Kapıların arkasında yapay zekânın sırları var.','Ali’nin yarın bilim projesi var ve robot asistanı Akıllı yardıma hazır. Ama Ali her şeyi robota mı yaptırmalı? Taştan taşa zıpla, Ali’ye doğru yolu göster.','Yapay zekâ iyi verilerle öğrenir. Bozuk ya da yanlış veriler onu şaşırtır. Bugün sen bir veri bekçisisin: elmasları topla, virüslerden kaç.','Zeynep’in babaannesi ona eski bir sandık gösterdi. İçinde ebru kâğıtları, bir Karagöz tasviri ve çini bir tabak vardı. Kültürümüzün parçalarını eşleştir.','Mert, ünlü bir futbolcunun “Okulu bırakın” dediği bir video gördü. Ama bir şey tuhaftı: dudakları sesle tam uyuşmuyordu. Gerçeği sahteden ayırma zamanı.','Sınıfın mesaj grubunda biri, bir arkadaşının komik fotoğrafını paylaştı. Herkes gülüyordu ama Ayşe üzülmüştü. İnternette de kibar olmak gerekir. Topu en nazik cevaba at.','Sağduyu yapay zekâ dünyasının sözlüğünü hazırlıyordu ama kartlar karıştı. Dönen kartlardan doğru anlamı yakala, sözlüğü birlikte tamamlayalım.','Bir yapay zekâ, peri bacalarının Mısır’da olduğunu söyledi. Yanlış bilgi yayılırsa kültürümüz yanlış tanınır. Doğru feneri yak, adayı aydınlat.'];
+function startLevel(i){aStop();aOpen(`Seviye ${i+1}: ${LV[i].t}`,'Hikâye');
+ abody.innerHTML=`<div class="story"><svg aria-hidden="true"><use href="#owl"/></svg><p>${STORY[i]}</p></div>`;
+ aalt.textContent='Dinle';aalt.hidden=!canSpeak();aalt.onclick=()=>speak(STORY[i]);
+ anext.textContent='Oyuna başla';anext.hidden=false;anext.onclick=()=>{stopSpeak();startLevelGo(i)};vsay(STORY[i])}
+
+/* bilgi ölçer: başlangıç ve bitiş testi */
+const TQ=[['Yapay zekâya yanlış bilgi verilirse ne olur?','Hatalı sonuç üretebilir','Her zaman doğruyu bulur','Bilgisayar kapanır'],['Hangisi yapay zekânın yanlış kullanımıdır?','Ödevi yapay zekâya yazdırıp “ben yazdım” demek','Anlamadığım bir konuyu açıklamasını istemek','Yazım hatalarımı kontrol ettirmek'],['Deepfake nedir?','Yapay zekâ ile yapılmış sahte görüntü ya da ses','Bir bilgisayar oyunu','Bir fotoğraf makinesi'],['Yapay zekâ “Karagöz bir Japon oyunudur” dedi. Ne yaparsın?','Güvenilir bir kaynaktan kontrol ederim','Hemen inanırım','Arkadaşlarıma paylaşırım'],['Hangisi etik bir davranıştır?','Yapay zekâ ile yaptığım resimde bunu belirtmek','Birinin sesini izinsiz taklit ettirmek','Arkadaşımın fotoğrafını izinsiz değiştirmek'],['Şaşırtıcı bir haber gördün. İlk ne yaparsın?','Haberin kaynağına bakarım','Hemen paylaşırım','Yorumları okuyup inanırım'],['Hangisi daha iyi bir istemdir?','“6. sınıf için ebru sanatını 5 cümlede anlat.”','“Ebru anlat.”','“Bir şey yaz.”'],['Şüpheli bir videoda ilk neye bakarsın?','Videoyu kimin yayımladığına','Kaç kişinin beğendiğine','Videonun müziğine'],['Yapay zekâ ile sohbet ederken hangisini paylaşmamalısın?','Ev adresimi','Sevdiğim rengi','Okuduğum kitabın adını'],['Yapay zekânın verdiği bilgi her zaman doğru mudur?','Hayır, kontrol etmek gerekir','Evet, her zaman doğrudur','Sadece uzun cevaplar doğrudur']];
+function openTest(){aOpen('Bilgi ölçer','10 soru · Doğru cevaplar sonda gösterilmez');const p=TEST.pre,q=TEST.post;
+ const cmp=p?`<div class="tcmp"><div><span>Başlangıç</span><b>${p.s}/10</b></div><div><span>Bitiş</span><b>${q?q.s+'/10':'–'}</b></div></div>`:'';
+ abody.innerHTML=`<div class="story"><svg aria-hidden="true"><use href="#owl"/></svg><p>${!p?'Oyunlara başlamadan önce ne bildiğini görelim. Bilmiyorsan tahmin et, sorun değil. Bu bir sınav değil.':!q?'Başlangıç testini çözdün. Oyunları oynadıktan sonra bitiş testini çöz ve ne kadar öğrendiğini gör.':'İki testi de çözdün. İstersen bitiş testini yeniden çözebilirsin.'}</p></div>${cmp}`;
+ anext.textContent=!p?'Başlangıç testine başla':'Bitiş testine başla';anext.hidden=false;anext.onclick=()=>runTest(!p?'pre':'post');
+ if(!p){aalt.hidden=true}else{aalt.textContent='Başlangıç testini yeniden çöz';aalt.hidden=!!q;aalt.onclick=()=>runTest('pre')}}
+function runTest(kind){const ord=TQ.map((x,i)=>i),ans=[];let i=0;anext.hidden=true;aalt.hidden=true;
+ const show=()=>{if(i>=TQ.length){const s=ans.filter(Boolean).length;TEST[kind]={s,a:ans,at:Date.now()};store('kultursense-test',TEST);logA({k:'oyun',g:kind==='pre'?'Başlangıç testi':'Bitiş testi',end:s*10});tilesDraw();actDraw();
+   const p=TEST.pre;abody.innerHTML=`<div class="story"><svg aria-hidden="true"><use href="#owl"/></svg><p>${kind==='pre'?`Teşekkürler. ${s} soruyu doğru bildin. Şimdi oyunlara geç; sonunda bitiş testini çöz.`:p?`Başlangıçta ${p.s}, şimdi ${s} doğru. ${s>p.s?'Harika, gelişimini görüyorsun.':'Oyunları tekrar oynayıp yeniden deneyebilirsin.'}`:`${s} soruyu doğru bildin.`}</p></div>`;
+   vsay(abody.textContent);anext.textContent='Kapat';anext.hidden=false;anext.onclick=()=>adlg.close();return}
+  const q=TQ[ord[i]],opts=shuffle([[q[1],1],[q[2],0],[q[3],0]]);$('as').textContent=`${kind==='pre'?'Başlangıç':'Bitiş'} testi · ${i+1} / 10`;
+  abody.innerHTML=`<p class="q">${esc(q[0])}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${esc(o[0])}</button>`).join('')}</div>`;vsay(q[0]);
+  abody.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[ord[i]]=!!opts[+b.dataset.k][1];i++;show()})};show()}
+
+/* insan mı, yapay zekâ mı */
+const YZ=[['Dün dedemle bahçede domates topladık, ellerimiz toprak oldu ama çok güldük.','Domates, besleyici değeri yüksek ve birçok yemekte kullanılan çok yönlü bir sebzedir.',1,'Yapay zekâ yazıları çoğu zaman genel bilgi verir; içinde kişisel bir anı yoktur.'],['Kapadokya, eşsiz doğal güzellikleri ve zengin tarihiyle ziyaretçilerine unutulmaz bir deneyim sunan büyüleyici bir bölgedir.','Kapadokya’da balona binemedik çünkü rüzgâr çıktı. Ben de biraz üzüldüm.',0,'Çok süslü ve reklam gibi genel cümleler yapay zekânın ipucu olabilir.'],['Nasreddin Hoca 1850 yılında İstanbul’da doğmuş ünlü bir ressamdır.','Nasreddin Hoca’nın fıkralarını en çok babaannem anlatır.',0,'Yapay zekâ bazen kendinden emin bir şekilde bilgi uydurur. Nasreddin Hoca ressam değildir.'],['Kedim sabah yüzümü yalayarak beni uyandırdı. Okula geç kalıyordum.','Kediler bağımsız yapıları ve sevimli davranışlarıyla dünya çapında sevilen evcil hayvanlardır.',1,'Gerçek bir yaşanmışlık yerine herkesin bildiği genel bilgiler yazılmış.'],['Ödevimi bitirdim ama matematikte bir soruyu anlamadım, yarın öğretmenime soracağım.','Elbette! İşte matematik ödevin için adım adım çözüm: Birinci adım…',1,'“Elbette! İşte…” gibi kalıplar yapay zekâ cevaplarında çok görülür.'],['Ebru sanatı; sabır, yaratıcılık ve estetiğin mükemmel uyumunu yansıtan, nesilden nesile aktarılan değerli bir mirastır.','Okulda ebru yaptık. İlk denemede boyam suya batıp gitti, ikincisinde lale çıktı.',0,'Kusursuz ama kimseye ait olmayan süslü cümleler yapay zekânın ipucu olabilir.'],['Bugün maçta gol attım ama ayakkabımın bağı çözüldüğü için az kalsın düşüyordum.','Futbol; takım çalışmasını, disiplini ve fiziksel sağlığı destekleyen, dünyanın en popüler sporlarından biridir.',1,'Kişisel deneyim yok, ansiklopedi gibi genel bir anlatım var.'],['Bir yapay zekâ modeli olarak duygularım yok ama bu konuda sana yardımcı olabilirim.','Bu sabah çok uykum vardı. Kahvaltıda annem simit aldı.',0,'Bazen yapay zekâ kendini ele verir: “Bir yapay zekâ modeli olarak…”']];
+function openYZ(){wide(1);const qs=shuffle(YZ).slice(0,6);let i=0,ok=0;aOpen('İnsan mı, yapay zekâ mı?','');
+ const show=()=>{if(i>=qs.length){EXTRA.yzBest=Math.max(EXTRA.yzBest||0,ok);xsave();logA({k:'oyun',g:'İnsan mı, yapay zekâ mı?',end:Math.round(ok/6*100)});dEvent('yz');tilesDraw();renderAdv();
+   abody.innerHTML=`<div class="story"><svg aria-hidden="true"><use href="#owl"/></svg><p>${ok}/6 doğru. İpuçlarını hatırla: kişisel anı yoksa, cümleler çok genel ve süslüyse, kendinden emin ama yanlış bilgi varsa ya da “Elbette! İşte…” diye başlıyorsa yapay zekâ yazmış olabilir. Yine de emin olmanın en iyi yolu kaynağa bakmaktır.</p></div>`;vsay(abody.textContent);
+   anext.textContent='Yeniden oyna';anext.hidden=false;anext.onclick=openYZ;aalt.textContent='Kapat';aalt.hidden=false;aalt.onclick=()=>adlg.close();return}
+  const q=qs[i];$('as').textContent=`${i+1} / 6`;anext.hidden=true;aalt.hidden=true;
+  abody.innerHTML=`<p class="q">Hangisini yapay zekâ yazmış olabilir?</p><div class="yzg">${[0,1].map(k=>`<button class="yzc" type="button" data-k="${k}"><span class="yzl">${k?'B':'A'}</span>${esc(q[k])}</button>`).join('')}</div><p class="yzf" id="yzf"></p>`;vsay('Hangisini yapay zekâ yazmış olabilir? A: '+q[0]+' B: '+q[1]);
+  abody.querySelectorAll('.yzc').forEach(b=>b.onclick=()=>{if(abody.querySelector('.yzc.r'))return;const k=+b.dataset.k,right=k===q[2];if(right)ok++;
+   abody.querySelectorAll('.yzc')[q[2]].classList.add('r');if(!right)b.classList.add('w');
+   logA({k:'oyun',g:'İnsan mı, yapay zekâ mı?',q:q[q[2]].slice(0,70)+'…',ok:right,c:`${q[2]?'B':'A'} metni`,fb:q[3]});
+   $('yzf').innerHTML=`<b>${right?'Doğru.':'Bu sefer olmadı.'}</b> ${esc(q[3])}`;$('yzf').className='yzf '+(right?'ok':'no');vsay((right?'Doğru. ':'Bu sefer olmadı. ')+q[3]);
+   anext.textContent=i<qs.length-1?'Sonraki':'Sonucu gör';anext.hidden=false;anext.onclick=()=>{stopSpeak();i++;show()}})};show()}
+
+/* sahte görüntü avı */
+const SKY='<rect width="400" height="300" fill="#cfe9ff"/>';
+const FAKE=[
+ {t:'Parkta bir gün',svg:SKY+'<rect y="200" width="400" height="100" fill="#9fd68b"/><circle cx="60" cy="50" r="28" fill="#ffcd3c"/><rect x="322" y="150" width="16" height="70" fill="#8a5a2b"/><circle cx="330" cy="130" r="42" fill="#3f9a4f"/><ellipse cx="285" cy="226" rx="48" ry="8" fill="#0003"/><ellipse cx="210" cy="252" rx="34" ry="7" fill="#0003"/><rect x="168" y="150" width="26" height="54" rx="8" fill="#e5484d"/><rect x="170" y="204" width="9" height="44" fill="#3a4a7a"/><rect x="184" y="204" width="9" height="44" fill="#3a4a7a"/><circle cx="181" cy="132" r="18" fill="#f2c7a0"/><path d="M164 126q17-22 34 0" fill="#5b3a1e"/><path d="M168 160l-18 30" stroke="#f2c7a0" stroke-width="8" stroke-linecap="round"/><path d="M194 160l26-36" stroke="#f2c7a0" stroke-width="8" stroke-linecap="round"/><g stroke="#f2c7a0" stroke-width="4" stroke-linecap="round"><path d="M220 122l-8-16M220 122l-3-18M220 122l2-18M220 122l7-17M220 122l11-14M220 122l13-8"/></g><rect x="74" y="168" width="8" height="52" fill="#8a5a2b"/><rect x="40" y="140" width="80" height="34" rx="4" fill="#fff8dc" stroke="#8a5a2b" stroke-width="3"/><text x="80" y="162" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#5b3a1e">PRAK GRİŞİ</text>',
+  h:[[222,112,24,'Elde altı parmak var'],[282,226,40,'Ağacın gölgesi güneşe doğru düşmüş; çocuğun gölgesiyle ters yönde'],[80,157,42,'Tabeladaki yazı bozuk: “PRAK GRİŞİ”']]},
+ {t:'Saat kulesi',svg:SKY+'<rect y="250" width="400" height="50" fill="#c9b79c"/><rect x="170" y="70" width="60" height="190" fill="#d9a066"/><path d="M162 72l38-40 38 40z" fill="#a04a3a"/><circle cx="200" cy="112" r="24" fill="#fff" stroke="#5b3a1e" stroke-width="3"/><g font-family="Nunito,sans-serif" font-weight="800" font-size="9" fill="#1d1230" text-anchor="middle"><text x="200" y="98">12</text><text x="216" y="115">3</text><text x="200" y="132">6</text><text x="184" y="115">13</text></g><path d="M200 112v-14M200 112l9 5" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"/><rect x="186" y="160" width="28" height="36" rx="14" fill="#5b3a1e"/><rect x="190" y="220" width="20" height="40" fill="#5b3a1e"/><rect x="86" y="78" width="30" height="36" rx="3" fill="#7fb6e8" stroke="#5b3a1e" stroke-width="4"/><path d="M101 78v36M86 96h30" stroke="#5b3a1e" stroke-width="3"/><path d="M296 64q12-12 24 0q12-12 24 0" stroke="#333" stroke-width="3" fill="none"/><circle cx="308" cy="52" r="6" fill="#333"/><circle cx="332" cy="52" r="6" fill="#333"/><path d="M302 52l-7 2M338 52l7 2" stroke="#f5b301" stroke-width="3"/>',
+  h:[[200,112,28,'Saatte 9 yerine 13 yazıyor'],[101,96,30,'Pencere duvarda değil, havada duruyor'],[320,56,30,'Kuşun iki başı var']]},
+ {t:'Kahvaltı masası',svg:'<rect width="400" height="300" fill="#fbe8cf"/><rect y="150" width="400" height="150" fill="#b7794a"/><ellipse cx="200" cy="215" rx="80" ry="34" fill="#fff" stroke="#e2d3bf" stroke-width="3"/><circle cx="185" cy="212" r="22" fill="none" stroke="#c98b3a" stroke-width="10"/><circle cx="222" cy="214" r="9" fill="#f5d36b"/><g stroke="#9aa3ad" stroke-width="4" stroke-linecap="round"><path d="M318 260v-60"/><path d="M302 200h32"/><path d="M302 200v-22M307 200v-22M312 200v-22M318 200v-22M323 200v-22M328 200v-22M334 200v-22"/></g><rect x="66" y="150" width="44" height="74" rx="6" fill="#e8f4ff" stroke="#9ab" stroke-width="3"/><path d="M68 176l40-16v62H68z" fill="#ff9f1a" opacity=".85"/><rect x="128" y="112" width="44" height="56" rx="8" fill="#c0392b"/><rect x="124" y="104" width="52" height="12" rx="4" fill="#e6e6e6"/><rect x="132" y="128" width="36" height="22" rx="3" fill="#fff"/><text x="150" y="144" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#c0392b">R3ÇL</text>',
+  h:[[318,190,26,'Çatalın yedi dişi var'],[88,190,30,'Bardak düz ama içindeki meyve suyu eğik duruyor'],[150,140,26,'Kavanozdaki yazı bozuk: “R3ÇL”']]}];
+function openFake(){wide(1);let si=0;aOpen('Sahte görüntü avı','');
+ const scene=()=>{const s=FAKE[si],found=[];let miss=0;$('as').textContent=`Resim ${si+1} / ${FAKE.length} · ${s.t}`;anext.hidden=true;aalt.hidden=true;
+  abody.innerHTML=`<p class="q">Bu resmi yapay zekâ yaptı. İçinde 3 hata var. Hatalara dokun.</p><div class="fkw"><svg class="fk" viewBox="0 0 400 300" role="img" aria-label="${s.t}">${s.svg}<g id="fkm"></g></svg></div><p class="fkc" id="fkc">0 / 3 bulundu</p><ul class="fkl" id="fkl"></ul>`;vsay('Bu resmi yapay zekâ yaptı. İçinde üç hata var. Hatalara dokun.');
+  const svg=abody.querySelector('.fk');svg.addEventListener('click',e=>{if(found.length>=3)return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+   const k=s.h.findIndex((h,j)=>!found.includes(j)&&Math.hypot(q.x-h[0],q.y-h[1])<=h[2]);
+   if(k<0){miss++;$('fkm').insertAdjacentHTML('beforeend',`<text x="${q.x}" y="${q.y+6}" text-anchor="middle" font-size="18" fill="#c62f45" class="fkx">✗</text>`);if(miss===3){const j=s.h.findIndex((h,j)=>!found.includes(j));$('fkm').insertAdjacentHTML('beforeend',`<circle cx="${s.h[j][0]}" cy="${s.h[j][1]}" r="${s.h[j][2]}" fill="#ffcd3c55" class="fkhint"/>`);$('fkc').textContent='İpucu: sarı parlayan yere bak'}return}
+   found.push(k);const h=s.h[k];$('fkm').insertAdjacentHTML('beforeend',`<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]}" fill="none" stroke="#1d8048" stroke-width="4"/>`);abody.querySelectorAll('.fkhint').forEach(x=>x.remove());
+   $('fkl').insertAdjacentHTML('beforeend',`<li>${esc(h[3])}</li>`);$('fkc').textContent=`${found.length} / 3 bulundu`;vsay(h[3]);
+   if(found.length===3){if(!EXTRA.fake.includes(si)){EXTRA.fake.push(si);xsave()}logA({k:'oyun',g:'Sahte görüntü avı',end:Math.max(0,100-miss*10)});dEvent('fake');tilesDraw();renderAdv();
+    anext.textContent=si<FAKE.length-1?'Sonraki resim':'Bitir';anext.hidden=false;anext.onclick=()=>{if(si<FAKE.length-1){si++;scene()}else{abody.innerHTML=`<div class="story"><svg aria-hidden="true"><use href="#owl"/></svg><p>Harika bir dedektifsin. Yapay zekâ resimlerinde fazla parmak, bozuk yazılar, ters gölgeler ve yerinde durmayan nesneler sık görülür. Bir resim şüpheliyse kimin paylaştığına bak ve bir büyüğüne sor.</p></div>`;vsay(abody.textContent);anext.textContent='Kapat';anext.onclick=()=>adlg.close()}}}})};scene()}
+
+/* kültür haritası */
+const PX=lon=>(lon-25.6)*41,PY=lat=>(42.3-lat)*53;
+const TRO=[[26.04,40.74],[26.36,41.25],[26.6,41.6],[26.4,41.82],[27,42.03],[28,41.98],[28.6,41.35],[29.1,41.22],[29.9,41.15],[31.2,41.15],[31.6,41.4],[32.3,41.75],[33.3,42],[34.9,42.05],[35.2,42],[35.9,41.72],[36.4,41.3],[37.2,41.15],[38,40.98],[39,41.08],[39.7,41],[40.5,41.05],[41.55,41.52],[42.5,41.45],[43.45,41.1],[43.7,40.7],[43.6,40.1],[44.4,40],[44.8,39.72],[44.1,39.4],[44.4,38.4],[44.25,37.95],[44.8,37.2],[44.2,37],[43.4,37.3],[42.4,37.1],[41.2,37.1],[40.2,36.9],[39.2,36.7],[38.2,36.9],[37.1,36.65],[36.65,36.83],[36.7,36.2],[36.15,35.82],[35.8,36.3],[36.2,36.6],[35.6,36.6],[34.6,36.8],[34,36.3],[33,36.1],[32,36.55],[31.3,36.8],[30.6,36.85],[30.5,36.3],[29.6,36.15],[29.1,36.65],[28.3,36.8],[27.4,37],[27.25,37.85],[26.3,38.3],[26.9,38.65],[26.7,39.3],[26.06,39.48],[26.2,40.05],[26.7,40.4],[26.2,40.6]];
+const CITY=[['İstanbul',28.97,41.01,'🕌','Tarihi alanları 1985’te UNESCO Dünya Mirası listesine girdi. Sultanahmet Camii’nin içi binlerce İznik çinisiyle süslüdür.','Sultanahmet Camii’nin içi neyle süslüdür?','İznik çinileri','Ebru kâğıtları','Hasır örgüler'],['Edirne',26.56,41.68,'🤼','Kırkpınar Yağlı Güreşleri yüzyıllardır yapılır. Mimar Sinan’ın ustalık eseri Selimiye Camii de buradadır.','Edirne’de yapılan ünlü güreşin adı nedir?','Kırkpınar','Sumo','Halat çekme'],['Bursa',29.06,40.19,'🎭','Karagöz ile Hacivat’ın şehri olarak bilinir. Bursa ve Cumalıkızık 2014’te UNESCO listesine girdi.','Bursa hangi gölge oyunuyla bilinir?','Karagöz ile Hacivat','Kukla tiyatrosu','Pandomim'],['İznik',29.72,40.43,'🏺','Mercan kırmızısıyla ünlü İznik çinileri yüzyıllardır burada yapılır.','İznik hangi sanatla ünlüdür?','Çini','Ebru','Kilim'],['Kütahya',29.98,39.42,'🎨','Kütahya da çini ve seramikle ünlüdür. Ustalar bugün de atölyelerde çini yapar.','Kütahya hangi sanatla ünlüdür?','Çini ve seramik','Bakırcılık','Gümüş işçiliği'],['Efes',27.34,37.94,'🏛️','İzmir’in Selçuk ilçesindeki antik kent Efes, 2015’te UNESCO Dünya Mirası listesine girdi.','Efes nedir?','Antik bir kent','Bir dağ','Bir göl'],['Pamukkale',29.12,37.92,'⛲','Denizli’deki beyaz travertenleriyle ünlü Pamukkale ve Hierapolis, 1988’de UNESCO listesine girdi.','Pamukkale’nin beyaz basamaklarına ne denir?','Traverten','Peri bacası','Kumul'],['Konya',32.49,37.87,'🌀','Mevlânâ Müzesi buradadır. Mevlevi Sema Töreni UNESCO listesindedir.','Konya’da hangi ünlü müze vardır?','Mevlânâ Müzesi','Deniz Müzesi','Uzay Müzesi'],['Akşehir',31.42,38.36,'🫏','Nasreddin Hoca’nın yaşadığı kabul edilen şehir. Her yıl onun adına şenlik yapılır.','Akşehir kimin şehri olarak bilinir?','Nasreddin Hoca','Dede Korkut','Keloğlan'],['Kapadokya',34.83,38.64,'🎈','Peri bacaları yanardağ küllerinin aşınmasıyla oluştu. Göreme 1985’te UNESCO listesine girdi.','Peri bacaları nasıl oluştu?','Yanardağ küllerinin aşınmasıyla','İnsanlar yaptı','Denizden çıktı'],['Hattuşa',34.61,40.02,'🦁','Çorum’daki Hattuşa, Hititlerin başkentiydi ve 1986’da UNESCO listesine girdi. Aslanlı Kapı çok ünlüdür.','Hattuşa hangi uygarlığın başkentiydi?','Hititler','Romalılar','Osmanlılar'],['Trabzon',39.66,40.69,'⛰️','Sümela Manastırı sarp bir kayalığın yamacına kurulmuştur. Horon, Karadeniz’in ünlü halk oyunudur.','Karadeniz’in ünlü halk oyunu hangisidir?','Horon','Zeybek','Kaşık oyunu'],['Göbeklitepe',38.92,37.22,'🗿','Şanlıurfa’daki Göbeklitepe, yaklaşık 11 bin yıldan eski bir tapınak alanıdır. 2018’de UNESCO listesine girdi.','Göbeklitepe yaklaşık kaç yıllıktır?','11 bin yıldan eski','100 yıllık','500 yıllık'],['Gaziantep',37.38,37.07,'🥮','Antep baklavası ve bakırcılık ünlüdür. Zeugma Mozaik Müzesi’ndeki mozaikler çok bilinir.','Zeugma Müzesi neyle ünlüdür?','Mozaiklerle','Çinilerle','Halılarla'],['Mardin',40.74,37.31,'🏘️','Sarı taştan yapılmış evleri ve dar sokaklarıyla ünlüdür. Taş işçiliği çok eskidir.','Mardin evleri neyden yapılmıştır?','Taştan','Ahşaptan','Camdan'],['Van',43.38,38.5,'🐈','Gözleri farklı renkte olabilen Van kedisi ve Van Gölü’ndeki Akdamar Adası ünlüdür.','Van kedisinin gözleri nasıl olabilir?','İki farklı renkte','Hep mor','Üç tane']];
+function openMap(){wide(1);aOpen('Kültür haritası',`${EXTRA.visited.length} / ${CITY.length} şehir keşfedildi`);anext.hidden=true;
+ const poly=TRO.map(([a,b])=>PX(a).toFixed(1)+','+PY(b).toFixed(1)).join(' ');
+ abody.innerHTML=`<p class="q">Bir şehre dokun, kültürel mirasını keşfet. Soruyu bilirsen damga kazanırsın.</p><div class="mapw"><svg class="map" viewBox="-10 -10 820 372" role="img" aria-label="Türkiye kültür haritası"><polygon points="${poly}" fill="#dff5e6" stroke="#2fa86b" stroke-width="3" stroke-linejoin="round"/><ellipse cx="${PX(28.2)}" cy="${PY(40.72)}" rx="45" ry="13" fill="#bfe3ff"/><ellipse cx="${PX(42.9)}" cy="${PY(38.65)}" rx="20" ry="12" fill="#bfe3ff"/><ellipse cx="${PX(33.4)}" cy="${PY(38.8)}" rx="9" ry="12" fill="#eef7ff"/>${CITY.map((c,i)=>{const v=EXTRA.visited.includes(i);return `<g class="pin${v?' v':''}" data-c="${i}" tabindex="0" role="button" aria-label="${c[0]}${v?', keşfedildi':''}"><circle cx="${PX(c[1])}" cy="${PY(c[2])}" r="17" fill="${v?'#ffcd3c':'#fff'}" stroke="${v?'#b98700':'#5b23b8'}" stroke-width="3"/><text x="${PX(c[1])}" y="${PY(c[2])+6}" text-anchor="middle" font-size="17">${c[3]}</text><text class="pl" x="${PX(c[1])}" y="${PY(c[2])+(i===0?-22:32)}" text-anchor="middle">${c[0]}</text></g>`}).join('')}</svg></div><div class="mcard2" id="mcard2"><p>Haritadan bir şehir seç.</p></div>`;
+ vsay('Bir şehre dokun, kültürel mirasını keşfet.');
+ const pick=i=>{const c=CITY[i],v=EXTRA.visited.includes(i),opts=shuffle([[c[6],1],[c[7],0],[c[8],0]]);
+  $('mcard2').innerHTML=`<h4><span aria-hidden="true">${c[3]}</span> ${c[0]}</h4><p>${c[4]}</p>${v?'<p class="stamp">Damga kazanıldı</p>':`<p class="mq2">${c[5]}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${esc(o[0])}</button>`).join('')}</div>`}`;vsay(c[0]+'. '+c[4]+(v?'':' '+c[5]));
+  $('mcard2').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const r=!!opts[+b.dataset.k][1];logA({k:'oyun',g:'Kültür haritası',q:c[5],ok:r,c:c[6],fb:c[4]});
+   if(r){EXTRA.visited.push(i);xsave();dEvent('map');tilesDraw();renderAdv();toast(`${c[0]} damgası kazanıldı`);vsay('Doğru! Damga kazandın.');openMap();setTimeout(()=>pick(i),50)}else{b.classList.add('no');b.disabled=true;vsay('Olmadı, bir daha dene.')}});
+  $('mcard2').scrollIntoView({behavior:'smooth',block:'nearest'})};
+ abody.querySelectorAll('.pin').forEach(g=>{g.onclick=()=>pick(+g.dataset.c);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(+g.dataset.c)}}})}
+
+/* kendi istemini yaz */
+const OWN=[['Görev','Ne yapmasını istediğini yaz: anlat, yaz, listele, açıkla…',/(anlat|yaz|açıkla|hazırla|listele|özetle|oluştur|öner|karşılaştır|çiz|bul|ver|söyle)/],['Konu','Konuyu net yaz: “tarih” değil “Kapadokya’nın peri bacaları”',null],['Kimin için','Kimin için olduğunu ekle: “6. sınıf öğrencisi için”',/(sınıf|yaş|çocuk|öğrenci|aile|kardeş|arkadaş|öğretmen|okul)/],['Biçim','Nasıl görünsün: paragraf, liste, şiir, tablo…',/(paragraf|liste|madde|hikâye|hikaye|şiir|soru|mektup|tablo|özet|sunum)/],['Uzunluk','Ne kadar uzun: “5 cümle”, “3 madde”',/(\d+|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on)\s*(cümle|madde|dize|soru|kelime|satır|paragraf|örnek)|kısa|uzun/],['Doğruluk','Doğruluğu sor: “kaynak göster”, “emin olmadığın yeri belirt”',/(kaynak|emin|doğrula|kontrol|güvenilir)/]];
+const STOP=new Set('bir bu şu ve ile için hakkında bana bize lütfen da de mi gibi çok daha en ne nasıl'.split(' '));
+function ownCheck(){const raw=$('ownt').value,t=raw.toLocaleLowerCase('tr');
+ const words=t.split(/[^a-zçğıöşüâîû0-9]+/).filter(w=>w.length>2&&!STOP.has(w)&&!OWN.some(o=>o[2]&&o[2].test(w)));
+ const res=OWN.map(o=>o[2]?o[2].test(t):words.length>=1&&(/hakkında|'|’/.test(raw)||words.length>=2));const n=res.filter(Boolean).length;
+ $('ownl').innerHTML=OWN.map((o,i)=>`<li class="${res[i]?'y':''}"><span aria-hidden="true">${res[i]?'✓':'○'}</span><b>${o[0]}</b>${res[i]?'':`<small>${o[1]}</small>`}</li>`).join('');
+ $('owns').textContent=raw.trim()?`${n} / 6`:'';$('ownbar').style.transform=`scaleX(${raw.trim()?n/6:0})`;
+ $('ownm').textContent=!raw.trim()?'Yazmaya başla, Sağduyu istemini kontrol etsin.':n===6?'Mükemmel istem. Yapay zekâ ne istediğini tam anlar.':n>=4?'Çok iyi. Eksik parçaları da ekle.':'Başlangıç iyi. Listedeki eksik parçaları ekle.';
+ if(raw.trim()&&n>(EXTRA.promptBest||0)){EXTRA.promptBest=n;xsave();tilesDraw();renderAdv()}if(n>=5)dEvent('prompt')}
+
+/* sınıf yarışması */
+const TEAMS=[['Kırmızı','#e5484d'],['Mavi','#3e7bfa'],['Yeşil','#2fa86b'],['Sarı','#e0a100']];
+function openRace(){wide(1);aOpen('Sınıf yarışması','Akıllı tahta için takım oyunu');
+ abody.innerHTML=`<div class="rset"><p class="q">Kaç takım yarışacak?</p><div class="rbtn">${[2,3,4].map(n=>`<button class="btn p" type="button" data-n="${n}">${n} takım</button>`).join('')}</div><p class="small">Takımlar sırayla soru cevaplar. Her takıma 3 soru düşer. Doğru cevap 10 puan.</p></div>`;
+ abody.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>race(+b.dataset.n))}
+function race(n){const pool=shuffle([...P2,...P3,...P7,...P8,...P10]).slice(0,n*3),sc=Array(n).fill(0);let i=0;
+ const board=()=>`<div class="rsc">${sc.map((s,k)=>`<div style="--t:${TEAMS[k][1]}" class="${k===i%n&&i<pool.length?'cur':''}"><span>${TEAMS[k][0]}</span><b>${s}</b></div>`).join('')}</div>`;
+ const show=()=>{anext.hidden=true;aalt.hidden=true;if(i>=pool.length){const ord=sc.map((s,k)=>[s,k]).sort((a,b)=>b[0]-a[0]);
+   abody.innerHTML=board()+`<ol class="pod">${ord.map(([s,k],r)=>`<li style="--t:${TEAMS[k][1]}"><span>${['🥇','🥈','🥉','🎖️'][r]}</span><b>${TEAMS[k][0]} takım</b><em>${s} puan</em></li>`).join('')}</ol>`;
+   vsay(`Kazanan ${TEAMS[ord[0][1]][0]} takım!`);logA({k:'oyun',g:'Sınıf yarışması',end:Math.round(sc.reduce((a,b)=>a+b,0)/(pool.length*10)*100)});anext.textContent='Yeni yarışma';anext.hidden=false;anext.onclick=openRace;return}
+  const q=pool[i],t=i%n,opts=shuffle(q.o.map(x=>x.slice()));$('as').textContent=`Soru ${i+1} / ${pool.length}`;
+  abody.innerHTML=board()+`<p class="rturn" style="--t:${TEAMS[t][1]}">${TEAMS[t][0]} takımın sırası</p><p class="q rq">${esc(q.q)}</p><div class="opts ro">${opts.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${esc(o[0])}</button>`).join('')}</div><p class="yzf" id="rf"></p>`;vsay(q.q);
+  abody.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(abody.querySelector('.opt.ok'))return;const k=+b.dataset.k,r=!!opts[k][1];if(r)sc[t]+=10;
+   abody.querySelectorAll('.opt').forEach((x,j)=>{if(opts[j][1])x.classList.add('ok')});if(!r)b.classList.add('no');
+   abody.querySelector('.rsc').outerHTML=board();$('rf').innerHTML=`<b>${r?'Doğru, +10 puan.':'Olmadı.'}</b> ${esc(q.fb||'')}`;$('rf').className='yzf '+(r?'ok':'no');
+   anext.textContent=i<pool.length-1?'Sıradaki takım':'Sonuçları gör';anext.hidden=false;anext.onclick=()=>{stopSpeak();i++;show()}})};show()}
+
+/* aile: birlikte konuşun */
+const CONV=[['İnternette hiç “bedava” yazan bir şey gördün mü? Ne yaptın?','Şifreni kimlerle paylaşabilirsin?'],['Yapay zekâdan bir şey isterken ne yazarsan daha iyi cevap alırsın?','Birlikte bir istem yazalım: konusu ne olsun?'],['Yapay zekâ bir şeyi nasıl öğrenir?','Yapay zekâ yanılabilir mi? Bir örnek düşünelim.'],['Ödevde yapay zekâdan yardım almak ile ödevi ona yaptırmak arasındaki fark ne?','Yapay zekâ ile yaptığın bir şeyi paylaşırken ne söylemelisin?'],['Yanlış bilgi bir yapay zekâya öğretilirse ne olur?','Bir bilginin doğru olduğunu birlikte nasıl kontrol ederiz?'],['Ailemizde hangi gelenekler var?','Ebru, çini ya da Karagöz’den hangisini görmek isterdin?'],['Bir videonun sahte olabileceğini nereden anlarız?','Şaşırtıcı bir haberi paylaşmadan önce ne yapmalıyız?'],['İnternette biri seni üzerse ne yaparsın?','Bir arkadaşının fotoğrafını paylaşmadan önce ne yapmalısın?'],['“Algoritma” kelimesini kendi cümlenle anlatır mısın?','Günlük hayatta adım adım yaptığımız bir iş söyle.'],['Yapay zekâ kültürümüz hakkında yanlış bir şey söylerse doğrusunu nereden buluruz?','Büyüklerinden öğrendiğin bir masal ya da gelenek var mı?']];
+function weakLevel(){let w=-1,wa=2;LV.forEach((l,i)=>{const s=stats['lv'+i];if(s&&s.ans){const a=s.cor/s.ans;if(a<wa){wa=a;w=i}}});if(w>=0&&wa<.9)return [w,'en çok zorlandığı oyun'];const n=LV.findIndex((l,i)=>!adv.done.includes(i));return n>=0?[n,'sıradaki oyun']:[9,'son oyun']}
+function togetherDraw(){const box=$('together');if(!box||!window.__ext)return;const[i,why]=weakLevel();
+ box.innerHTML=`<h3>Bu akşam birlikte</h3><p>Çocuğunuzun ${why}: <b>${i+1}. ${esc(LV[i].t)}</b>. Birlikte oynayın, sonra şu soruları konuşun:</p><ul>${CONV[i].map(q=>`<li>${esc(q)}</li>`).join('')}</ul><div class="ctas"><button class="btn p" type="button" id="tgo">Birlikte oyna</button><button class="btn o" type="button" data-go="karne">Karneyi yazdır</button></div>`;
+ $('tgo').onclick=()=>{if(heroI==null)pickHero(String(i));else if(unlocked(i))startLevel(i);else $('macera').scrollIntoView({behavior:'smooth'})}}
+
+/* ders planları */
+const PLAN=[['İnternetteki güvenli ve riskli durumları ayırt eder.','İnternette karşınıza çıkan her bağlantıya tıklar mısınız?',['Bir bağlantının tuzak olduğunu nasıl anlarız?','Şifre neden kimseyle paylaşılmaz?','Riskli bir durumda kime haber veririz?'],'Karşılaştığın 3 internet durumunu yaz. Her birinin yanına “güvenli” ya da “riskli” yazıp nedenini açıkla.'],['Konu, hedef kitle, biçim, uzunluk ve doğruluk ögelerini içeren istem yazar.','“Anlat” yazınca yapay zekâ ne anlatacağını bilir mi?',['İyi bir istemde hangi parçalar bulunur?','Hedef kitleyi yazmak cevabı nasıl değiştirir?','Kaynak istemek neden önemlidir?'],'“Kapadokya anlat.” istemini konu, kimin için, biçim, uzunluk ve doğruluk parçalarıyla güçlendir.'],['Yapay zekânın verilerden öğrendiğini ve yanılabileceğini açıklar.','Bir bilgisayar nasıl “öğrenir”?',['Yapay zekânın duyguları var mıdır?','Tek tip veriyle eğitilen bir yapay zekâ nasıl hatalar yapar?','Yapay zekânın cevabını neden kontrol ederiz?'],'Yapay zekânın yapabildiği 3 şeyi ve yapamadığı 3 şeyi iki sütunda yaz.'],['Yapay zekâyı akademik dürüstlüğe uygun kullanır.','Ödevde yardım almak ile ödevi başkasına yaptırmak aynı şey midir?',['Ali hangi noktada doğru, hangi noktada yanlış seçim yapabilirdi?','Yapay zekâ ile yapılan bir işi paylaşırken ne belirtmeliyiz?','Kendi emeğimizi nasıl koruruz?'],'Bir proje için yapay zekâdan alabileceğin 2 yardımı ve alınmaması gereken 2 yardımı yaz.'],['Verinin kalitesinin yapay zekâ çıktısını etkilediğini fark eder.','Yanlış tarifle pişen kek nasıl olur?',['Yanlış veri yapay zekâyı nasıl etkiler?','Güvenilir veri nereden gelir?','Kişisel verilerimizi neden korumalıyız?'],'Doğru ve yanlış bilgi içeren 6 cümle yaz. Yanlış olanların doğrusunu altına yaz.'],['Kültürel miras ögelerini tanır ve eşleştirir.','Ailenizde kuşaktan kuşağa aktarılan bir gelenek var mı?',['Kültürel mirası korumak neden önemlidir?','Yapay zekâ kültürümüzü tanıtmada nasıl yardımcı olabilir?','Yapay zekâ kültürümüz hakkında yanlış bilgi verirse ne yaparız?'],'Bir kültürel miras ögesi seç. Ne olduğunu, nerede görüldüğünü ve neden önemli olduğunu 3 cümleyle yaz.'],['Deepfake ve yanlış bilgiyi tanıma yollarını uygular.','Gördüğümüz her video gerçek midir?',['Sahte bir görüntünün ipuçları nelerdir?','Bir haberi paylaşmadan önce neyi kontrol ederiz?','Sahte içerik insanlara nasıl zarar verebilir?'],'En az 4 maddelik bir “sahte içerik kontrol listesi” hazırla.'],['Dijital ortamda saygılı ve sorumlu iletişim kurar.','İnternette yazdığımız bir söz karşımızdakini nasıl etkiler?',['Siber zorbalık nedir?','Bir arkadaşımız üzüldüğünde ne yapabiliriz?','İzin almadan fotoğraf paylaşmak neden yanlıştır?'],'Kırıcı bir mesajı nazik bir mesaja dönüştür. 3 örnek yaz.'],['Temel yapay zekâ kavramlarını açıklar.','“Algoritma” kelimesini daha önce duydunuz mu?',['Algoritma ile yemek tarifi arasında nasıl bir benzerlik var?','Etik ne demektir?','Bu kavramlardan hangileri günlük hayatımızda var?'],'5 kavram seç. Her birini kendi cümlenle açıkla ve bir örnek ver.'],['Yapay zekâ çıktılarındaki kültürel bilgileri doğrular.','Yapay zekâ “Peri bacaları Mısır’dadır” derse ne yaparsınız?',['Kültürel bilgiyi hangi kaynaklardan doğrularız?','Yanlış kültürel bilgi yayılırsa ne olur?','Kültür koruyucusu olmak ne demektir?'],'Yapay zekânın yanlış söylediği 2 kültürel bilgiyi düzelt ve hangi kaynaktan kontrol ettiğini yaz.']];
+function openPlans(sel=0){wide(1);aOpen('Ders planları','40 dakikalık ders · 5-8. sınıf');const p=PLAN[sel],l=LV[sel];
+ abody.innerHTML=`<label class="psel noprint">Seviye <select id="psel">${LV.map((x,i)=>`<option value="${i}" ${i===sel?'selected':''}>${i+1}. ${esc(x.t)}</option>`).join('')}</select></label>
+ <div class="plan"><h2>${sel+1}. ${esc(l.t)}</h2><p><b>Kazanım:</b> ${p[0]}</p><p><b>Araç:</b> KültürSense, Seviye ${sel+1} (akıllı tahtada sınıfça ya da bilgisayarda bireysel)</p>
+ <table class="ptbl"><tr><th>Süre</th><th>Etkinlik</th></tr><tr><td>5 dk</td><td><b>Giriş.</b> Seviyenin hikâyesini sesli dinleyin. Soru: “${esc(p[1])}”</td></tr><tr><td>15 dk</td><td><b>Oyun.</b> Seviye ${sel+1}: ${esc(l.d)} Öğrenciler sırayla tahtaya gelir ya da bireysel oynar.</td></tr><tr><td>10 dk</td><td><b>Tartışma.</b><ul>${p[2].map(q=>`<li>${esc(q)}</li>`).join('')}</ul></td></tr><tr><td>10 dk</td><td><b>Çalışma kâğıdı.</b> ${esc(p[3])}</td></tr></table>
+ <p><b>Değerlendirme:</b> Öğretmen panelindeki “Çocuğun yaptıkları” bölümünden en çok yanlış yapılan soruları açıp sınıfça konuşun.</p>
+ <div class="ws2"><h3>Çalışma kâğıdı: ${esc(l.t)}</h3><p>Ad: ______________________  Sınıf: ______</p><p>${esc(p[3])}</p>${'<div class="wl"></div>'.repeat(8)}</div></div>`;
+ $('psel').onchange=e=>openPlans(+e.target.value);
+ anext.textContent='Yazdır';anext.hidden=false;anext.onclick=()=>{document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)}}
+
+/* karne */
+function lvAcc(i){const s=stats['lv'+i];return s&&s.ans?Math.round(s.cor/s.ans*100):s&&s.best!=null?s.best:null}
+function openKarne(){wide(1);aOpen('Öğrenci karnesi',new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}));const h=heroI!=null?HEROES[heroI]:null;
+ const acc=LV.map((l,i)=>lvAcc(i)),good=LV.filter((l,i)=>acc[i]!=null&&acc[i]>=80).map(l=>l.t),weak=LV.filter((l,i)=>acc[i]!=null&&acc[i]<60).map(l=>l.t);
+ const wr={};alog.filter(e=>e.ok===false).forEach(e=>{const g=gName(e);wr[g]=(wr[g]||0)+1});const wtop=Object.entries(wr).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ abody.innerHTML=`<label class="namei">Öğrencinin adı (isteğe bağlı, kaydedilmez) <input id="kname" type="text" autocomplete="off"></label>
+ <div class="karne"><div class="khead"><div><h2 id="kn">KültürSense karnesi</h2><p>${h?`Kahraman: ${h[0]} ${esc(h[1])} · `:''}${starTotal()}/30 yıldız · ${adv.done.length}/10 seviye${adv.cert?' · Dijital Rehber sertifikası':''}</p></div><svg width="56" height="56" aria-hidden="true"><use href="#owl"/></svg></div>
+ <table class="ptbl"><tr><th>Oyun</th><th>Yıldız</th><th>Doğru oranı</th></tr>${LV.map((l,i)=>`<tr><td>${i+1}. ${esc(l.t)}</td><td>${adv.done.includes(i)?'★'.repeat(adv.stars[i]||0)+'☆'.repeat(3-(adv.stars[i]||0)):'–'}</td><td>${acc[i]!=null?'%'+acc[i]:'–'}</td></tr>`).join('')}</table>
+ <div class="kcols"><div><h4>Bilgi ölçer</h4><p>Başlangıç: <b>${TEST.pre?TEST.pre.s+'/10':'çözülmedi'}</b><br>Bitiş: <b>${TEST.post?TEST.post.s+'/10':'çözülmedi'}</b></p></div><div><h4>Güçlü olduğu konular</h4><p>${good.length?good.map(esc).join(', '):'Henüz yeterli veri yok'}</p></div><div><h4>Tekrar edilmesi önerilen</h4><p>${[...new Set([...weak,...wtop.map(x=>x[0])])].slice(0,4).map(esc).join(', ')||'Şu an yok'}</p></div></div>
+ <h4>Rozetler</h4><p class="kb">${BADGES.filter(b=>b[3]()).map(b=>`${b[0]} ${b[1]}`).join(' · ')||'Henüz rozet yok'}</p><p class="small">Bu karne yalnızca bu cihazdaki oyunlardan hazırlandı.</p></div>`;
+ $('kname').oninput=e=>$('kn').textContent=e.target.value.trim()?e.target.value.trim()+' · KültürSense karnesi':'KültürSense karnesi';
+ anext.textContent='Yazdır';anext.hidden=false;anext.onclick=()=>{document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)}}
+
+/* sınıf sonuçlarını kaydet ve birleştir */
+function openExport(){aOpen('Sonuçları kaydet','Dosya bu cihaza iner; hiçbir yere gönderilmez');
+ abody.innerHTML=`<p>Bu cihazdaki sonuçları bir dosyaya kaydedin. Sonra bütün cihazların dosyalarını öğretmen bilgisayarında “Sınıfı birleştir” ile tek tabloda görebilirsiniz.</p><label class="pinl">Cihaz ya da grup adı<input id="xlab" type="text" maxlength="24" placeholder="Örnek: Masa 3"></label><p class="small">Öğrenci adı yazmayın; masa ya da grup adı yeterli.</p>`;
+ anext.textContent='Dosyayı indir';anext.hidden=false;anext.onclick=()=>{const lab=($('xlab').value.trim()||'Cihaz').slice(0,24);
+  const wr={};alog.filter(e=>e.ok===false).forEach(e=>{const g=gName(e),k=g+'|'+e.q;(wr[k]||(wr[k]={g,q:e.q,c:e.c||'',n:0})).n++});
+  const data={kultursense:1,label:lab,at:Date.now(),done:adv.done.length,stars:starTotal(),cert:!!adv.cert,test:{pre:TEST.pre?TEST.pre.s:null,post:TEST.post?TEST.post.s:null,preA:TEST.pre?TEST.pre.a:null,postA:TEST.post?TEST.post.a:null},lv:LV.map((l,i)=>lvAcc(i)),wrong:Object.values(wr)};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=`kultursense-${lab.replace(/[^\wçğıöşüÇĞİÖŞÜ-]+/g,'-')}-${today()}.json`;document.body.appendChild(a);a.click();a.remove();toast('Dosya indirildi')}}
+function openImport(){wide(1);aOpen('Sınıfı birleştir','Dosyalar yalnızca bu tarayıcıda okunur');
+ abody.innerHTML=`<p>Cihazlardan “Sonuçları kaydet” ile indirdiğiniz dosyaları seçin. Birden çok dosyayı aynı anda seçebilirsiniz.</p><label class="btn p filep">Dosyaları seç<input id="xfiles" type="file" accept=".json,application/json" multiple hidden></label><div id="xout"></div>`;
+ $('xfiles').onchange=async e=>{const rows=[];for(const f of e.target.files){try{const d=JSON.parse(await f.text());if(d&&d.kultursense)rows.push(d)}catch(x){}}classView(rows)}}
+function classView(rows){if(!rows.length){$('xout').innerHTML='<p class="awarn">Geçerli bir KültürSense dosyası bulunamadı.</p>';return}
+ const avg=a=>{const v=a.filter(x=>x!=null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length*10)/10:null};
+ const pre=avg(rows.map(r=>r.test&&r.test.pre)),post=avg(rows.map(r=>r.test&&r.test.post));
+ const wr={};rows.forEach(r=>(r.wrong||[]).forEach(w=>{const k=w.g+'|'+w.q;(wr[k]||(wr[k]={g:w.g,q:w.q,c:w.c,n:0,d:0})).n+=w.n;wr[k].d++}));
+ const top=Object.values(wr).sort((a,b)=>b.d-a.d||b.n-a.n).slice(0,8);
+ const qpre=TQ.map((q,i)=>{const v=rows.filter(r=>r.test&&r.test.preA);return v.length?Math.round(v.filter(r=>r.test.preA[i]).length/v.length*100):null}),qpost=TQ.map((q,i)=>{const v=rows.filter(r=>r.test&&r.test.postA);return v.length?Math.round(v.filter(r=>r.test.postA[i]).length/v.length*100):null});
+ $('xout').innerHTML=`<div class="sum"><div><b>${rows.length}</b>cihaz / grup</div><div><b>${pre!=null?pre+'/10':'–'}</b>başlangıç testi ortalaması</div><div><b>${post!=null?post+'/10':'–'}</b>bitiş testi ortalaması</div><div><b>${avg(rows.map(r=>r.done))}/10</b>ortalama biten seviye</div></div>
+ <div class="tbl"><table><thead><tr><th>Cihaz / grup</th><th>Seviye</th><th>Yıldız</th><th>Başlangıç</th><th>Bitiş</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${r.done}/10</td><td>${r.stars}/30</td><td>${r.test&&r.test.pre!=null?r.test.pre+'/10':'–'}</td><td>${r.test&&r.test.post!=null?r.test.post+'/10':'–'}</td></tr>`).join('')}</tbody></table></div>
+ <h4 class="dh4">Bilgi ölçer: soru soru doğru oranı</h4><div class="tbl"><table><thead><tr><th>Soru</th><th>Başlangıç</th><th>Bitiş</th></tr></thead><tbody>${TQ.map((q,i)=>`<tr><td>${esc(q[0])}</td><td>${qpre[i]!=null?'%'+qpre[i]:'–'}</td><td>${qpost[i]!=null?'%'+qpost[i]:'–'}</td></tr>`).join('')}</tbody></table></div>
+ <h4 class="dh4">Sınıfta en çok yanlış yapılan sorular</h4>${top.length?`<ul class="ctop">${top.map(w=>`<li><b>${esc(w.q)}</b><span>${esc(w.g)} · ${w.d} cihazda${w.c?` · Doğru cevap: ${esc(w.c)}`:''}</span></li>`).join('')}</ul>`:'<p>Yanlış yok.</p>'}`}
+
+/* proje ve gizlilik */
+function showProj(){window.projOpen=1;['proje','sonuclar'].forEach(id=>$(id).hidden=false);$('proje').scrollIntoView({behavior:'smooth'})}
+function openPriv(){aOpen('Gizlilik','Kısaca: hiçbir kişisel veri toplamıyoruz');
+ abody.innerHTML=`<ul class="priv"><li><b>Hesap yok.</b> Ad, e-posta, telefon, fotoğraf ya da konum istenmez.</li><li><b>Her şey bu cihazda.</b> Yıldızlar, oyun sonuçları ve aile/öğretmen şifresi yalnızca bu tarayıcıda saklanır; bir sunucuya gönderilmez.</li><li><b>Şifre korunur.</b> Aile ve öğretmen şifresi açık hâliyle değil, karıştırılmış (özetlenmiş) olarak saklanır.</li><li><b>Dosyalar sizde.</b> “Sonuçları kaydet” dosyası yalnızca sizin bilgisayarınıza iner; içinde ad yoktur.</li><li><b>Silmek kolay.</b> Öğretmen panelindeki “Bu cihazın verilerini sıfırla” düğmesi her şeyi siler.</li><li><b>Sağduyu asistanı.</b> Asistana yazılanlar cevap üretmek için yapay zekâ hizmetine gönderilir; bu yüzden asistana ad, adres ya da okul bilgisi yazmayın.</li></ul>`;
+ anext.textContent='Tamam';anext.hidden=false;anext.onclick=()=>adlg.close()}
+
+window.__ext=1;dDraw();togetherDraw();actDraw();ownCheck();$('ownt').addEventListener('input',ownCheck);renderAdv();
+
 /* ---------- 3D oyunlar ---------- */
 let G3=null;
 function hasGL(){try{const c=document.createElement('canvas');return !!(window.THREE&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
@@ -1331,7 +1699,7 @@ function g3Start(env,hud){
   G3.upd.forEach(f=>f(G3.dt));R.render(S,C);G3.raf=requestAnimationFrame(loop)};G3.raf=requestAnimationFrame(loop);
  return G3;
 }
-function g3Q(t,say){$('g3q').textContent=t;$('g3s').onclick=()=>speak(say||t)}
+function g3Q(t,say){$('g3q').textContent=t;window.__ext&&vsay(say||t);$('g3s').onclick=()=>speak(say||t)}
 function g3Toast(t,ok){const e=$('g3t');if(!e)return;e.hidden=false;e.className='g3t '+(ok?'ok':'no');e.textContent=t;clearTimeout(e._t);e._t=setTimeout(()=>{e.hidden=true},2600)}
 function g3Fb(right,txt,next){const f=$('g3f');f.hidden=false;f.className='g3fb '+(right?'ok':'no');$('g3fp').innerHTML=`<strong>${right?'Doğru!':'Bu sefer olmadı.'}</strong> ${esc(txt||'')}`;const b=$('g3fn');b.focus();b.onclick=()=>{f.hidden=true;stopSpeak();next()}}
 /* ortak tur yönetimi */
