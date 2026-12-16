@@ -1,2 +1,3 @@
-Genc Beyinler
+KÜLTÜR SENSE
+
 
