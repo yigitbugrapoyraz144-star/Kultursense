@@ -530,6 +530,7 @@ html.a-cb .opt.ok::after,html.a-cb .yzc.r::after{content:" ✓";font-weight:900}
 html.a-cb .opt.no::after,html.a-cb .yzc.w::after{content:" ✗";font-weight:900}
 @media print{body.printing .wl{border-color:#000}}
 .atabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--pl);margin-bottom:16px}.atabs button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.atabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 4px #0002}.aform{display:grid;gap:12px}.alab{font-weight:700;margin:0}.aform .roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aform .roles .opt{min-height:52px;margin:0}.aform .roles .opt.sel{border-color:#5b23b8;background:var(--pl)}.rem{display:flex;gap:8px;align-items:center;font-weight:600}.rem input{width:20px;height:20px;accent-color:#5b23b8}
+.login.reg{background:#5b23b8;color:#fff;border-color:#5b23b8}.login.reg:hover{background:#4a1c96}
 </style>
 </head>
 <body>
@@ -565,6 +566,7 @@ html.a-cb .opt.no::after,html.a-cb .yzc.w::after{content:" ✗";font-weight:900}
     <button class="nset" type="button" data-go="settings" aria-label="Ayarlar: yazı boyu, sesli mod, renkler" title="Ayarlar">Aa</button>
     <a href="#" class="ask" data-ask hidden>Sağduyu’ya sor</a>
     <button class="login" type="button" id="loginb">Giriş yap</button>
+    <button class="login reg" type="button" id="regb">Kaydol</button>
   </div>
   <div class="badge" title="Kazandığın yıldızlar"><svg width="20" height="20" fill="#ffcd3c" aria-hidden="true"><use href="#star"/></svg><span>Yıldız</span> <span><b id="score">0</b>/30</span></div>
   <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="links"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
@@ -1438,7 +1440,7 @@ let role=me?me.r:null;
 async function hpin(p){const t=new TextEncoder().encode('kultursense:'+p);try{const h=await crypto.subtle.digest('SHA-256',t);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){let x=7;for(const c of 'kultursense:'+p)x=(x*31+c.charCodeAt(0))|0;return 'h'+x}}
 const ukey=n=>n.trim().toLocaleLowerCase('tr').replace(/\s+/g,' ');
 function applyRole(){document.querySelectorAll('[data-adult]').forEach(sec=>sec.hidden=!(role&&sec.dataset.adult.split(' ').includes(role))&&!(window.projOpen&&(sec.id==='proje'||sec.id==='sonuclar')));$('adultbar').hidden=!role;
- if(role){$('adultwho').textContent=`Merhaba, ${me.n} (${ROLEN[role]})`;$('abogr').hidden=role!=='ogretmen'}$('loginb').textContent=role?me.n:'Giriş yap'}
+ if(role){$('adultwho').textContent=`Merhaba, ${me.n} (${ROLEN[role]})`;$('abogr').hidden=role!=='ogretmen'}$('loginb').textContent=role?me.n:'Giriş yap';$('regb').hidden=!!role}
 function signIn(u,remember){me=u;role=u.r;try{localStorage.removeItem('kultursense-session');sessionStorage.removeItem('kultursense-session');(remember?localStorage:sessionStorage).setItem('kultursense-session',u.u)}catch(e){}applyRole();adlg.close();location.hash=role==='aile'?'#aile':'#ogretmen'}
 function loginDlg(tab){aStop();tab=tab||(users.length?'in':'up');aOpen(tab==='in'?'Giriş yap':'Kaydol','Aile ve öğretmenler için');
  const f=(id,l,t,ac,ph)=>`<label class="pinl">${l}<input id="${id}" type="${t}" autocomplete="${ac}" ${ph?`placeholder="${ph}"`:''} maxlength="40"></label>`;
@@ -1462,7 +1464,7 @@ function loginDlg(tab){aStop();tab=tab||(users.length?'in':'up');aOpen(tab==='in
   const u=users.find(x=>x.u===k);if(!u||await hpin(u.s+pw)!==u.h){m.textContent='Ad ya da şifre yanlış.';$('upw').value='';return}
   signIn(u,$('urem').checked)};
  anext.onclick=go;$('aform').onsubmit=go}
-$('loginb').onclick=()=>{if(role)location.hash=role==='aile'?'#aile':'#ogretmen';else loginDlg()};
+$('loginb').onclick=()=>{if(role)location.hash=role==='aile'?'#aile':'#ogretmen';else loginDlg('in')};$('regb').onclick=()=>loginDlg('up');
 $('logout').onclick=()=>{role=null;me=null;try{localStorage.removeItem('kultursense-session');sessionStorage.removeItem('kultursense-session')}catch(e){}applyRole();location.hash='#top'};
 applyRole();
 /* ---------- ek oyunlar ve araçlar ---------- */
