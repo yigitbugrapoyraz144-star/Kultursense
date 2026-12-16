@@ -529,6 +529,7 @@ html.a-cb{--ok:#0b6bcb;--no:#c2410c}
 html.a-cb .opt.ok::after,html.a-cb .yzc.r::after{content:" ✓";font-weight:900}
 html.a-cb .opt.no::after,html.a-cb .yzc.w::after{content:" ✗";font-weight:900}
 @media print{body.printing .wl{border-color:#000}}
+.atabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--pl);margin-bottom:16px}.atabs button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.atabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 4px #0002}.aform{display:grid;gap:12px}.alab{font-weight:700;margin:0}.aform .roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aform .roles .opt{min-height:52px;margin:0}.aform .roles .opt.sel{border-color:#5b23b8;background:var(--pl)}.rem{display:flex;gap:8px;align-items:center;font-weight:600}.rem input{width:20px;height:20px;accent-color:#5b23b8}
 </style>
 </head>
 <body>
@@ -563,7 +564,7 @@ html.a-cb .opt.no::after,html.a-cb .yzc.w::after{content:" ✗";font-weight:900}
     <a href="#atolye">Atölye</a>
     <button class="nset" type="button" data-go="settings" aria-label="Ayarlar: yazı boyu, sesli mod, renkler" title="Ayarlar">Aa</button>
     <a href="#" class="ask" data-ask hidden>Sağduyu’ya sor</a>
-    <button class="login" type="button" id="loginb">Aile / Öğretmen</button>
+    <button class="login" type="button" id="loginb">Giriş yap</button>
   </div>
   <div class="badge" title="Kazandığın yıldızlar"><svg width="20" height="20" fill="#ffcd3c" aria-hidden="true"><use href="#star"/></svg><span>Yıldız</span> <span><b id="score">0</b>/30</span></div>
   <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="links"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
@@ -1431,28 +1432,38 @@ function showCert(n){
 renderAdv();render();
 /* ---------- aile / öğretmen girişi ---------- */
 const ROLEN={aile:'Aile',ogretmen:'Öğretmen'};
-let role=null;try{role=sessionStorage.getItem('kultursense-role')}catch(e){}
+let users=load('kultursense-users',[]),me=null;
+try{const u=localStorage.getItem('kultursense-session')||sessionStorage.getItem('kultursense-session');me=users.find(x=>x.u===u)||null}catch(e){}
+let role=me?me.r:null;
 async function hpin(p){const t=new TextEncoder().encode('kultursense:'+p);try{const h=await crypto.subtle.digest('SHA-256',t);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){let x=7;for(const c of 'kultursense:'+p)x=(x*31+c.charCodeAt(0))|0;return 'h'+x}}
+const ukey=n=>n.trim().toLocaleLowerCase('tr').replace(/\s+/g,' ');
 function applyRole(){document.querySelectorAll('[data-adult]').forEach(sec=>sec.hidden=!(role&&sec.dataset.adult.split(' ').includes(role))&&!(window.projOpen&&(sec.id==='proje'||sec.id==='sonuclar')));$('adultbar').hidden=!role;
- if(role){$('adultwho').textContent=ROLEN[role]+' girişi açık';$('abogr').hidden=role!=='ogretmen'}$('loginb').textContent=role?ROLEN[role]+' paneli':'Aile / Öğretmen'}
-function loginDlg(){aStop();aOpen('Aile / Öğretmen girişi','Bu bölüm yetişkinler içindir');
- abody.innerHTML=`<p>Kim giriş yapıyor?</p><div class="roles"><button class="opt" data-r="aile" type="button">Aile</button><button class="opt" data-r="ogretmen" type="button">Öğretmen</button></div><div id="pinbox"></div>`;
- abody.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>pinStep(b.dataset.r))}
-function pinStep(r){const has=load('kultursense-pin-'+r,null);
- abody.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('sel',b.dataset.r===r));
- $('pinbox').innerHTML=`<label class="pinl">${has?ROLEN[r]+' şifresi':'Bu cihaz için 4 rakamlı bir '+ROLEN[r].toLowerCase()+' şifresi belirleyin'}<input class="namei" id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>${has?'':'<label class="pinl">Şifreyi tekrar yazın<input class="namei" id="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>'}<p class="fb" id="pinmsg" hidden></p><p class="pinnote">Hesap açılmaz; ad ya da e-posta istenmez. Şifre yalnızca bu cihazda saklanır.</p>`;
- $('pin').focus();anext.textContent=has?'Giriş yap':'Şifreyi kaydet ve gir';anext.hidden=false;
- let arm=false;aalt.textContent=has?'Şifremi unuttum':'Vazgeç';aalt.hidden=false;
- aalt.onclick=has?()=>{if(!arm){arm=true;aalt.textContent='Şifreyi silmek için tekrar bas';return}try{localStorage.removeItem('kultursense-pin-'+r)}catch(e){}pinStep(r)}:()=>adlg.close();
- const go=async()=>{const v=$('pin').value,msg=$('pinmsg');msg.hidden=false;
-  if(!/^\d{4}$/.test(v)){msg.textContent='Şifre 4 rakam olmalı.';return}
-  if(!has){if(v!==$('pin2').value){msg.textContent='İki şifre aynı değil.';return}store('kultursense-pin-'+r,await hpin(v))}
-  else if(await hpin(v)!==has){msg.textContent='Şifre yanlış.';$('pin').value='';return}
-  role=r;try{sessionStorage.setItem('kultursense-role',r)}catch(e){}applyRole();adlg.close();location.hash=r==='aile'?'#aile':'#ogretmen'};
- anext.onclick=go;abody.querySelectorAll('.namei').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')go()});
-}
+ if(role){$('adultwho').textContent=`Merhaba, ${me.n} (${ROLEN[role]})`;$('abogr').hidden=role!=='ogretmen'}$('loginb').textContent=role?me.n:'Giriş yap'}
+function signIn(u,remember){me=u;role=u.r;try{localStorage.removeItem('kultursense-session');sessionStorage.removeItem('kultursense-session');(remember?localStorage:sessionStorage).setItem('kultursense-session',u.u)}catch(e){}applyRole();adlg.close();location.hash=role==='aile'?'#aile':'#ogretmen'}
+function loginDlg(tab){aStop();tab=tab||(users.length?'in':'up');aOpen(tab==='in'?'Giriş yap':'Kaydol','Aile ve öğretmenler için');
+ const f=(id,l,t,ac,ph)=>`<label class="pinl">${l}<input id="${id}" type="${t}" autocomplete="${ac}" ${ph?`placeholder="${ph}"`:''} maxlength="40"></label>`;
+ abody.innerHTML=`<div class="atabs" role="tablist"><button type="button" role="tab" aria-selected="${tab==='in'}" data-t="in">Giriş yap</button><button type="button" role="tab" aria-selected="${tab==='up'}" data-t="up">Kaydol</button></div>
+ <form class="aform" id="aform" novalidate>${tab==='up'?`<p class="alab">Hesap türü</p><div class="roles"><button class="opt sel" data-r="aile" type="button" aria-pressed="true">Aile</button><button class="opt" data-r="ogretmen" type="button" aria-pressed="false">Öğretmen</button></div>`:''}
+ ${f('uname','Ad','text','username',tab==='up'?'Örnek: Ayşe Öğretmen':'')}${f('upw','Şifre','password',tab==='up'?'new-password':'current-password',tab==='up'?'En az 6 karakter':'')}${tab==='up'?f('upw2','Şifre (tekrar)','password','new-password'):''}
+ <label class="rem"><input type="checkbox" id="urem" checked> Beni bu cihazda hatırla</label><p class="fb" id="umsg" hidden></p><button type="submit" hidden></button></form>
+ <p class="pinnote">Hesap bu cihazda saklanır; e-posta ya da telefon istenmez. Şifre açık hâliyle tutulmaz.</p>`;
+ abody.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>loginDlg(b.dataset.t));
+ let r='aile';abody.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{r=b.dataset.r;abody.querySelectorAll('[data-r]').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)})});
+ $('uname').focus();anext.textContent=tab==='in'?'Giriş yap':'Hesabı oluştur';anext.hidden=false;
+ if(tab==='in'){let arm=false;aalt.textContent='Şifremi unuttum';aalt.hidden=false;aalt.onclick=()=>{const m=$('umsg');m.hidden=false;const k=ukey($('uname').value),u=users.find(x=>x.u===k);
+  if(!u){m.textContent='Önce adını yaz, sonra “Şifremi unuttum”a bas.';return}
+  if(!arm){arm=true;m.textContent='Şifre geri getirilemez. Bu hesabı silip yeniden kaydolabilirsin. Silmek için tekrar bas (oyun sonuçları silinmez).';aalt.textContent='Hesabı sil';return}
+  users=users.filter(x=>x!==u);store('kultursense-users',users);loginDlg('up')}}
+ const go=async e=>{e&&e.preventDefault();const m=$('umsg');m.hidden=false;const n=$('uname').value.trim().replace(/\s+/g,' '),k=ukey(n),pw=$('upw').value;
+  if(n.length<2){m.textContent='Adını yaz (en az 2 harf).';return}
+  if(tab==='up'){if(users.some(x=>x.u===k)){m.textContent='Bu adla bir hesap var. Giriş yap ya da başka bir ad seç.';return}
+   if(pw.length<6){m.textContent='Şifre en az 6 karakter olmalı.';return}if(pw!==$('upw2').value){m.textContent='İki şifre aynı değil.';return}
+   const s=Math.random().toString(36).slice(2,10),u={u:k,n,r,s,h:await hpin(s+pw),at:Date.now()};users.push(u);store('kultursense-users',users);signIn(u,$('urem').checked);toast(`Hoş geldiniz, ${n}`);return}
+  const u=users.find(x=>x.u===k);if(!u||await hpin(u.s+pw)!==u.h){m.textContent='Ad ya da şifre yanlış.';$('upw').value='';return}
+  signIn(u,$('urem').checked)};
+ anext.onclick=go;$('aform').onsubmit=go}
 $('loginb').onclick=()=>{if(role)location.hash=role==='aile'?'#aile':'#ogretmen';else loginDlg()};
-$('logout').onclick=()=>{role=null;try{sessionStorage.removeItem('kultursense-role')}catch(e){}applyRole();location.hash='#top'};
+$('logout').onclick=()=>{role=null;me=null;try{localStorage.removeItem('kultursense-session');sessionStorage.removeItem('kultursense-session')}catch(e){}applyRole();location.hash='#top'};
 applyRole();
 /* ---------- ek oyunlar ve araçlar ---------- */
 const xsave=()=>store('kultursense-extra',EXTRA);
@@ -1656,7 +1667,7 @@ function classView(rows){if(!rows.length){$('xout').innerHTML='<p class="awarn">
 /* proje ve gizlilik */
 function showProj(){window.projOpen=1;['proje','sonuclar'].forEach(id=>$(id).hidden=false);$('proje').scrollIntoView({behavior:'smooth'})}
 function openPriv(){aOpen('Gizlilik','Kısaca: hiçbir kişisel veri toplamıyoruz');
- abody.innerHTML=`<ul class="priv"><li><b>Hesap yok.</b> Ad, e-posta, telefon, fotoğraf ya da konum istenmez.</li><li><b>Her şey bu cihazda.</b> Yıldızlar, oyun sonuçları ve aile/öğretmen şifresi yalnızca bu tarayıcıda saklanır; bir sunucuya gönderilmez.</li><li><b>Şifre korunur.</b> Aile ve öğretmen şifresi açık hâliyle değil, karıştırılmış (özetlenmiş) olarak saklanır.</li><li><b>Dosyalar sizde.</b> “Sonuçları kaydet” dosyası yalnızca sizin bilgisayarınıza iner; içinde ad yoktur.</li><li><b>Silmek kolay.</b> Öğretmen panelindeki “Bu cihazın verilerini sıfırla” düğmesi her şeyi siler.</li><li><b>Sağduyu asistanı.</b> Asistana yazılanlar cevap üretmek için yapay zekâ hizmetine gönderilir; bu yüzden asistana ad, adres ya da okul bilgisi yazmayın.</li></ul>`;
+ abody.innerHTML=`<ul class="priv"><li><b>Hesaplar bu cihazda.</b> Aile ve öğretmen hesabı için yalnızca ad ve şifre istenir; e-posta, telefon, fotoğraf ya da konum istenmez.</li><li><b>Her şey bu cihazda.</b> Yıldızlar, oyun sonuçları ve aile/öğretmen hesapları yalnızca bu tarayıcıda saklanır; bir sunucuya gönderilmez.</li><li><b>Şifre korunur.</b> Şifreler açık hâliyle değil, karıştırılmış (özetlenmiş) olarak saklanır.</li><li><b>Dosyalar sizde.</b> “Sonuçları kaydet” dosyası yalnızca sizin bilgisayarınıza iner; içinde ad yoktur.</li><li><b>Silmek kolay.</b> Öğretmen panelindeki “Bu cihazın verilerini sıfırla” düğmesi her şeyi siler.</li><li><b>Sağduyu asistanı.</b> Asistana yazılanlar cevap üretmek için yapay zekâ hizmetine gönderilir; bu yüzden asistana ad, adres ya da okul bilgisi yazmayın.</li></ul>`;
  anext.textContent='Tamam';anext.hidden=false;anext.onclick=()=>adlg.close()}
 
 window.__ext=1;dDraw();togetherDraw();actDraw();ownCheck();$('ownt').addEventListener('input',ownCheck);renderAdv();
