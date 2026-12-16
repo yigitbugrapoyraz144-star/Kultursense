@@ -1,2 +1,2 @@
-# Kultursense
-Kültür Sense
+Genc Beyinler
+
