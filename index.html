@@ -165,6 +165,7 @@ nav{display:flex;align-items:center;gap:16px;min-height:68px;padding-inline:max(
 .chip{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:transparent;font-weight:600;transition:background-color .15s,border-color .15s}
 .chip:hover{border-color:var(--p)}
 .chip[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.osent{margin-bottom:12px}.olist{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:16px}.olist li{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:8px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line)}.olist span{color:var(--soft);font-weight:600}.olist li.empty b{color:var(--soft);font-weight:400}
 .out{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px;font-weight:600;font-size:18px;min-height:84px}
 .meter{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700}
 .meter .bar{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
@@ -557,7 +558,6 @@ section[hidden],.adultbar[hidden]{display:none!important}
       <div class="meter"><span>İstem gücü</span><div class="bar"><i id="mbar"></i></div><span id="mtxt">1/5</span></div>
       <p id="mmsg"></p>
       <div class="wsb">
-        <button class="btn p" id="copy" type="button">İstemi kopyala</button>
         <button class="btn o" id="trysag" type="button" data-ask hidden>Sağduyu’ya gönder</button>
       </div>
     </div>
@@ -891,15 +891,14 @@ function draw(){
  else if(u)t+=` ${u} cümlelik bir metin`;
  t+=' yaz.';
  if(sel.kaynak!=null)t+=` ${P.kaynak[sel.kaynak]}.`;
- out.textContent=t;
+ const unitN=sel.bicim!=null?UNIT[sel.bicim]:'cümle',L=[['Konu',sel.konu!=null?P.konu[sel.konu]:null],['Kimin için',sel.kitle!=null?P.kitle[sel.kitle]:null],['Biçim',b],['Uzunluk',u?u+' '+unitN:null],['Doğruluk',sel.kaynak!=null?P.kaynak[sel.kaynak]:null]];
+ out.innerHTML=`<p class="osent">${esc(t)}</p><ol class="olist">${L.map(([k,v])=>`<li class="${v?'':'empty'}"><span>${k}</span><b>${v?esc(v):'seçilmedi'}</b></li>`).join('')}</ol>`;
  const keys=Object.keys(sel),n=keys.filter(k=>sel[k]!=null).length,miss=keys.find(k=>sel[k]==null);
  $('mbar').style.transform=`scaleX(${n/5})`;$('mtxt').textContent=`${n}/5`;
  $('mmsg').textContent=n===0?'Bir konu seçerek başla.':n===5?'Mükemmel istem! Yapay zekâ ne istediğini tam anlar.':miss==='konu'?'Bir konu seç.':`${PRAISE[n]} ${PART[miss]}`;
 }
 draw();
 document.querySelector('.ws .panel').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.parentElement.dataset.k,i=+b.dataset.i;sel[k]=sel[k]===i?null:i;draw()});
-const cp=$('copy');
-cp.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);cp.textContent='Kopyalandı'}catch(e){cp.textContent='Kopyalanamadı'}setTimeout(()=>cp.textContent='İstemi kopyala',1600)};
 
 /* ---------- about + results ---------- */
 const MO=['Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara','Oca'];
