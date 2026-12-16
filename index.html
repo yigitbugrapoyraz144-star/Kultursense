@@ -574,6 +574,20 @@ html:fullscreen #adlg,html:-webkit-full-screen #adlg{width:100%;max-width:none;h
  .g3ctl{margin-top:6px}.g3ctl .btn{min-height:40px}
  html:fullscreen .g3 canvas{height:calc(100dvh - 144px)}
 }
+
+/* tablet */
+@media(max-width:860px){.hero .art{order:1;max-width:400px;margin:8px auto 0}}
+@media (any-pointer:coarse) and (min-width:700px) and (min-height:600px){
+ #adlg:has(.g3),#adlg.wide:has(.g3){width:min(1120px,calc(100% - 32px));max-height:calc(100dvh - 24px)}
+ .g3 canvas{height:min(640px,calc(100dvh - 260px));min-height:320px}
+ .g3q p{font-size:18px}
+ .g3ctl .btn{min-height:56px;min-width:160px;font-size:18px}
+ .g3rot{display:inline-flex}
+}
+@media (any-pointer:coarse) and (min-width:700px) and (min-height:600px) and (orientation:landscape) and (max-height:900px){
+ .g3 canvas{height:calc(100dvh - 250px)}
+}
+html:fullscreen #adlg .g3 canvas{height:calc(100dvh - 210px)}
 </style>
 </head>
 <body>
