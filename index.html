@@ -607,6 +607,29 @@ html:fullscreen #adlg .g3 canvas{height:calc(100dvh - 256px)}
 #adlg.game .db>*:not(.g3){flex-shrink:0}
 #adlg.game .fkw{align-self:center;width:min(100%,calc((100dvh - 240px)*4/3))}
 #adlg.game .mapw{align-self:center;width:min(100%,calc((100dvh - 260px)*2.2))}
+
+/* oyun: sahne tüm ekranı kaplar */
+#adlg .g3 .g3rot,#adlg .g3 .g3x{position:absolute;top:calc(8px + env(safe-area-inset-top));bottom:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:12px;background:#1d1230c0;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;z-index:4}
+#adlg .g3 .g3rot{right:64px;padding:0 12px}
+#adlg .g3 .g3x{right:8px;width:44px;padding:0}
+#adlg .g3 .g3q{right:190px}
+#adlg:not(.game) .g3 .g3x{display:none}
+#adlg:not(.game) .g3 .g3rot{right:8px}
+#adlg:not(.game) .g3 .g3q{right:130px}
+#adlg.game:has(#abody>.g3) .dh,#adlg.game:has(#abody>.g3) .da{display:none}
+#adlg.game:has(#abody>.g3) .db{padding:0;max-width:none}
+#adlg.game:has(#abody>.g3) .g3{position:fixed;inset:0;border-radius:0;min-height:0}
+#adlg.game:has(#abody>.g3) .g3q{left:calc(8px + env(safe-area-inset-left));top:calc(8px + env(safe-area-inset-top))}
+#adlg.game:has(#abody>.g3) .g3x{right:calc(8px + env(safe-area-inset-right))}
+#adlg.game:has(#abody>.g3) .g3rot{right:calc(64px + env(safe-area-inset-right))}
+#adlg.game:has(#abody>.g3) .g3ctl{position:fixed;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));margin:0;justify-content:space-between;pointer-events:none;z-index:3}
+#adlg.game:has(#abody>.g3) .g3ctl .btn{pointer-events:auto;background:#ffffffe6;min-height:56px;min-width:120px}
+#adlg.game:has(#abody>.g3ctl) .g3hud{left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));max-width:calc(100% - 300px)}
+#adlg.game:has(#abody>.g3ctl) .g3t{bottom:84px}
+#adlg.game:has(.g3fb:not([hidden])) .g3ctl{display:none}
+#adlg.game:has(#abody>.g3) .g3fb{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 16px));bottom:calc(8px + env(safe-area-inset-bottom))}
+@media (max-width:520px){#adlg .g3 .g3rot span{display:none}#adlg .g3 .g3rot{width:44px;padding:0}#adlg .g3 .g3q{right:112px}#adlg.game:has(#abody>.g3ctl) .g3hud{max-width:calc(100% - 16px);bottom:84px}#adlg.game:has(#abody>.g3ctl) .g3t{bottom:124px}#adlg.game:has(#abody>.g3) .g3ctl .btn{min-width:100px}}
+@media (orientation:landscape) and (max-height:560px){#adlg.game:has(#abody>.g3) .g3q p{font-size:15px;line-height:1.3}#adlg.game:has(#abody>.g3) .g3q{padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -1755,13 +1778,13 @@ window.__ext=1;dDraw();togetherDraw();actDraw();ownCheck();$('ownt').addEventLis
 /* ---------- telefonda yan çevirme ---------- */
 function isFS(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
 const touchDev=matchMedia('(pointer:coarse)').matches;
-function rotLabel(){const b=$('g3rot');if(b)b.querySelector('span').textContent=isFS()?'Küçült':matchMedia('(orientation:portrait)').matches?'Yan çevir':'Tam ekran'}
+function rotLabel(){const b=$('g3rot');if(b)b.querySelector('span').textContent=adlg.classList.contains('game')?'Küçült':'Tam ekran'}
 matchMedia('(orientation:portrait)').addEventListener('change',rotLabel);
 function rotHint(){if(matchMedia('(orientation:portrait)').matches)g3Toast('Telefonunu yan çevir, oyun ekranı büyür',true)}
-async function rotToggle(){const d=document.documentElement;try{if(!isFS()){if(d.requestFullscreen)await d.requestFullscreen({navigationUI:'hide'});else if(d.webkitRequestFullscreen)d.webkitRequestFullscreen();else{rotHint();return}try{await screen.orientation.lock('landscape')}catch(e){rotHint()}}else{try{screen.orientation.unlock()}catch(e){}if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen()}}catch(e){rotHint()}rotLabel()}
+function rotToggle(){if(adlg.classList.contains('game')){adlg.classList.remove('game');fsOut()}else fsGo(null,true);rotLabel()}
 function fsGo(el,land){if(!el)adlg.classList.add('game');if(isFS())return;el=el||document.documentElement;let r=null;try{r=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):el.webkitRequestFullscreen?el.webkitRequestFullscreen():null}catch(e){}Promise.resolve(r).then(()=>{rotLabel();if(land&&touchDev&&Math.min(screen.width,screen.height)<600&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}).catch(()=>{})}
 function fsOut(){if(!isFS())return;try{screen.orientation.unlock()}catch(e){}try{Promise.resolve(document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen&&document.webkitExitFullscreen()).catch(()=>{})}catch(e){}}
-function rotAdd(){const g=document.querySelector('#abody .g3');if(!g||$('g3rot'))return;const b=document.createElement('button');b.type='button';b.id='g3rot';b.className='g3rot';b.setAttribute('aria-label','Telefonu yan çevir, tam ekran oyna');b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="2"/><path d="M8 3h8"/></svg><span></span>';b.onclick=rotToggle;g.appendChild(b);rotLabel();if(touchDev&&matchMedia('(orientation:portrait)').matches&&!sessionStorage.getItem('ks-rot')){sessionStorage.setItem('ks-rot','1');g3Toast('İpucu: telefonunu yan çevirince oyun büyür',true)}}
+function rotAdd(){const g=document.querySelector('#abody .g3');if(!g||$('g3rot'))return;const b=document.createElement('button');b.type='button';b.id='g3rot';b.className='g3rot';b.setAttribute('aria-label','Tam ekran aç veya küçült');b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="2"/><path d="M8 3h8"/></svg><span></span>';b.onclick=rotToggle;g.appendChild(b);const x=document.createElement('button');x.type='button';x.className='g3x';x.setAttribute('aria-label','Oyunu kapat');x.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';x.onclick=()=>adlg.close();g.appendChild(x);rotLabel();if(touchDev&&matchMedia('(orientation:portrait)').matches&&!sessionStorage.getItem('ks-rot')){sessionStorage.setItem('ks-rot','1');g3Toast('İpucu: telefonunu yan çevirince oyun büyür',true)}}
 ['fullscreenchange','webkitfullscreenchange'].forEach(e=>document.addEventListener(e,rotLabel));
 adlg.addEventListener('close',()=>{adlg.classList.remove('game');if(isFS()){try{screen.orientation.unlock()}catch(e){}(document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen&&document.webkitExitFullscreen())}});
 /* ---------- 3D oyunlar ---------- */
