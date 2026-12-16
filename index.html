@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KültürSense arayüzü</title>
+<meta name="claude:search" content="KültürSense, ortaokul öğrencilerine yapay zekâyı doğru, etik ve kültürel değerlere uygun kullanmayı öğreten mor-beyaz, çocuk dostu bir eğitim sitesi. Öğrenci yedi modülde beşer soruluk görevler çözüp rozet kazanır, küçükler Minikler köşesinde doğru-yanlış oyunu oynar, kavram kartlarını okur, istem atölyesinde istem kurar ve baykuş maskotlu Sağduyu Asistanı ile sohbet eder. Proje bilgisi, ön test ve son test grafikleri ile bu cihazdaki sonuçları gösteren bir öğretmen paneli de vardır. Oyunlaştırılmış öğrenme platformu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#150c28);
+--ink:light-dark(#1d1230,#f4efff);
+--soft:light-dark(#5a5072,#c9bde6);
+--p:light-dark(#5b23b8,#9a6af2);
+--pl:light-dark(#f2ecff,#21143f);
+--card:light-dark(#ffffff,#1d1238);
+--sf:light-dark(#f7f6fa,#1a1430);
+--line:light-dark(#e2d8f7,#3a2865);
+--acc:#ffcd3c;
+--ok:light-dark(#1d8048,#5fd393);
+--no:light-dark(#c62f45,#ff8a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+::selection{background:#ffcd3c;color:#1d1230}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.2vw,56px);font-weight:600;text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,44px);font-weight:600;text-wrap:balance}
+h3{font-size:24px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:12px;border:2px solid transparent;font-weight:700;text-decoration:none;font-size:18px;transition:background-color .15s,border-color .15s,transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.y:hover{background:#ffd95f}.btn.p:hover{background:#4b1a9c}.btn.o:hover{border-color:var(--p)}.btn.w:hover{background:#ffffff1f}
+.btn.y{background:var(--acc);color:#2a1656}
+.btn.w{border-color:#fff;color:#fff;background:transparent}
+.btn.p{background:var(--p);color:#fff}
+.btn.o{border-color:var(--line);background:transparent}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.head p{color:var(--soft);max-width:36em}
+
+/* nav */
+header{position:sticky;top:0;z-index:30;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:16px;min-height:68px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font:600 24px "Baloo 2",sans-serif;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:2px}
+.links a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap;color:var(--soft);transition:background-color .15s,color .15s}
+.links a:hover{background:var(--pl);color:var(--ink)}
+.links .ask{background:var(--acc);color:#2a1656;margin-left:8px}
+.links .ask:hover{background:#ffd95f}
+.badge{display:flex;align-items:center;gap:6px;background:var(--pl);border-radius:10px;padding:8px 12px;font-weight:600;white-space:nowrap}
+.badge b{color:var(--p)}
+.burger{display:none;width:48px;height:48px;border-radius:12px;border:0;background:var(--pl);color:var(--ink)}
+@media(max-width:1020px){
+ .burger{display:grid;place-items:center}
+ .links{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;gap:4px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;box-shadow:0 12px 24px #1d123014}
+ .links.open{display:flex}
+ .links a{padding:12px 16px;font-size:19px}
+ .links .ask{margin:8px 0 0;text-align:center}
+}
+@media(max-width:420px){.badge>span:first-of-type{display:none}}
+
+/* hero */
+.hero{background:#5b23b8;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(18px,1.7vw,21px);margin:20px 0 32px;color:#efe7ff;max-width:32em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.prog{margin-top:32px;max-width:420px}
+.prog strong{font-weight:600}
+.prog .stars{display:flex;gap:6px;margin-top:8px}
+.prog .stars svg{width:32px;height:32px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1;max-width:460px;margin:0 auto}}
+
+/* modules */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.grid>:last-child{grid-column:span 2}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid>:last-child{grid-column:span 3}}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>:last-child{grid-column:span 2}}
+@media(max-width:540px){.grid{grid-template-columns:minmax(0,1fr)}.grid>:last-child{grid-column:auto}.mod{min-height:0}}
+.mod{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:24px;min-height:228px;transition:border-color .15s,background-color .15s}
+.mod:hover{border-color:var(--p)}
+.mod .ic{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;color:var(--p);background:var(--pl);margin-bottom:8px}
+.mod p{color:var(--soft);flex:1}
+.mod .st{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:var(--p)}
+.mod .st small{color:var(--soft);font-weight:600;font-size:15px}
+.mod.done{border-color:var(--acc)}
+.mod.done .ic{background:var(--acc);color:#2a1656}
+.mod.done .st{color:var(--ok)}
+
+.mini{background:#fff8dc;color:#1d1230}
+:root[data-theme=dark] .mini{background:#2a2140;color:#f4efff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mini{background:#2a2140;color:#f4efff}}
+.mini .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.mini .wrap{grid-template-columns:minmax(0,1fr)}}
+.mini .intro p{margin-top:16px;font-size:19px}
+.mini .intro svg{width:148px;height:148px;display:block;margin-bottom:8px}
+.game{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);border:2px solid var(--acc);text-align:center;box-shadow:0 8px 24px #6b4f0014}
+.gdots{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+.gdots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.gdots i.ok{background:var(--ok)}.gdots i.no{background:var(--no)}.gdots i.cur{background:var(--p)}
+.gq{font:600 clamp(24px,3vw,32px)/1.25 "Baloo 2",Nunito,sans-serif;min-height:3.75em;display:flex;align-items:center;justify-content:center}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.gbtns button{min-height:84px;border-radius:16px;border:0;font:600 24px "Baloo 2",sans-serif;transition:transform .1s,filter .15s;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}
+.gbtns .t{background:#1d8048}.gbtns .f{background:#c62f45}
+.gbtns button:hover:not(:disabled){filter:brightness(1.08)}.gbtns button:active:not(:disabled){transform:scale(.97)}
+.gbtns button:disabled{opacity:.45}
+.gbtns button[hidden]{display:none}
+.gfb{margin-top:16px;font-size:19px;font-weight:600;min-height:1.6em}
+.gact{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.gact [hidden]{display:none}
+/* library */
+.lib{background:var(--sf)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.term{background:var(--card);border-radius:16px;padding:20px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.term h3{color:var(--p)}
+.term .ex{background:var(--sf);border-radius:8px;padding:8px 12px;font-size:15px;margin-top:auto}
+.term .ex b{color:var(--p)}
+.lib .ctas{margin-top:24px}
+
+/* prompt workshop */
+.ws .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.ws .wrap{grid-template-columns:minmax(0,1fr)}}
+.ws .intro p{color:var(--soft);margin-top:16px}
+.tips{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.tips li{display:flex;gap:12px;align-items:flex-start}
+.tips li b{flex:none;width:28px;height:28px;border-radius:8px;background:var(--pl);color:var(--p);display:grid;place-items:center;font:600 16px "Baloo 2",sans-serif}
+.panel{background:var(--card);border-radius:20px;padding:clamp(20px,3vw,28px);border:1px solid var(--line);box-shadow:0 8px 24px #1d12300d}
+.row{margin-bottom:16px}
+.row .lb,.lb{display:block;font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:transparent;font-weight:600;transition:background-color .15s,border-color .15s}
+.chip:hover{border-color:var(--p)}
+.chip[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.out{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px;font-weight:600;font-size:18px;min-height:84px}
+.meter{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700}
+.meter .bar{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--p);transform-origin:left;transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#mmsg{margin-top:8px;color:var(--soft);font-weight:600}
+.wsb{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+
+/* family */
+.fam{background:var(--sf)}
+.fam .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.fam .wrap{grid-template-columns:minmax(0,1fr)}}
+.fam p{color:var(--soft);margin-top:16px}
+.steps{display:grid;gap:12px}
+.steps div{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps b{flex:none;width:40px;height:40px;border-radius:10px;background:var(--pl);color:var(--p);display:grid;place-items:center;font:600 20px "Baloo 2",sans-serif}
+.steps p{margin:4px 0 0}
+
+/* about */
+.about .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:48px}
+@media(max-width:900px){.about .cols{grid-template-columns:minmax(0,1fr)}}
+.about .box{border:1px solid var(--line);border-radius:16px;padding:24px}
+.about .box h3{margin-bottom:8px}
+.about .box p,.about .box li{color:var(--soft)}
+.about ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.gantt{display:grid;gap:10px}
+.g{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:12px;align-items:center}
+.g .t{position:relative;height:32px;border-radius:8px;background:var(--sf);border:1px solid var(--line)}
+.g .t i{position:absolute;top:-1px;bottom:-1px;border-radius:8px;background:var(--p);color:#fff;font-size:13px;font-weight:600;font-style:normal;display:flex;align-items:center;padding-left:10px;white-space:nowrap;overflow:hidden}
+.months{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:12px;font-size:13px;color:var(--soft);font-weight:600}
+.g strong{font-weight:600}
+.months div:last-child{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
+@media(max-width:600px){.g,.months{grid-template-columns:minmax(0,1fr)}.months div:first-child{display:none}.months div:last-child span:nth-child(even){visibility:hidden}}
+
+/* results */
+.res{background:#2a1656;color:#fff}
+.res .head p{color:#d6c8f7}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-weight:600;color:#e1d4ff}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.bars{display:grid;gap:20px;margin-top:24px}
+.item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:8px 24px;align-items:center}
+@media(max-width:700px){.item{grid-template-columns:minmax(0,1fr)}}
+.item .q{font-weight:600}
+.tr{position:relative;height:14px;border-radius:4px;background:#ffffff14;margin:4px 0}
+.tr i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.tr .pre{background:#b9a3ea}.tr .post{background:var(--acc)}
+.nums{display:flex;justify-content:space-between;font-size:14px;color:#d6c8f7;font-weight:600}
+.nums b{color:var(--acc);font-size:16px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0 0 48px}
+.big div{background:#ffffff12;border-radius:16px;padding:24px;color:#e1d4ff}
+.big b{display:block;font:600 44px/1 "Baloo 2",sans-serif;color:var(--acc);margin-bottom:8px}
+.note{margin-top:28px;color:#c9b8f0;font-size:14px}
+
+/* teacher */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--sf);font-weight:600;color:var(--soft)}
+tr:last-child td{border-bottom:0}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
+.sum div{border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-weight:600;color:var(--soft)}
+.sum b{display:block;font:600 36px/1.1 "Baloo 2",sans-serif;color:var(--ink)}
+.tact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.tact p{color:var(--soft);font-size:15px}
+
+footer{background:var(--sf);color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap:first-child{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer h3{color:var(--ink);margin-bottom:12px;font-size:20px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:var(--p);text-decoration:underline;text-underline-offset:3px}
+.small{font-size:14px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* quiz dialog */
+dialog{border:0;border-radius:20px;padding:0;width:min(600px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#150c28b3}
+.dh{background:var(--sf);color:var(--ink);padding:20px 20px 16px;border-bottom:1px solid var(--line)}
+.dtop{display:flex;align-items:center;gap:10px}
+.dtop h3{flex:1}
+.dh small{font-weight:600;color:var(--soft)}
+.x{width:44px;height:44px;border-radius:10px;border:0;background:var(--pl);color:var(--ink);font-size:26px;line-height:1;flex:none;transition:background-color .15s}
+.x:hover{background:var(--line)}
+.dots{display:flex;gap:6px;margin-top:12px}
+.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--no)}.dots i.cur{background:var(--p)}
+.db{padding:20px}
+.qrow{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+.qrow .q{flex:1;font-weight:700;font-size:20px;line-height:1.35}
+.spk{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;display:grid;place-items:center;color:var(--p)}
+.spk[hidden]{display:none}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:12px 16px;margin-bottom:8px;border-radius:12px;border:2px solid var(--line);background:transparent;font-weight:600;font-size:17px;transition:border-color .15s,background-color .15s}
+.opt span{flex:none;width:32px;height:32px;border-radius:8px;background:var(--pl);display:grid;place-items:center;font-family:"Baloo 2",sans-serif;color:var(--p)}
+.opt:hover:not(:disabled){border-color:var(--p)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,transparent)}
+.fb{border-radius:12px;padding:12px 16px;background:var(--sf);border:1px solid var(--line);margin-top:8px}
+.fb[hidden]{display:none}
+.da{display:flex;justify-content:flex-end;gap:10px;padding:0 20px 20px;flex-wrap:wrap}
+.da [hidden]{display:none}
+.end{text-align:center;padding:10px 0}
+.end .big3{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.end .big3 svg{width:52px;height:52px}
+.end h3{font-size:30px;margin-bottom:8px}
+.end p{color:var(--soft)}
+.pop{animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+.pop:nth-child(2){animation-delay:.12s}.pop:nth-child(3){animation-delay:.24s}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+
+/* assistant */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;min-height:60px;padding:0 20px 0 8px;border-radius:16px;border:0;background:var(--acc);color:#2a1656;font-weight:700;font-size:18px;box-shadow:0 8px 24px #1d123033;transition:transform .1s,background-color .15s}
+.fab:hover{background:#ffd95f}.fab:active{transform:scale(.97)}
+.fab[hidden],.chat[hidden],[data-ask][hidden]{display:none}
+.chat{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:41;width:min(410px,calc(100% - 32px));height:min(640px,calc(100% - 100px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 16px 48px #1d123040}
+@media(max-width:520px){.chat{right:0;bottom:0;width:100%;height:100%;border-radius:0;border:0}}
+.ch{display:flex;align-items:center;gap:12px;background:var(--sf);color:var(--ink);padding:12px 12px 12px 16px;border-bottom:1px solid var(--line)}
+.ch .who{flex:1}
+.ch small{display:block;color:var(--soft);font-weight:600}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:12px 16px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.a{align-self:flex-start;background:var(--pl);border-bottom-left-radius:6px}
+.m.u{align-self:flex-end;background:var(--p);color:#fff;border-bottom-right-radius:6px}
+.m.e{align-self:stretch;max-width:none;background:color-mix(in srgb,var(--no) 12%,transparent);font-size:15px}
+.m .say{display:block;margin-top:8px;border:0;background:transparent;color:var(--p);font-weight:700;font-size:14px;padding:4px 0;min-height:32px}
+.sug[hidden]{display:none}
+.sug{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.sug button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:15px;text-align:left}
+.sug button:hover{border-color:var(--p)}
+.cf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cf input{flex:1;min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.cf input:focus{outline:none;border-color:var(--p)}
+.cf button{flex:none;width:48px;height:48px;border-radius:12px;border:0;background:var(--p);color:#fff;display:grid;place-items:center}
+.cf button:disabled{opacity:.5}
+.cnote{padding:0 16px 10px;font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="owl" viewBox="0 0 64 64">
+      <path d="M12 22 8 8l14 8M52 22l4-14-14 8" fill="#3a1580"/>
+      <ellipse cx="32" cy="38" rx="22" ry="22" fill="#7b44d6"/>
+      <ellipse cx="32" cy="45" rx="13" ry="13" fill="#d9c8ff"/>
+      <path d="M23 43q3 2 6 0M35 43q3 2 6 0M26 50q3 2 6 0M32 50q3 2 6 0" stroke="#a78be0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="23" cy="30" r="9.5" fill="#fff"/><circle cx="41" cy="30" r="9.5" fill="#fff"/>
+      <circle cx="24.5" cy="31" r="4.6" fill="#1d1230"/><circle cx="39.5" cy="31" r="4.6" fill="#1d1230"/>
+      <circle cx="26" cy="29.4" r="1.6" fill="#fff"/><circle cx="41" cy="29.4" r="1.6" fill="#fff"/>
+      <path d="M29 36h6l-3 5z" fill="#ffcd3c"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></symbol>
+    <symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header>
+<nav aria-label="Ana menü">
+  <a class="logo" href="#top">
+    <svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5b23b8"/><path d="M18 7c3 4 6 6 6 11a6 6 0 0 1-12 0c0-5 3-7 6-11z" fill="#fff"/><path d="M18 16v14M18 24c-3-1-5-3-6-6M18 24c3-1 5-3 6-6" stroke="#ffcd3c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+    KültürSense
+  </a>
+  <div class="links" id="links">
+    <a href="#moduller">Görevler</a>
+    <a href="#minikler">Minikler</a>
+    <a href="#kutuphane">Kütüphane</a>
+    <a href="#atolye">İstem atölyesi</a>
+    <a href="#aile">Aileler için</a>
+    <a href="#proje">Proje</a>
+    <a href="#ogretmen">Öğretmen</a>
+    <a href="#" class="ask" data-ask hidden>Sağduyu’ya sor</a>
+  </div>
+  <div class="badge" title="Kazandığın rozetler"><svg width="20" height="20" fill="#ffcd3c" aria-hidden="true"><use href="#star"/></svg><span>Rozet</span> <span><b id="score">0</b>/7</span></div>
+  <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="links"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+</nav>
+</header>
+
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Yapay zekâyı doğru, güvenli ve kültürümüze yakışır biçimde kullan.</h1>
+      <p class="lead">Görevleri çöz, rozetleri topla, yapay zekâyı akıllıca kullanmayı öğren. Takıldığında baykuş Sağduyu sana yardım eder.</p>
+      <div class="ctas">
+        <a class="btn y" href="#moduller">Göreve başla</a>
+        <a class="btn w" href="#" data-ask hidden>Sağduyu’ya sor</a>
+      </div>
+      <div class="prog">
+        <strong id="progtxt">Henüz rozetin yok. İlk görevini seç.</strong>
+        <div class="stars" id="stars" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <svg class="art" viewBox="0 0 560 470" role="img" aria-label="Baykuş Sağduyu, yapay zekâ sohbeti açık bir tabletin yanında; çevresinde lale, çini yıldızı ve sıcak hava balonu">
+      <circle cx="300" cy="235" r="210" fill="#6d34c9"/>
+      <circle cx="300" cy="235" r="150" fill="#7b44d6"/>
+      <g transform="translate(480 60)">
+        <path d="M0 0c-26 0-44 18-44 42 0 26 26 44 36 60h16c10-16 36-34 36-60C44 18 26 0 0 0z" fill="#ffcd3c"/>
+        <path d="M0 0c-12 0-18 22-18 42s10 44 10 60h16c0-16 10-40 10-60S12 0 0 0z" fill="#ff8a5c"/>
+        <path d="M-8 102l-4 16M8 102l4 16" stroke="#fff" stroke-width="2"/>
+        <rect x="-14" y="116" width="28" height="18" rx="4" fill="#fff"/>
+      </g>
+      <g transform="translate(78 92)">
+        <path d="M0-48 14-14 48 0 14 14 0 48-14 14-48 0-14-14z" fill="#fff"/>
+        <path d="M0-30 9-9 30 0 9 9 0 30-9 9-30 0-9-9z" fill="#3a1580"/>
+        <circle r="8" fill="#ffcd3c"/>
+      </g>
+      <g transform="translate(512 330)">
+        <path d="M0 0v110" stroke="#c8f0d4" stroke-width="6" stroke-linecap="round"/>
+        <path d="M0 80c-24-6-38-24-40-48 20 4 34 20 40 48zM0 70c22-4 34-20 36-42-18 4-32 18-36 42z" fill="#9be3b4"/>
+        <path d="M0 6c-22 0-30-24-26-52 10 10 16 14 26 0 10 14 16 10 26 0 4 28-4 52-26 52z" fill="#ff6f91"/>
+        <path d="M0 6c-8 0-12-20-10-50 6 8 6 8 10 2 4 6 4 6 10-2 2 30-2 50-10 50z" fill="#ff9fb5"/>
+      </g>
+      <ellipse cx="300" cy="438" rx="150" ry="14" fill="#3a1580" opacity=".55"/>
+      <rect x="190" y="70" width="270" height="350" rx="30" fill="#1d1230"/>
+      <rect x="204" y="84" width="242" height="322" rx="20" fill="#fff"/>
+      <rect x="204" y="84" width="242" height="48" rx="20" fill="#f2ecff"/>
+      <rect x="204" y="112" width="242" height="20" fill="#f2ecff"/>
+      <text x="226" y="114" font-family="Baloo 2, sans-serif" font-weight="600" font-size="16" fill="#3a1580">Sağduyu Asistanı</text>
+      <rect x="262" y="148" width="170" height="62" rx="16" fill="#5b23b8"/>
+      <text font-family="Nunito, sans-serif" font-weight="700" font-size="12.5" fill="#fff"><tspan x="276" y="172">Ebru sanatını 6. sınıf</tspan><tspan x="276" y="190">için 5 cümlede anlat.</tspan></text>
+      <rect x="218" y="224" width="190" height="88" rx="16" fill="#f2ecff"/>
+      <rect x="234" y="242" width="146" height="9" rx="4.5" fill="#b9a3ea"/>
+      <rect x="234" y="259" width="158" height="9" rx="4.5" fill="#b9a3ea"/>
+      <rect x="234" y="276" width="116" height="9" rx="4.5" fill="#b9a3ea"/>
+      <rect x="234" y="293" width="88" height="9" rx="4.5" fill="#b9a3ea"/>
+      <rect x="218" y="326" width="150" height="34" rx="17" fill="#e3f7ea"/>
+      <circle cx="238" cy="343" r="9" fill="#1d8048"/>
+      <path d="M233 343l4 4 6-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <text x="254" y="348" font-family="Nunito, sans-serif" font-weight="800" font-size="12.5" fill="#1f6a3d">Kaynak kontrol edildi</text>
+      <rect x="218" y="372" width="210" height="20" rx="10" fill="#f2ecff"/>
+      <!-- owl mascot -->
+      <g transform="translate(16 230)">
+        <ellipse cx="80" cy="200" rx="70" ry="10" fill="#3a1580" opacity=".5"/>
+        <use href="#owl" x="0" y="20" width="170" height="170"/>
+        
+        <rect x="0" y="-44" width="150" height="56" rx="18" fill="#fff" stroke="#3a1580" stroke-width="3"/>
+        <path d="M60 10l-4 18 20-18z" fill="#fff"/>
+        <text font-family="Baloo 2, sans-serif" font-weight="600" font-size="17" fill="#3a1580"><tspan x="16" y="-20">Merhaba!</tspan><tspan x="16" y="0">Ben Sağduyu.</tspan></text>
+      </g>
+            <circle cx="160" cy="190" r="7" fill="#ffcd3c"/>
+      <circle cx="530" cy="250" r="5" fill="#fff"/>
+      <circle cx="360" cy="40" r="6" fill="#fff"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="moduller">
+  <div class="wrap">
+    <div class="head">
+      <h2>Yedi görev, yedi rozet</h2>
+      <p>Bir karta dokun. Her görevde 5 soru var; en az 4’ünü bilirsen rozeti kazanırsın. Sorular her seferinde karışır.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band mini" id="minikler">
+  <div class="wrap">
+    <div class="intro">
+      <svg aria-hidden="true"><use href="#owl"/></svg>
+      <h2>Minikler köşesi</h2>
+      <p>5. sınıftan küçük arkadaşlar için. Her oyunda yeni cümleler gelir. Sağduyu bir cümle söyler, sen “Doğru” mu “Yanlış” mı karar verirsin. Hoparlöre basarsan cümleyi sesli okur.</p>
+    </div>
+    <div class="game" aria-live="polite">
+      <div class="gdots" id="gdots"></div>
+      <p class="gq" id="gq"></p>
+      <div class="gbtns" id="gbtns">
+        <button class="t" type="button" data-v="1"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Doğru</button>
+        <button class="f" type="button" data-v="0"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>Yanlış</button>
+      </div>
+      <p class="gfb" id="gfb"></p>
+      <div class="gact">
+        <button class="btn o spk2" type="button" id="gspk"><svg width="22" height="22" aria-hidden="true"><use href="#spk"/></svg>Sesli oku</button>
+        <button class="btn p" type="button" id="gnext" hidden>Sonraki</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band lib" id="kutuphane">
+  <div class="wrap">
+    <div class="head">
+      <h2>Kütüphane: kavram kartları</h2>
+      <p>Yapay zekâ dünyasının önemli kelimeleri. Önce oku, sonra Kütüphane görevinde kendini sına.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="ctas"><button class="btn p" type="button" id="libgo">Kütüphane görevini çöz</button></div>
+  </div>
+</section>
+
+<section class="band ws" id="atolye">
+  <div class="wrap">
+    <div class="intro">
+      <h2>İyi istem, iyi cevap getirir</h2>
+      <p>Yapay zekâ, ona ne kadar açık anlatırsan o kadar iyi yardım eder. Parçaları seç, isteminin nasıl güçlendiğini izle.</p>
+      <ul class="tips">
+        <li><b>1</b><span>Konuyu net söyle: “tarih” değil, “Kapadokya’nın peri bacaları”.</span></li>
+        <li><b>2</b><span>Kimin için olduğunu yaz: yaşı ya da sınıfı ekle.</span></li>
+        <li><b>3</b><span>Biçim ve uzunluk iste: “6 cümlelik paragraf” ya da “5 maddelik liste” gibi.</span></li>
+        <li><b>4</b><span>Doğruluğu sor: “Kaynak göster” demeyi unutma.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="row"><span class="lb">Konu</span><div class="chips" data-k="konu"></div></div>
+      <div class="row"><span class="lb">Kimin için?</span><div class="chips" data-k="kitle"></div></div>
+      <div class="row"><span class="lb">Biçim</span><div class="chips" data-k="bicim"></div></div>
+      <div class="row"><span class="lb">Uzunluk</span><div class="chips" data-k="uzun"></div></div>
+      <div class="row"><span class="lb">Doğruluk</span><div class="chips" data-k="kaynak"></div></div>
+      <span class="lb">Senin istemin</span>
+      <div class="out" id="out" aria-live="polite"></div>
+      <div class="meter"><span>İstem gücü</span><div class="bar"><i id="mbar"></i></div><span id="mtxt">1/5</span></div>
+      <p id="mmsg"></p>
+      <div class="wsb">
+        <button class="btn p" id="copy" type="button">İstemi kopyala</button>
+        <button class="btn o" id="trysag" type="button" data-ask hidden>Sağduyu’ya gönder</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band fam" id="aile">
+  <div class="wrap">
+    <div>
+      <h2>Evde birlikte keşfedin</h2>
+      <p>2025 Aile Yılı vizyonuyla görevler, ailecek çözülebilecek biçimde hazırlandı. Çocuğunuzla birlikte bir görev seçin, cevapları konuşun ve dijital dünyada doğru davranışı birlikte pekiştirin.</p>
+      <div class="ctas" style="margin-top:32px"><a class="btn p" href="#moduller">Birlikte başlayın</a></div>
+    </div>
+    <div class="steps">
+      <div><b>1</b><span><strong>Bir görev seçin</strong><p>Günün görevini çocuğunuz seçsin; on dakika yeterli.</p></span></div>
+      <div><b>2</b><span><strong>Cevabı tartışın</strong><p>“Bunun doğru olduğunu nereden anlarız?” diye sorun.</p></span></div>
+      <div><b>3</b><span><strong>Günlük hayata taşıyın</strong><p>Gördüğünüz bir videoyu ya da haberi birlikte doğrulayın.</p></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="proje">
+  <div class="wrap">
+    <div class="head">
+      <h2>Proje hakkında</h2>
+      <p>KültürSense, Değerler Eğitimi alanında Kültürel Miras temalı bir projedir. Türkiye Yüzyılı Maarif Modeli’nin dil kullanımı, eleştirel düşünme ve dijital vatandaşlık kazanımlarıyla uyumludur.</p>
+    </div>
+    <div class="cols">
+      <div class="box"><h3>Amaç</h3><p>Ortaokul öğrencilerinin yapay zekâyı doğru, güvenli, etik ve kültürel değerlere uygun kullanma becerilerini geliştirmek: doğru istem yazma, eleştirel düşünme, deepfake ve yanlış bilgi tespiti, dijital vatandaşlık ve veri güvenliği.</p></div>
+      <div class="box"><h3>Geliştirme</h3><ol><li>Gereksinim analizi</li><li>Yazılım tasarımı ve geliştirme</li><li>Değerler eğitiminin dijitalleştirilmesi</li><li>Yerel sunucu üzerinden yaygınlaştırma</li></ol></div>
+      <div class="box"><h3>Uygulama</h3><p>2025’te bir devlet ortaokulunda, 3 oturum × 2 ders saati. Ön test 20, son test 30 öğrenci; gönüllülük esası, isim veya kişisel veri toplanmadı.</p></div>
+    </div>
+    <h3 style="margin-bottom:16px">İş-zaman çizelgesi</h3>
+    <div class="gantt" id="gantt"></div>
+  </div>
+</section>
+
+<section class="band res" id="sonuclar">
+  <div class="wrap">
+    <div class="head">
+      <h2>Son testte 10 sorunun 4’ünde doğru cevap %100’e ulaştı</h2>
+      <p>Ölçme aracı: 10 maddelik Yapay Zekâ Bilinci ve Dijital Etik Testi (Google Forms); ön test 20, son test 30 öğrenciyle yapıldı.</p>
+    </div>
+    <div class="big">
+      <div><b>%15 → %86,7</b>Yanlış bilgi verilirse yapay zekânın hatalı sonuç üreteceğini bilenler</div>
+      <div><b>%30 → %96,7</b>Deepfake tehlikesinin farkında olanlar</div>
+      <div><b>%20 → %93,3</b>Şüpheli içerikte kaynağı kontrol edenler</div>
+    </div>
+    <div class="legend"><span><i style="background:#b9a3ea"></i>Ön test (20 öğrenci)</span><span><i style="background:#ffcd3c"></i>Son test (30 öğrenci)</span></div>
+    <div class="bars" id="bars"></div>
+    <p class="note">Ön test ve son test farklı sayıda öğrenciyle yapıldığından oranlar iki ölçümün karşılaştırmasıdır. Kaynak: KültürSense proje raporu, Ek-1.</p>
+  </div>
+</section>
+
+<section class="band" id="ogretmen">
+  <div class="wrap">
+    <div class="head">
+      <h2>Öğretmen paneli</h2>
+      <p>Bu bilgisayar ya da tablette çözülen görevlerin özeti. Okul laboratuvarında ortak cihazlarda sınıfın durumunu görmek için kullanın. İsim veya kişisel veri tutulmaz.</p>
+    </div>
+    <div class="sum" id="tsum"></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Görev</th><th>Deneme</th><th>Doğru oranı</th><th>En zor soru</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div>
+    <div class="tact">
+      <button class="btn o" type="button" id="treset">Bu cihazın verilerini sıfırla</button>
+      <p id="tnote">Sıfırlama rozetleri ve tüm görev istatistiklerini siler.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h3>KültürSense</h3>
+      <p>Ortaokul öğrencilerinin yapay zekâyı doğru, etik ve kültürel değerlere uygun kullanması için geliştirilmiş bir öğrenme platformu.</p>
+    </div>
+    <div>
+      <h3>Görevler</h3>
+      <ul id="flist"></ul>
+    </div>
+    <div>
+      <h3>Site</h3>
+      <ul>
+        <li><a href="#minikler">Minikler köşesi</a></li>
+        <li><a href="#kutuphane">Kütüphane</a></li>
+        <li><a href="#atolye">İstem atölyesi</a></li>
+        <li><a href="#proje">Proje hakkında</a></li>
+        <li><a href="#sonuclar">Ön test ve son test</a></li>
+        <li><a href="#ogretmen">Öğretmen paneli</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap"><p class="small">Görev soruları ve kavram kartları bu site için hazırlanmış örneklerdir. Kişisel veri toplanmaz; rozetler ve istatistikler yalnızca bu cihazda saklanır.</p></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh">
+    <div class="dtop"><h3 id="dt"></h3><button class="x" id="dx" type="button" aria-label="Kapat">×</button></div>
+    <small id="ds"></small>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="db" id="dbody"></div>
+  <div class="da"><button class="btn p" id="dnext" type="button" hidden>Sonraki soru</button></div>
+</dialog>
+
+<button class="fab" id="fab" type="button" hidden aria-controls="chat"><svg width="46" height="46" aria-hidden="true"><use href="#owl"/></svg>Sağduyu’ya sor</button>
+
+<section class="chat" id="chat" hidden aria-label="Sağduyu Asistanı">
+  <div class="ch">
+    <svg width="48" height="48" aria-hidden="true"><use href="#owl"/></svg>
+    <div class="who"><h3>Sağduyu Asistanı</h3><small>Yapay zekâ ve kültür sorularını sor</small></div>
+    <button class="x" id="cx" type="button" aria-label="Asistanı kapat">×</button>
+  </div>
+  <div class="msgs" id="msgs" aria-live="polite"><div class="m a">Merhaba! Ben baykuş Sağduyu. Yapay zekâ, iyi istem yazmak, sahte videolar ya da kültürel mirasımız hakkında ne merak ediyorsan sorabilirsin.</div></div>
+  <div class="sug" id="sug"></div>
+  <p class="cnote">Adını, adresini ya da okulunu yazma. Sağduyu da yanılabilir; önemli bilgileri kaynaktan kontrol et.</p>
+  <form class="cf" id="cf">
+    <input id="ci" type="text" autocomplete="off" placeholder="Sorunu yaz…" aria-label="Sorun" maxlength="500">
+    <button id="cs" type="submit" aria-label="Gönder"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg></button>
+  </form>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* mobile menu */
+const links=$('links'),burger=$('burger');
+burger.onclick=()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+
+/* ---------- data ---------- */
+const ic={
+ kelime:'<path d="M6 20l8-16 8 16M9 14h10" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ akademi:'<path d="M3 10l11-5 11 5-11 5z" fill="currentColor"/><path d="M8 13v5c3 2.5 9 2.5 12 0v-5" stroke="currentColor" stroke-width="2.4" fill="none"/>',
+ etik:'<path d="M14 4v20M6 24h16M5 9h18M5 9l-3 7h6zM23 9l-3 7h6z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+ dedektif:'<circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="2.6" fill="none"/><path d="M17 17l7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+ kultur:'<path d="M14 25V12" stroke="currentColor" stroke-width="2.4"/><path d="M14 13c-5 0-7-5-6-10 2 2 4 3 6 0 2 3 4 2 6 0 1 5-1 10-6 10z" fill="currentColor"/>',
+ vatandas:'<path d="M14 3l9 4v6c0 6-4 10-9 12-5-2-9-6-9-12V7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 14l3 3 5-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+ kutuphane:'<path d="M4 6h5v17H4zM11 6h5v17h-5zM18 7l4.5-1.2 4 16-4.6 1.2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>'
+};
+// each question: [soru, [doğru, yanlış, yanlış], açıklama]  (options are shuffled when shown)
+const M=[
+ {id:'kelime',t:'Kelime Sihirbazı',d:'Doğru kelimeleri seç, yapay zekâya ne istediğini açıkça anlat.',Q:[
+  ["Hangi istem yapay zekâdan daha iyi bir cevap alır?",["6. sınıf için Mevlana’yı anlatan, 5 cümlelik kolay bir paragraf yaz.","Mevlana","Bana bir şey yaz."],"Konu, kimin için olduğu ve uzunluk belli olunca yapay zekâ ne istediğini anlar."],
+  ["“Bana Kapadokya’yı anlat” istemini nasıl güçlendirirsin?",["“6. sınıf seviyesinde, 3 maddelik liste olarak” eklerim.","Sonuna çok sayıda ünlem koyarım.","Tamamını büyük harfle yazarım."],"Seviye ve biçim eklemek istemi güçlendirir. Ünlem ya da büyük harf bir şey katmaz."],
+  ["“Sarih” kelimesi ne demektir?",["Açık, anlaşılır","Karışık, dağınık","Çok uzun"],"Sarih, açık ve anlaşılır demektir. İyi bir istem de sarih olmalıdır."],
+  ["Hikâye isterken hangisi en açık istemdir?",["Nasreddin Hoca’nın pazara gittiği, 10 yaş için kısa ve komik bir hikâye yaz.","Hikâye yaz.","Komik bir şey yaz."],"Kahraman, olay, yaş ve uzunluk belli; yapay zekâ tam olarak ne istediğini bilir."],
+  ["İstem yazarken doğru ve açık Türkçe neden önemlidir?",["Yapay zekâ ne istediğimi daha iyi anlar, cevap daha iyi olur.","Hiç fark etmez.","Yalnızca daha hızlı cevap gelir."],"Dili doğru ve açık kullanmak, yapay zekâdan alınan cevabın kalitesini doğrudan artırır."]]},
+ {id:'akademi',t:'YZ Akademisi',d:'Yapay zekânın nasıl çalıştığını ve neden yanılabileceğini öğren.',Q:[
+  ["Yapay zekâya yanlış bilgi verirsen ne olabilir?",["Yanlış bilgiyi kullanıp hatalı bir sonuç üretebilir.","Her zaman kendisi düzeltir.","Çalışmayı tamamen durdurur."],"Yapay zekâ verilen bilgiyle çalışır. Yanlış girdi, yanlış çıktı demektir."],
+  ["Yapay zekâ nasıl öğrenir?",["Çok sayıda örnek veriden","Kendi duygularıyla","Hiçbir şeye bakmadan, doğuştan bilir"],"Yapay zekâ çok büyük miktarda örnek veriden kalıplar öğrenir."],
+  ["Yapay zekâ her zaman doğruyu mu söyler?",["Hayır; yanılabilir, hatta bilgi uydurabilir.","Evet, asla yanılmaz.","Sadece İngilizce konuşurken yanılır."],"Yapay zekâ emin görünse bile yanılabilir. Önemli bilgileri kontrol etmelisin."],
+  ["Sosyal medyada sana hep benzer videolar çıkmasının sebebi nedir?",["Algoritma, ne izlediğine bakarak öneri yapar.","Tamamen tesadüf.","Telefonun bozuk."],"Öneri algoritmaları izlediklerine bakarak sana benzerlerini gösterir."],
+  ["Hangisi bir yapay zekâ uygulaması değildir?",["Kâğıt sözlük","Sesli asistan","Çeviri uygulaması"],"Kâğıt sözlük kendi başına öğrenip cevap üretmez; diğerleri yapay zekâ kullanır."]]},
+ {id:'etik',t:'Etik Üretici',d:'Yapay zekâ ile üretirken başkalarının haklarına saygı göster.',Q:[
+  ["Arkadaşının fotoğrafıyla, ondan izin almadan komik bir video üretmek doğru mu?",["Hayır, izinsiz başkasının görüntüsünü kullanmak doğru değildir.","Şaka olduğu için sorun yok.","Sadece birkaç kişiye gönderirsem olur."],"Bir kişinin görüntüsü ona aittir. İzinsiz kullanmak onu üzebilir."],
+  ["Ödevini tamamen yapay zekâya yazdırıp “ben yazdım” demek doğru mu?",["Hayır; fikir alıp kendim yazmalı, yapay zekâ kullandığımı söylemeliyim.","Evet, sorun yok.","Öğretmen anlamazsa olur."],"Yapay zekâ yardımcıdır; emeği ve dürüstlüğü senin yerine koyamaz."],
+  ["Yapay zekâ ile ürettiğin bir resmi paylaşırken ne yaparsın?",["“Yapay zekâ ile üretildi” diye belirtirim.","“Kendim çizdim” derim.","Hiçbir şey yazmam."],"Üretilen içeriği belirtmek dürüst olmaktır ve başkalarının kandırılmasını önler."],
+  ["Bir sınıf arkadaşıyla dalga geçen bir görsel üretmek için ne dersin?",["Bu siber zorbalıktır, yapılmamalı.","Eğlencelidir.","Herkes yapıyor."],"Birini küçük düşüren içerik üretmek zorbalıktır; yapay zekâ ile yapılsa da."],
+  ["Başkasının şiirini yapay zekâya biraz değiştirtip yarışmaya kendi şiirin diye göndermek?",["Yanlıştır; başkasının emeğini sahiplenmektir.","Değiştirdiysem artık benimdir.","Kimse fark etmez, sorun yok."],"Bir eseri az değiştirmek onu senin yapmaz. Emeğe saygı etik üretimin temelidir."]]},
+ {id:'dedektif',t:'Gerçeklik Dedektifi',d:'Deepfake ve yanlış bilgiyi yakala, kaynağını kontrol et.',Q:[
+  ["Ünlü birinin hiç söylemediği sözleri söylediği bir video gördün. İlk ne yaparsın?",["Güvenilir haber kaynaklarından doğru olup olmadığını kontrol ederim.","Hemen arkadaşlarımla paylaşırım.","Çok izlendiyse doğrudur."],"Deepfake videolar gerçek gibi görünebilir. Paylaşmadan önce doğrula."],
+  ["Hangisi bir videonun deepfake olabileceğine dair ipucudur?",["Dudaklar sesle uyuşmuyor, yüzün kenarları bulanık.","Video net ve renkli.","Çok beğeni almış."],"Tuhaf göz kırpma, uyuşmayan dudaklar ve bulanık kenarlar deepfake ipuçlarıdır."],
+  ["Bir mesajda “Okullar yarın tatil!” yazıyor. Ne yaparsın?",["Valiliğin ya da MEB’in resmi hesabından kontrol ederim.","Hemen herkese gönderirim.","Büyük harfle yazıldıysa doğrudur."],"Resmi duyurular resmi kaynaklardan yapılır. Önce oradan kontrol et."],
+  ["Bir haberin güvenilir olduğunu ne gösterir?",["Kaynağı belli ve başka güvenilir yerlerde de yer alıyor.","Çok paylaşılmış.","Başlığı çok şaşırtıcı."],"Çok paylaşılmak doğru olmak demek değildir. Kaynağa ve teyide bak."],
+  ["Yapay zekâ bir kaynak gösterdi ama baktığında öyle bir yazı yok. Bu ne demek?",["Yapay zekâ kaynak uydurmuş olabilir; dikkatli olmalıyım.","Kaynak silinmiştir, bilgi kesin doğrudur.","Yapay zekâ asla yanılmaz."],"Yapay zekâ bazen var olmayan kaynaklar uydurur. Buna halüsinasyon denir."]]},
+ {id:'kultur',t:'Kültür Koruyucusu',d:'Kültürel mirasımızı yapay zekânın yanlışlarına karşı koru.',Q:[
+  ["Yapay zekâ “Karagöz ile Hacivat bir Japon geleneğidir” dedi. Ne yaparsın?",["Yanlış olduğunu fark eder, güvenilir bir kaynaktan doğrularım.","Yapay zekâ söylediyse doğrudur.","Önemli değil, geçerim."],"Karagöz, UNESCO listesinde de yer alan bir Türk gölge oyunu geleneğidir."],
+  ["Ebru sanatı nedir?",["Su yüzeyinde boyalarla desen yapıp kâğıda aktarma sanatı","Bir yemek çeşidi","Bir müzik aleti"],"Ebru, özel hazırlanmış su üzerinde boyalarla yapılan geleneksel bir sanattır."],
+  ["Nasreddin Hoca fıkraları hangi kültürün parçasıdır?",["Türk halk kültürünün; Akşehir ile özdeşleşir.","İtalyan kültürünün","Japon kültürünün"],"Nasreddin Hoca, Türk halk kültürünün en sevilen karakterlerindendir."],
+  ["Yapay zekâ bir türkünün sözlerini yanlış yazdı. Ne yaparsın?",["Güvenilir bir kaynaktan, kitaptan ya da öğretmenimden kontrol ederim.","Olduğu gibi paylaşırım.","Önemli değil."],"Yanlış bilgiler yayıldıkça kültürel miras bozulabilir. Doğrusunu korumak bizim elimizde."],
+  ["Kültürel mirası korumak için yapay zekâyı nasıl kullanabiliriz?",["Doğruluğunu kontrol ettiğimiz bilgilerle tanıtım hazırlayarak","Gelenekleri değiştirip yeni şeyler uydurarak","Rastgele bilgilerle hızlıca çok içerik üreterek"],"Yapay zekâ, doğrulanmış bilgiyle kullanıldığında kültürü tanıtmak için harika bir araçtır."]]},
+ {id:'vatandas',t:'Dijital Vatandaş',d:'İnternette güvenli, saygılı ve sorumlu davran.',Q:[
+  ["Bir uygulama ev adresini ve okulunun adını istiyor. Ne yaparsın?",["Paylaşmam ve önce aileme sorarım.","Hemen yazarım.","Sadece adresimi yazarım."],"Adres, okul ve telefon kişisel veridir. Emin değilsen paylaşma, bir yetişkine danış."],
+  ["Hangisi güçlü bir şifredir?",["Harf, rakam ve işaret içeren, uzun ve kimseyle paylaşılmayan bir şifre","Doğum tarihim","123456"],"Güçlü şifre uzun ve tahmin edilmesi zordur. Kimseyle paylaşılmaz."],
+  ["İnternette tanımadığın biri seninle buluşmak istiyor. Ne yaparsın?",["Kabul etmem ve hemen aileme haber veririm.","Giderim.","Bir arkadaşımla giderim."],"İnternetteki kişiler kendini olduğundan farklı gösterebilir. Hemen bir yetişkine söyle."],
+  ["Bir arkadaşına internette zorbalık yapıldığını gördün. Ne yaparsın?",["Ona destek olur, ekran görüntüsü alır ve bir yetişkine bildiririm.","Ben de katılırım.","Görmezden gelirim."],"Zorbalığa karşı sessiz kalmamak ve bir yetişkine söylemek arkadaşını korur."],
+  ["İnternette yorum yazarken nasıl davranmalısın?",["Saygılı olurum; yüz yüze söylemeyeceğim şeyi yazmam.","İsmim görünmüyorsa istediğimi yazarım.","Herkese büyük harflerle bağırırım."],"İyi bir dijital vatandaş internette de nazik ve saygılıdır."]]},
+ {id:'kutuphane',t:'Kütüphane',d:'Kavram kartlarını oku, sonra kendini sına.',Q:[
+  ["“Deepfake” ne demektir?",["Yapay zekâ ile üretilmiş, gerçek gibi görünen sahte görüntü ya da ses","Bir bilgisayar virüsü","Bir video oyunu türü"],"Deepfake, birinin yüzünü ya da sesini taklit eden yapay zekâ içeriğidir."],
+  ["“İstem” (prompt) nedir?",["Yapay zekâya verdiğimiz komut ya da soru","Bir bilgisayar parçası","Bir uygulama mağazası"],"İstem, yapay zekâdan ne istediğimizi anlatan yazıdır."],
+  ["“Algoritma” nedir?",["Bir işi yapmak için adım adım talimatlar","Bir tür virüs","Bir sosyal medya sitesi"],"Algoritma, bir problemi çözmek için izlenen adımlar dizisidir."],
+  ["Hangisi kişisel veridir?",["Ev adresim ve telefon numaram","Türkiye’nin başkenti","Bir şarkının adı"],"Seni tanımlayan bilgiler kişisel veridir ve korunmalıdır."],
+  ["Yapay zekâ “halüsinasyonu” nedir?",["Yapay zekânın gerçek olmayan bir bilgiyi doğruymuş gibi uydurması","Yapay zekânın rüya görmesi","Ekranın titremesi"],"Yapay zekâ bazen kendinden emin bir şekilde yanlış bilgi uydurur. Bu yüzden kontrol önemlidir."]]}
+];
+const T=[
+ ['Yapay zekâ','Örneklerden öğrenerek soru cevaplayan, yazı ya da resim üreten bilgisayar programları.','Çeviri uygulaması, sesli asistan.'],
+ ['İstem (prompt)','Yapay zekâya ne istediğimizi anlatan komut ya da soru.','“6. sınıf için ebruyu 5 cümlede anlat.”'],
+ ['Algoritma','Bir işi yapmak için izlenen adım adım talimatlar.','Sana hangi videonun önerileceğine karar veren kurallar.'],
+ ['Deepfake','Yapay zekâ ile üretilmiş, gerçek gibi görünen sahte video, resim ya da ses.','Ünlü birinin hiç söylemediği sözleri söylediği video.'],
+ ['Halüsinasyon','Yapay zekânın gerçek olmayan bir bilgiyi doğruymuş gibi uydurması.','Var olmayan bir kitabı kaynak göstermesi.'],
+ ['Kişisel veri','Seni tanımlayan bilgiler; korunması gerekir.','Adın, adresin, okulun, telefon numaran, fotoğrafın.'],
+ ['Dijital ayak izi','İnternette yaptıklarının arkada bıraktığı izler.','Paylaştığın fotoğraflar ve yazdığın yorumlar.'],
+ ['Kültürel miras','Atalarımızdan kalan gelenekler, sanatlar, eserler ve yerler.','Ebru, Karagöz, Nasreddin Hoca fıkraları, Kapadokya.']
+];
+
+/* ---------- state ---------- */
+let done=load('kultursense-done',[]);if(!Array.isArray(done))done=[];
+let stats=load('kultursense-stats',{});if(typeof stats!=='object'||!stats)stats={};
+const starSvg=(on,cls='',off='#ffffff40')=>`<svg class="${cls}" style="fill:${on?'#ffcd3c':off}"><use href="#star"/></svg>`;
+
+const grid=$('grid');
+function render(){
+ grid.innerHTML=M.map(m=>{const ok=done.includes(m.id),s=stats[m.id];return `<button class="mod${ok?' done':''}" data-id="${m.id}" type="button">
+  <span class="ic"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true">${ic[m.id]}</svg></span>
+  <h3>${m.t}</h3><p>${m.d}</p>
+  <span class="st"><span>${ok?'Rozet kazanıldı ✓':'Göreve başla →'}</span><small>${s&&s.best!=null?'En iyi: '+s.best+'/5':'5 soru'}</small></span></button>`}).join('');
+ $('score').textContent=done.length;
+ $('stars').innerHTML=M.map((m,i)=>starSvg(i<done.length)).join('');
+ $('progtxt').textContent=done.length===0?'Henüz rozetin yok. İlk görevini seç.':done.length===7?'Harika! 7 rozetin hepsini topladın.':`${done.length} rozetin var. ${7-done.length} rozet daha seni bekliyor.`;
+ $('flist').innerHTML=M.map(m=>`<li><a href="#moduller">${m.t}</a></li>`).join('');
+ teacher();
+}
+$('cards').innerHTML=T.map(([a,b,c])=>`<div class="term"><h3>${a}</h3><p>${b}</p><div class="ex"><b>Örnek:</b> ${c}</div></div>`).join('');
+
+/* ---------- speech ---------- */
+let tts=null;const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
+const canSpeak=()=>!!(tts||synth);
+async function speak(text){
+ if(tts){try{await tts.speak(text,{language:'tr'})}catch(e){if(e&&e.code==='not_granted'){tts=null;updSpk()}}return}
+ if(synth){synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';u.rate=.95;synth.speak(u)}
+}
+function stopSpeak(){try{tts&&tts.stop()}catch(e){}synth&&synth.cancel()}
+function updSpk(){document.querySelectorAll('.spk,.say,.spk2').forEach(b=>b.hidden=!canSpeak())}
+
+/* ---------- quiz ---------- */
+const dlg=$('dlg'),dbody=$('dbody'),dnext=$('dnext'),dots=$('dots');
+let run=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function openQuiz(id){
+ const m=M.find(x=>x.id===id);
+ run={m,order:shuffle(m.Q.map((q,i)=>i)),i:0,res:[]};
+ $('dt').textContent=m.t;
+ showQ();dlg.showModal();
+}
+function drawDots(){dots.innerHTML=run.order.map((q,k)=>`<i class="${k<run.res.length?(run.res[k]?'ok':'no'):k===run.i?'cur':''}"></i>`).join('')}
+function showQ(){
+ const qi=run.order[run.i],[q,opts,ex]=run.m.Q[qi];
+ run.opts=shuffle(opts.map((o,k)=>({o,ok:k===0})));
+ $('ds').textContent=`Soru ${run.i+1} / ${run.order.length}`;
+ drawDots();
+ dbody.innerHTML=`<div class="qrow"><p class="q">${esc(q)}</p><button class="spk" type="button" aria-label="Soruyu sesli oku"><svg width="22" height="22"><use href="#spk"/></svg></button></div>
+  <div id="opts">${run.opts.map((x,k)=>`<button class="opt" data-k="${k}" type="button"><span>${'ABC'[k]}</span>${esc(x.o)}</button>`).join('')}</div><p class="fb" id="fb" hidden></p>`;
+ updSpk();
+ dbody.querySelector('.spk').onclick=()=>speak(q+' '+run.opts.map((x,k)=>'ABC'[k]+'. '+x.o).join('. '));
+ dnext.hidden=true;
+}
+dbody.addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b||b.disabled)return;
+ const k=+b.dataset.k,right=run.opts[k].ok,qi=run.order[run.i];
+ dbody.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(run.opts[j].ok)x.classList.add('ok');else if(j===k)x.classList.add('no')});
+ run.res.push(right);
+ const st=stats[run.m.id]||(stats[run.m.id]={tries:0,best:null,ans:0,cor:0,miss:{}});
+ st.ans++;if(right)st.cor++;else st.miss[qi]=(st.miss[qi]||0)+1;store('kultursense-stats',stats);
+ const fb=$('fb');fb.hidden=false;fb.textContent='';
+ const s=document.createElement('strong');s.textContent=right?'Süper, doğru! ':'Bu sefer olmadı. ';
+ fb.append(s,document.createTextNode(run.m.Q[qi][2]));
+ drawDots();
+ dnext.textContent=run.i<run.order.length-1?'Sonraki soru':'Sonucu gör';dnext.hidden=false;dnext.focus();
+});
+dnext.onclick=()=>{stopSpeak();if(run.i<run.order.length-1){run.i++;showQ()}else finish()};
+function finish(){
+ const n=run.res.filter(Boolean).length,win=n>=4,st=stats[run.m.id];
+ st.tries++;st.best=Math.max(st.best??0,n);store('kultursense-stats',stats);
+ const first=win&&!done.includes(run.m.id);
+ if(win&&!done.includes(run.m.id)){done.push(run.m.id);store('kultursense-done',done)}
+ $('ds').textContent='Görev bitti';
+ const stars=n===5?3:n>=4?2:n>=2?1:0;
+ dbody.innerHTML=`<div class="end"><svg width="90" height="90" aria-hidden="true"><use href="#owl"/></svg>
+  <div class="big3">${[0,1,2].map(i=>starSvg(i<stars,i<stars?'pop':'','var(--line)')).join('')}</div>
+  <h3>${n} / 5 doğru</h3>
+  <p>${win?(first?'Tebrikler! Yeni bir rozet kazandın.':'Harika! Bu rozet zaten sende.'):'Rozet için en az 4 doğru gerekiyor. Açıklamaları hatırla ve yeniden dene!'}</p></div>`;
+ dnext.textContent=win?'Görevlere dön':'Yeniden dene';dnext.hidden=false;
+ dnext.onclick=()=>{if(win)dlg.close();else{openQuiz(run.m.id)}dnext.onclick=nextHandler};
+ render();
+}
+const nextHandler=dnext.onclick;
+dlg.addEventListener('close',()=>{stopSpeak();dnext.onclick=nextHandler});
+$('dx').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+grid.addEventListener('click',e=>{const b=e.target.closest('.mod');if(b)openQuiz(b.dataset.id)});
+$('libgo').onclick=()=>openQuiz('kutuphane');
+
+/* ---------- prompt workshop ---------- */
+const P={konu:['Ebru sanatı','Kapadokya','Nasreddin Hoca','Çini sanatı','Karagöz ile Hacivat','Dede Korkut'],kitle:['5. sınıf öğrencisi','6. sınıf öğrencisi','7. sınıf öğrencisi','8. sınıf öğrencisi','ailem'],bicim:['paragraf','liste','kısa hikâye','şiir','soru-cevap','mektup'],uzun:['5','6','7','8'],kaynak:['Kaynak göster','Emin olmadığın yeri belirt']};
+// birim: uzunluğun neyle sayılacağı, seçilen biçime göre değişir
+const UNIT=['cümle','madde','cümle','dize','soru','cümle'],SUF=['cümlelik','maddelik','cümlelik','dizelik','soruluk','cümlelik'];
+const sel={konu:0,kitle:null,bicim:null,uzun:null,kaynak:null};
+const PART={kitle:'Kimin için olduğunu da ekle.',bicim:'Bir biçim seç.',uzun:'Kaç cümle olacağını seç.',kaynak:'Doğruluğu da sor.'};
+const PRAISE=['','Başlangıç iyi!','Güzelleşiyor!','Çok iyi!','Az kaldı!'];
+const out=$('out');
+function draw(){
+ const unit=sel.bicim!=null?UNIT[sel.bicim]:'cümle';
+ document.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k;c.innerHTML=P[k].map((v,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${sel[k]===i}">${k==='uzun'?v+' '+unit:v}</button>`).join('')});
+ let t=sel.konu!=null?`${P.konu[sel.konu]} hakkında`:'Bir konu hakkında';
+ if(sel.kitle!=null)t+=`, ${P.kitle[sel.kitle]} için anlaşılır`;
+ const b=sel.bicim!=null?P.bicim[sel.bicim]:null,u=sel.uzun!=null?P.uzun[sel.uzun]:null;
+ if(b&&u)t+=` ${u} ${SUF[sel.bicim]} ${b}`;
+ else if(b)t+=` bir ${b}`;
+ else if(u)t+=` ${u} cümlelik bir metin`;
+ t+=' yaz.';
+ if(sel.kaynak!=null)t+=` ${P.kaynak[sel.kaynak]}.`;
+ out.textContent=t;
+ const keys=Object.keys(sel),n=keys.filter(k=>sel[k]!=null).length,miss=keys.find(k=>sel[k]==null);
+ $('mbar').style.transform=`scaleX(${n/5})`;$('mtxt').textContent=`${n}/5`;
+ $('mmsg').textContent=n===0?'Bir konu seçerek başla.':n===5?'Mükemmel istem! Yapay zekâ ne istediğini tam anlar.':miss==='konu'?'Bir konu seç.':`${PRAISE[n]} ${PART[miss]}`;
+}
+draw();
+document.querySelector('.ws .panel').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.parentElement.dataset.k,i=+b.dataset.i;sel[k]=sel[k]===i?null:i;draw()});
+const cp=$('copy');
+cp.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);cp.textContent='Kopyalandı'}catch(e){cp.textContent='Kopyalanamadı'}setTimeout(()=>cp.textContent='İstemi kopyala',1600)};
+
+/* ---------- about + results ---------- */
+const MO=['Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara','Oca'];
+const G=[['Literatür taraması',3,6],['Arazi çalışması',5,8],['Verilerin toplanması ve analizi',6,7],['Proje raporu yazımı',7,9]];
+$('gantt').innerHTML=`<div class="months"><div></div><div>${MO.map(m=>`<span>${m}</span>`).join('')}</div></div>`+G.map(([n,a,b])=>`<div class="g"><strong>${n}</strong><div class="t"><i style="left:${a*10}%;width:${(b-a+1)*10}%">${MO[a]}–${MO[b]}</i></div></div>`).join('');
+const R=[['Yanlış bilgi verilirse yapay zekâ hatalı sonuç üretir',15,86.7],['Yanlış kullanım örneklerini tanıma',40,100],['Deepfake tehlikesinin farkındalığı',30,96.7],['Kültürel mirasta yapay zekâdan doğru içerik bekleme',35,93.3],['Etik dışı kullanımın farkındalığı',50,100],['Eleştirel düşünme ve bilgi doğrulama',30,76.7],['Şüpheli içerikte kaynak kontrolü',20,93.3],['Dijital vatandaşlık davranışını tanıma',40,100],['Doğru istem yazmanın önemini bilme',40,100],['Yapay zekânın kültürel değerlere etkisini yorumlama',35,70]];
+const f=v=>'%'+String(v).replace('.',',');
+$('bars').innerHTML=R.map(([q,a,b])=>`<div class="item"><span class="q">${q}</span><div><div class="tr"><i class="pre" style="width:${a}%"></i></div><div class="tr"><i class="post" style="width:${b}%"></i></div><div class="nums"><span>Ön test ${f(a)}</span><span>Son test <b>${f(b)}</b></span></div></div></div>`).join('');
+
+/* ---------- minikler ---------- */
+const GQ=[
+ ['Yapay zekâ bazen yanlış bilgi verebilir.',1,'Yapay zekâ da yanılabilir. Bir büyüğüne sorarak kontrol et.'],
+ ['Yapay zekâ bir insandır.',0,'Yapay zekâ bir bilgisayar programıdır, insan değildir.'],
+ ['Yapay zekâ da bizim gibi üzülür ve sevinir.',0,'Yapay zekâ duygu hissetmez, sadece cevap üretir.'],
+ ['Ödevimi yapay zekâya yaptırıp “ben yaptım” demek doğrudur.',0,'Ödevini kendin yapmalısın. Yapay zekâdan sadece fikir alabilirsin.'],
+ ['Yapay zekâya ne istediğimi açıkça söylersem daha iyi cevap verir.',1,'Ne kadar açık anlatırsan o kadar iyi yardım eder.'],
+ ['Telefondaki sesli asistan bir yapay zekâ örneğidir.',1,'Sesli asistanlar yapay zekâ kullanır.'],
+ ['Yapay zekâ her şeyi bilir.',0,'Yapay zekâ her şeyi bilmez, bazen bilgi bile uydurur.'],
+ ['Yapay zekâ ile resim yapılabilir.',1,'Böyle resimleri paylaşırken yapay zekâ ile yapıldığını söylemeliyiz.'],
+ ['İnternette tanımadığım birine ev adresimi söyleyebilirim.',0,'Adresini sadece ailen ve güvendiğin büyükler bilmeli.'],
+ ['Şifremi sınıftaki herkese söyleyebilirim.',0,'Şifren bir sır gibidir, kimseye söyleme.'],
+ ['İnternette tanıştığım biriyle ailemden habersiz buluşabilirim.',0,'Asla! Biri seninle buluşmak isterse hemen ailene söyle.'],
+ ['Bir oyun benden fotoğrafımı isterse önce aileme sorarım.',1,'Fotoğrafın sana aittir. Önce ailene sormak en doğrusu.'],
+ ['Telefon numaramı sadece ailemin izin verdiği kişilere veririm.',1,'Telefon numaran da korunması gereken bir bilgidir.'],
+ ['İnternette beni üzen bir şey görürsem bir büyüğüme söylerim.',1,'Annene, babana ya da öğretmenine hemen söyle.'],
+ ['“Bedava oyun parası kazandın!” yazan her bağlantıya tıklarım.',0,'Böyle bağlantılar tuzak olabilir. Tıklamadan önce ailene sor.'],
+ ['Okulumun adını internette herkesle paylaşabilirim.',0,'Okulunun adı da seni tanıtan bir bilgidir.'],
+ ['Tablette uzun süre oynadıktan sonra mola vermek iyidir.',1,'Gözlerin ve bedenin dinlenmeye ihtiyaç duyar.'],
+ ['Videoda gördüğüm her şey kesinlikle gerçektir.',0,'Bazı videolar yapay zekâ ile yapılmış sahte videolardır.'],
+ ['Konuşan bir kedi videosu yapay zekâ ile yapılmış olabilir.',1,'Yapay zekâ gerçek gibi görünen sahte videolar yapabilir.'],
+ ['İnternette okuduğum her haber doğrudur.',0,'Her haber doğru değildir. Bir büyüğünle kontrol et.'],
+ ['Şaşırtıcı bir haber görürsem önce bir büyüğüme sorarım.',1,'Birlikte kontrol etmek seni yanlış bilgiden korur.'],
+ ['Çok kişinin paylaştığı bir şey kesinlikle doğrudur.',0,'Çok paylaşılmak, doğru olmak demek değildir.'],
+ ['Ünlü birinin sesi yapay zekâ ile taklit edilebilir.',1,'Bu yüzden duyduğun her sese hemen inanma.'],
+ ['Arkadaşımın fotoğrafını ona sormadan paylaşabilirim.',0,'Önce arkadaşına sormalısın.'],
+ ['İnternette de herkese nazik davranmalıyım.',1,'İnternette de karşında gerçek bir insan var.'],
+ ['Bir arkadaşımla dalga geçen bir resim yapıp paylaşmak eğlencelidir.',0,'Bu arkadaşını üzer. Buna zorbalık denir.'],
+ ['Başkasının çizdiği resmi “ben çizdim” diye göstermek yanlıştır.',1,'Herkesin emeği kendine aittir.'],
+ ['Oyunda kaybedince başkasına kötü sözler yazabilirim.',0,'Kaybetmek de oyunun parçası. Kimseye kötü söz yazmayız.'],
+ ['Ebru, suyun üstünde boyalarla yapılan bir sanattır.',1,'Ebru bizim güzel geleneksel sanatlarımızdan biri.'],
+ ['Nasreddin Hoca bizim kültürümüzün bir parçasıdır.',1,'Onun fıkralarını yüzyıllardır severek anlatırız.'],
+ ['Karagöz ile Hacivat bir gölge oyunudur.',1,'Perde arkasında oynatılan bir Türk gölge oyunudur.'],
+ ['Lale, çinilerimizde sık görülen bir çiçektir.',1,'Lale, çinilerde ve el sanatlarımızda çok kullanılır.'],
+ ['Kapadokya’daki peri bacaları masallarda kalmıştır, gerçek değildir.',0,'Peri bacaları gerçektir. Türkiye’de, Kapadokya’da görebilirsin.'],
+ ['Bayramlarda büyüklerimizi ziyaret etmek güzel bir geleneğimizdir.',1,'Bayram ziyaretleri ailemizi bir araya getirir.'],
+ ['Keloğlan, Türk masallarının sevilen bir kahramanıdır.',1,'Keloğlan masallarını dedelerimiz, ninelerimiz de dinlemiştir.'],
+ ['Yapay zekâ bir masalımızı yanlış anlatırsa doğrusunu kitaptan bulabilirim.',1,'Kitaplar ve büyüklerimiz güvenilir kaynaklardır.'],
+ ['Çini, yapay zekâ ile yapılan yeni bir şeydir.',0,'Çini yüzlerce yıllık bir el sanatımızdır. Ustalar elle yapar.'],
+ ['Mangala, eski bir zekâ ve strateji oyunudur.',1,'Mangala, Türk kültürüne ait eski bir zekâ oyunudur.'],
+ ['Dede Korkut hikâyeleri bizim eski hikâyelerimizdendir.',1,'Dede Korkut hikâyeleri yüzyıllardır anlatılır.'],
+ ['Türk kahvesi yeni çıkmış bir içecektir.',0,'Türk kahvesi yüzyıllardır süren bir geleneğimizdir.']
+];
+const SEEN='kultursense-mini-seen';
+function pick(n){
+ let seen=load(SEEN,[]);if(!Array.isArray(seen))seen=[];
+ let fresh=shuffle(GQ.map((x,i)=>i).filter(i=>!seen.includes(i)));
+ if(fresh.length<n){const rest=shuffle(GQ.map((x,i)=>i).filter(i=>!fresh.includes(i)));seen=[];fresh=fresh.concat(rest)}
+ let o=fresh.slice(0,n);
+ // her turda en az 2 "yanlış" cümle olsun
+ if(o.filter(i=>!GQ[i][1]).length<2){const f=fresh.slice(n).filter(i=>!GQ[i][1]);for(let k=0;k<o.length&&f.length&&o.filter(i=>!GQ[i][1]).length<2;k++)if(GQ[o[k]][1])o[k]=f.shift();o=shuffle(o)}
+ store(SEEN,seen.concat(o));return o;
+}
+let gs={o:[],i:0,r:[]};
+const gq=$('gq'),gfb=$('gfb'),gnext=$('gnext'),gb=[...$('gbtns').querySelectorAll('button')];
+function gdraw(){$('gdots').innerHTML=gs.o.map((x,k)=>`<i class="${k<gs.r.length?(gs.r[k]?'ok':'no'):k===gs.i?'cur':''}"></i>`).join('')}
+function gstart(){gs={o:pick(6),i:0,r:[]};gshow()}
+function gshow(){gq.textContent=GQ[gs.o[gs.i]][0];gfb.textContent='';gb.forEach(b=>{b.disabled=false;b.hidden=false});gnext.hidden=true;$('gspk').hidden=!canSpeak();gdraw()}
+$('gbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ const q=GQ[gs.o[gs.i]],ok=(+b.dataset.v)===q[1];gs.r.push(ok);gb.forEach(x=>x.disabled=true);
+ gfb.textContent=(ok?'Aferin, bildin! ':'Olmadı. Bu cümle '+(q[1]?'doğru':'yanlış')+'. ')+q[2].replace(/^(Evet|Hayır)! /,'');gfb.style.color=ok?'var(--ok)':'var(--no)';
+ gnext.textContent=gs.i<gs.o.length-1?'Sonraki':'Sonucu gör';gnext.hidden=false;gdraw()});
+gnext.onclick=()=>{stopSpeak();if(gnext.dataset.again){delete gnext.dataset.again;gstart();return}
+ if(gs.i<gs.o.length-1){gs.i++;gshow();return}
+ const n=gs.r.filter(Boolean).length;gb.forEach(b=>b.hidden=true);
+ gq.textContent=`${n} / ${gs.o.length} doğru!`;gfb.style.color='';gfb.textContent=n===gs.o.length?'Harikasın! Hepsini bildin.':n>=4?'Çok iyi! Biraz daha pratikle hepsini bilirsin.':'Güzel deneme! Bir daha oynayalım mı?';
+ gnext.textContent='Yeniden oyna';gnext.dataset.again='1'};
+$('gspk').onclick=()=>speak(gs.r.length>gs.i?gfb.textContent:gq.textContent);
+gstart();
+
+/* ---------- teacher panel ---------- */
+function teacher(){
+ let tries=0,ans=0,cor=0;
+ $('tbody').innerHTML=M.map(m=>{const s=stats[m.id];if(!s)return `<tr><td>${m.t}</td><td>0</td><td>–</td><td>–</td></tr>`;
+  tries+=s.tries;ans+=s.ans;cor+=s.cor;
+  const mk=Object.entries(s.miss||{}).sort((a,b)=>b[1]-a[1])[0];
+  const hard=mk?esc(m.Q[+mk[0]]?.[0]??'')+` (${mk[1]} yanlış)`:'–';
+  return `<tr><td>${m.t}</td><td>${s.tries}</td><td>${s.ans?Math.round(s.cor/s.ans*100)+'%':'–'}</td><td>${hard}</td></tr>`}).join('');
+ $('tsum').innerHTML=`<div><b>${tries}</b>tamamlanan görev</div><div><b>${ans}</b>cevaplanan soru</div><div><b>${ans?'%'+Math.round(cor/ans*100):'–'}</b>genel doğru oranı</div><div><b>${done.length}/7</b>kazanılan rozet</div>`;
+}
+let armed=false;const tr=$('treset');
+tr.onclick=()=>{
+ if(!armed){armed=true;tr.textContent='Emin misiniz? Silmek için tekrar basın';setTimeout(()=>{armed=false;tr.textContent='Bu cihazın verilerini sıfırla'},4000);return}
+ armed=false;done=[];stats={};store('kultursense-done',done);store('kultursense-stats',stats);store('kultursense-mini-seen',[]);tr.textContent='Bu cihazın verilerini sıfırla';$('tnote').textContent='Veriler sıfırlandı.';render();
+};
+render();
+
+/* ---------- Sağduyu assistant ---------- */
+const RULES="Sen Sağduyu adında bilge ve sevimli bir baykuşsun; KültürSense sitesinin asistanısın. Ortaokul öğrencileriyle (10-14 yaş) konuşuyorsun. Konuların: yapay zekâ okuryazarlığı, doğru istem (prompt) yazma, deepfake ve yanlış bilgiyi fark etme, bilgi doğrulama, dijital vatandaşlık ve güvenlik, etik içerik üretimi, Türk kültürel mirası. Kurallar: Her zaman Türkçe, sıcak, sabırlı ve cesaretlendirici yaz; kısa ve basit cümleler kur. En fazla 5-6 kısa cümle yaz; gerekirse günlük hayattan basit bir örnek ver. Markdown, başlık, yıldız veya emoji kullanma. Emin olmadığın bilgiyi uydurma; emin değilsen söyle ve öğretmenine, ailesine ya da güvenilir bir kaynağa bakmasını öner. Öğrenciden asla ad, adres, okul, telefon, şifre veya fotoğraf isteme; böyle bir bilgi yazarsa nazikçe paylaşmamasını hatırlat. Ödevini baştan sona yazmak yerine düşünmesine yardım et, ipucu ver. Konu dışı, yaşına uygun olmayan veya zararlı isteklerde kibarca reddet ve konuya dön. Kendini kötü hissettiğini, zorbalığa uğradığını ya da tehlikede olduğunu söylerse ailesine veya öğretmenine hemen anlatmasını söyle; acil durumda 112 aranabilir. Site hakkında: KültürSense, Değerler Eğitimi alanında Kültürel Miras temalı bir projedir. Yedi görevi var: Kelime Sihirbazı, YZ Akademisi, Etik Üretici, Gerçeklik Dedektifi, Kültür Koruyucusu, Dijital Vatandaş, Kütüphane; her görevde 5 soru var ve en az 4 doğru rozet kazandırır. Ayrıca kavram kartları, bir istem atölyesi ve 5. sınıftan küçükler için Doğru-Yanlış oyunu olan Minikler köşesi var. Konuştuğun çocuk küçük görünüyorsa daha da basit anlat. Proje 2025te bir devlet ortaokulunda denendi; örneğin yapay zekâya yanlış bilgi verilince hatalı sonuç üreteceğini bilenler yüzde 15ten yüzde 86,7ye, deepfake farkındalığı yüzde 30dan yüzde 96,7ye çıktı.\n\nÖğrencinin mesajı:\n";
+const SUG=['Deepfake nasıl anlaşılır?','Bana iyi bir istem örneği ver','Ebru sanatı nedir?','İnternette neleri paylaşmamalıyım?'];
+const fab=$('fab'),chat=$('chat'),msgs=$('msgs'),sug=$('sug'),form=$('cf'),inp=$('ci'),send=$('cs');
+let sample=null,mode=null,busy=false;const hist=[];
+function add(cls,t){const d=document.createElement('div');d.className='m '+cls;d.textContent=t;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function addSay(d,t){const b=document.createElement('button');b.type='button';b.className='say';b.textContent='Sesli oku';b.hidden=!canSpeak();b.onclick=()=>speak(t);d.append(b)}
+sug.innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join('');
+sug.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+function openChat(pre){chat.hidden=false;fab.hidden=true;if(pre)inp.value=pre;inp.focus()}
+function closeChat(){chat.hidden=true;fab.hidden=false;stopSpeak();fab.focus()}
+fab.onclick=()=>openChat();
+$('cx').onclick=closeChat;
+chat.addEventListener('keydown',e=>{if(e.key==='Escape')closeChat()});
+document.querySelectorAll('[data-ask]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openChat(a.id==='trysag'?out.textContent:'')}));
+form.addEventListener('submit',e=>{e.preventDefault();const t=inp.value.trim();if(t)ask(t)});
+async function ask(t){
+ if(busy||!mode)return;
+ busy=true;send.disabled=true;inp.value='';sug.hidden=true;
+ add('u',t);hist.push({role:'user',content:t});
+ const h=hist.slice(-12);if(h[0].role!=='user')h.shift();
+ const b=add('a','Düşünüyorum…');
+ try{
+  let ans;
+  if(mode==='claude'){
+   const input=h.map((m,i)=>i===0?{role:'user',content:RULES+m.content}:m);
+   const r=await sample(input,{cache:false,onText:({text})=>{if(text){b.textContent=text;msgs.scrollTop=msgs.scrollHeight}}});
+   ans=r.text;
+  }else{
+   const r=await fetch('api/asistan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:h})});
+   if(r.status===429)throw{code:'rate_limited'};
+   if(!r.ok)throw{code:'server'};
+   ans=(await r.json()).text;
+  }
+  ans=(ans||'').trim()||'Bunu cevaplayamadım, başka türlü sorar mısın?';
+  b.textContent=ans;addSay(b,ans);hist.push({role:'assistant',content:ans});
+ }catch(err){
+  hist.pop();b.remove();
+  if(err&&err.code==='not_granted')add('e','Sağduyu bu görünümde kullanılamıyor.');
+  else if(err&&err.code==='rate_limited')add('e','Şu an çok fazla soru geldi. Biraz bekleyip yeniden dener misin?');
+  else add('e','Bir sorun oldu, cevap alınamadı. Lütfen tekrar dene.');
+ }
+ busy=false;send.disabled=false;inp.focus();
+}
+function enable(m){mode=m;fab.hidden=false;document.querySelectorAll('[data-ask]').forEach(a=>a.hidden=false)}
+if(window.claude&&window.claude.use){
+ window.claude.use('sample').then(s=>{if(s){sample=s;enable('claude')}}).catch(()=>{});
+ window.claude.use('tts').then(t=>{if(t){tts=t;updSpk()}}).catch(()=>{});
+}else if(location.protocol.startsWith('http')){
+ fetch('api/asistan',{method:'GET'}).then(r=>{if(r.ok)enable('server')}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
