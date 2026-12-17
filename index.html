@@ -736,6 +736,13 @@ html[data-age="56"] .fav button{width:112px}html[data-age="56"] .fav button span
 .hprev canvas{width:100%;height:100%;display:block}
 .hprev p{position:absolute;left:16px;top:12px;margin:0;font-weight:600;color:#2a1656;background:rgb(255 255 255/.85);padding:4px 10px;border-radius:8px}
 @media(max-width:480px){.hprev{height:150px}}
+#adlg #abody .g3 .g3fb{left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;max-width:none!important;transform:none!important;border:0;border-radius:0;z-index:30;justify-content:center;align-items:center;text-align:center;padding:24px;gap:28px;background:rgba(22,120,74,.94);color:#fff;animation:fbin .2s ease-out}
+#adlg #abody .g3 .g3fb.no{background:rgba(196,44,66,.94)}
+#adlg #abody .g3 .g3fb p{font-size:clamp(20px,3vw,32px);line-height:1.4;max-width:900px}
+#adlg #abody .g3 .g3fb strong{display:block;font-size:clamp(36px,6vw,64px);margin-bottom:12px}
+#adlg #abody .g3 .g3fb .btn{font-size:22px;padding:14px 40px;background:#fff;color:#1d1230;border:0}
+@keyframes fbin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#adlg #abody .g3 .g3fb{animation:none}}
 </style>
 </head>
 <body>
@@ -2145,14 +2152,13 @@ function playSort(items,o,lab={yes:'güvenli',no:'tehlikeli',h:'Güvenli kartlar
   const c=label(it.q,2.5,1.4);c.position.set(G.lanes[ln],1.5,-46);c.userData.ln=ln;c.userData.safe=safe;G.S.add(c);G.move.push(c);
   c.userData.hit=k=>{const hit=k===ln,right=hit===safe;aRun.res.push(right);o.onAns&&o.onAns(it,right);drawADots();c.visible=false;
    if(hit&&safe)burst(c.position.clone(),OK);if(hit&&!safe){burst(c.position.clone(),[0xff5a6e,0x333333])}
-   g3Toast(`${right?'Doğru! ':'Dikkat! '}${it.q}: ${safe?lab.yes:lab.no}. ${it.fb}`,right);aRun.i++;
-   if(aRun.i>=items.length)setTimeout(()=>{G.speed=0;o.end(aRun.res.filter(Boolean).length/aRun.res.length)},2800);else setTimeout(spawn,1600)}};
+   G.speed=0;aRun.i++;g3Fb(right,`${it.q}: ${safe?lab.yes:lab.no}. ${it.fb}`,()=>{if(!G3)return;if(aRun.i>=items.length)o.end(aRun.res.filter(Boolean).length/aRun.res.length);else{G.speed=8;setTimeout(spawn,600)}})}};
  spawn();
 }
 function playCatch(o){
  const G=runnerBase(3);const goal=15;let got=0,miss=0,over=false,acc=0;$('g3h').innerHTML=`Toplanan <b id="cgot">0</b> / ${goal} · Hata <b id="cmiss">0</b> · 💎 veri 🌟 kaynaklı bilgi +2 💣 virüs`;g3Q('Doğru verileri topla, virüslerden kaç. ◀ ▶ ile şerit değiştir.');$('as').textContent='Veri ayıklama';G.speed=10;
- G.upd.push(dt=>{if(over)return;acc+=dt;if(acc<.8)return;acc=0;const r=Math.random(),t=r<.32?'b':r<.45?'g':'n',ln=Math.floor(Math.random()*3);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:emoTex(t==='b'?'💣':t==='g'?'🌟':'💎')}));s.scale.set(1.1,1.1,1);s.position.set(G.lanes[ln],1,-46);s.userData.ln=ln;s.userData.t=t;G.S.add(s);G.move.push(s);
-  s.userData.hit=k=>{if(over||k!==ln)return;s.visible=false;if(t==='b'){miss++;got=Math.max(0,got-1);burst(s.position.clone(),[0xff5a6e,0x333333]);g3Toast('Virüs! Bilinmeyen dosya ve linklerden uzak dur.',false)}else{got+=t==='g'?2:1;burst(s.position.clone(),OK)}$('cgot').textContent=got;$('cmiss').textContent=miss;
+ G.upd.push(dt=>{if(over||!G.speed)return;acc+=dt;if(acc<.8)return;acc=0;const r=Math.random(),t=r<.32?'b':r<.45?'g':'n',ln=Math.floor(Math.random()*3);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:emoTex(t==='b'?'💣':t==='g'?'🌟':'💎')}));s.scale.set(1.1,1.1,1);s.position.set(G.lanes[ln],1,-46);s.userData.ln=ln;s.userData.t=t;G.S.add(s);G.move.push(s);
+  s.userData.hit=k=>{if(over||k!==ln)return;s.visible=false;if(t==='b'){miss++;got=Math.max(0,got-1);burst(s.position.clone(),[0xff5a6e,0x333333]);G.speed=0;g3Fb(false,'Virüs yakaladın. Bilinmeyen dosya ve linklerden uzak dur.',()=>{if(G3&&!over)G.speed=10})}else{got+=t==='g'?2:1;burst(s.position.clone(),OK)}$('cgot').textContent=got;$('cmiss').textContent=miss;
    if(got>=goal){over=true;G.speed=0;setTimeout(()=>o.end(miss===0?1:miss<=2?.85:miss<=4?.7:.6),700)}}});
 }
 function playMem(o){
