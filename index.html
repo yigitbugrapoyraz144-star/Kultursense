@@ -723,6 +723,14 @@ html[data-age] #flyowl{display:block}
 .fav .fs{display:flex;gap:10px;align-items:flex-start;margin-top:12px;min-height:56px}
 .fav .fs svg{flex:none;width:44px;height:44px}.fav .fs p{margin:0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:17px;line-height:1.45}
 html[data-age="56"] .fav button{width:112px}html[data-age="56"] .fav button span{font-size:52px}
+
+#ydlg .yp{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;height:76px;border-radius:12px;background:var(--yb);margin-bottom:8px;font-size:40px;line-height:1}
+#ydlg .yp i{font-style:normal;display:block;transition:transform .2s}
+#ydlg .yp i:nth-child(2){transform:translateY(-6px)}
+#ydlg .yopts button:hover .yp i:nth-child(odd){transform:translateY(-4px) rotate(-6deg)}
+:root[data-theme=dark] #ydlg .yp{filter:saturate(.9);background:color-mix(in srgb,var(--yb) 22%,var(--card))}
+@media(max-width:480px){#ydlg .yp{height:56px;font-size:32px;margin-bottom:4px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #ydlg .yp{background:color-mix(in srgb,var(--yb) 22%,var(--card))}}
 </style>
 </head>
 <body>
@@ -1036,10 +1044,10 @@ html[data-age="56"] .fav button{width:112px}html[data-age="56"] .fav button span
 <dialog id="ydlg" aria-labelledby="yt">
   <div class="yhead"><svg width="72" height="72" aria-hidden="true"><use href="#owl"/></svg><div><h2 id="yt">Merhaba! Kaç yaşındasın?</h2><p>Sana en uygun oyunlara götüreyim.</p></div></div>
   <div class="yopts">
-    <button type="button" data-y="56"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M8 21c0-3 1.8-5 4-5s4 2 4 5"/></svg></span><b>5-6 yaş</b><small>Okul öncesi ve 1. sınıf: resimli, sesli oyunlar</small></button>
-    <button type="button" data-y="79"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13"/><path d="M4 19h16M9 9h6M9 13h4"/></svg></span><b>7-9 yaş</b><small>1-4. sınıf: Oyun alanındaki oyunlar</small></button>
-    <button type="button" data-y="1014"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="3"/><path d="M7 13h4M9 11v4M15 12h.01M18 14h.01"/></svg></span><b>10-14 yaş</b><small>5-8. sınıf: 3D oyunlar ve Dijital macera</small></button>
-    <button type="button" data-y="ad"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/></svg></span><b>Aile ya da öğretmenim</b><small>Giriş yap, çocuğun ilerlemesini gör</small></button>
+    <button type="button" data-y="56"><span class="yp" style="--yb:#fff1c9" aria-hidden="true"><i>🧸</i><i>🎈</i><i>🐱</i></span><b>5-6 yaş</b><small>Okul öncesi ve 1. sınıf: resimli, sesli oyunlar</small></button>
+    <button type="button" data-y="79"><span class="yp" style="--yb:#dff3e6" aria-hidden="true"><i>🦕</i><i>🚀</i><i>⚽</i></span><b>7-9 yaş</b><small>1-4. sınıf: Oyun alanındaki oyunlar</small></button>
+    <button type="button" data-y="1014"><span class="yp" style="--yb:#e3ecff" aria-hidden="true"><i>🎮</i><i>🎧</i><i>💻</i></span><b>10-14 yaş</b><small>5-8. sınıf: 3D oyunlar ve Dijital macera</small></button>
+    <button type="button" data-y="ad"><span class="yp" style="--yb:#fde6ef" aria-hidden="true"><i>👨‍👩‍👧</i><i>🍎</i><i>📊</i></span><b>Aile ya da öğretmenim</b><small>Giriş yap, çocuğun ilerlemesini gör</small></button>
   </div>
 </dialog>
 <dialog id="dlg" aria-labelledby="dt">
