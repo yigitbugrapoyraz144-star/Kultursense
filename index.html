@@ -2457,26 +2457,38 @@ function speakWait(t){return new Promise(res=>{let ok=0;const fin=()=>{if(!ok){o
  synth.cancel();fx('hoot');const u=__fun(new SpeechSynthesisUtterance(t)),k=++SPK;u.onend=fin;u.onerror=fin;
  setTimeout(()=>{if(k===SPK)synth.speak(u);else fin()},380);setTimeout(fin,4500+t.length*110)})}
 (()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('cmic'),tb=$('ctalk'),st=$('tstat');if(!SR||!mic)return;mic.hidden=false;
- let rec=null,talk=false,miss=0;
+ let rec=null,talk=false,miss=0,micOk=false;
+ const ua=navigator.userAgent,IOS=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),SAF=/Safari/.test(ua)&&!/Chrome|CriOS|Edg|FxiOS/.test(ua);
+ function micHelp(kind){
+  const steps=kind==='service'?'Bu cihazda konuşma tanıma kapalı. iPad/iPhone’da Ayarlar › Siri ve Arama bölümünden Siri’yi ya da Ayarlar › Genel › Klavye › Dikte’yi aç, sonra sayfayı yenile.'
+   :IOS?'Mikrofon izni gerekiyor. Adres çubuğundaki “aA” simgesine bas › Web Sitesi Ayarları › Mikrofon › İzin Ver. Sonra yeşil düğmeye yeniden bas.'
+   :SAF?'Mikrofon izni gerekiyor. Menüden Safari › Bu Web Sitesi için Ayarlar › Mikrofon › İzin Ver seç. Sonra yeşil düğmeye yeniden bas.'
+   :'Mikrofon izni gerekiyor. Adres çubuğunun solundaki kilit simgesine bas › Mikrofon › İzin ver. Sonra sayfayı yenile ve yeşil düğmeye yeniden bas.';
+  add('e','🎤 '+steps);if(canSpeak())speak('Hu hu! Seni duyabilmem için mikrofon izni lazım. Annen, baban ya da öğretmenin yardım etsin.')}
+ async function askMic(){if(micOk)return true;
+  try{if(navigator.permissions&&navigator.permissions.query){const q=await navigator.permissions.query({name:'microphone'});if(q.state==='denied'){micHelp();return false}}}catch(e){}
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){micOk=true;return true}
+  try{const m=await navigator.mediaDevices.getUserMedia({audio:true});m.getTracks().forEach(t=>t.stop());micOk=true;return true}
+  catch(e){if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')){micHelp();return false}if(e&&e.name==='NotFoundError'){add('e','🎤 Bu cihazda mikrofon bulunamadı. Yazarak sorabilirsin.');return false}micOk=true;return true}}
  const listen=()=>new Promise(res=>{let txt='',r;try{r=new SR()}catch(e){res({err:'x'});return}rec=r;r.lang='tr-TR';r.interimResults=true;r.maxAlternatives=1;
   r.onresult=e=>{txt=Array.from(e.results).map(x=>x[0].transcript).join(' ');inp.value=txt};
   r.onerror=e=>{r._err=e.error};r.onend=()=>{rec=null;res({t:txt.trim(),err:r._err})};
   try{r.start()}catch(e){rec=null;res({err:'x'})}});
  const ui=(m,txt)=>{mic.classList.toggle('on',m==='listen');if(st){st.dataset.m=m||'';st.textContent=txt||'';st.hidden=!talk}
   inp.placeholder=m==='listen'?'Dinliyorum… 👂':(AGECHAT[ageNow()]||{}).ph||'Sorunu yaz…'};
- mic.onclick=async()=>{if(talk){endTalk();return}if(rec){rec.stop();return}if(busy)return;stopSpeak();inp.value='';ui('listen');
-  const r=await listen();ui('');if(r.err==='not-allowed'){add('e','Mikrofon izni verilmedi. İstersen yazarak sorabilirsin.');return}if(r.t)ask(r.t)};
+ mic.onclick=async()=>{if(talk){endTalk();return}if(rec){rec.stop();return}if(busy)return;stopSpeak();if(!(await askMic()))return;inp.value='';ui('listen');
+  const r=await listen();ui('');if(r.err==='not-allowed'){micOk=false;micHelp();return}if(r.err==='service-not-allowed'){micHelp('service');return}if(r.t)ask(r.t)};
  const BYE=/(hoşça kal|hosca kal|görüşürüz|gorusuruz|bay bay|bye|konuşmayı bitir|kapat|bitti|yeter)/i;
  async function loop(){while(talk){
   ui('listen','👂 Dinliyorum… Konuş!');inp.value='';const r=await listen();if(!talk)break;
-  if(r.err==='not-allowed'){add('e','Mikrofon izni verilmedi. Tarayıcı ayarlarından mikrofona izin ver ya da yazarak sor.');endTalk(true);break}
+  if(r.err==='not-allowed'||r.err==='service-not-allowed'){micOk=false;endTalk(true);micHelp(r.err==='service-not-allowed'?'service':'');break}
   if(!r.t){if(++miss>=2){ui('speak','🦉 Konuşuyorum…');await speakWait('Hu hu, sesini duyamadım. Konuşmak istersen yeşil düğmeye yeniden bas.');endTalk(true);break}
    ui('speak','🦉 Konuşuyorum…');await speakWait('Seni duyamadım, bir daha söyler misin?');continue}
   miss=0;
   if(BYE.test(r.t)){add('u',r.t);const g='Hoşça kal! Seninle konuşmak çok güzeldi. Hu hu!';add('a',g);ui('speak','🦉 Konuşuyorum…');await speakWait(g);endTalk(true);break}
   ui('think','🤔 Düşünüyorum…');await ask(r.t);if(!talk)break;
   const last=hist[hist.length-1];if(last&&last.role==='assistant'){ui('speak','🦉 Konuşuyorum…');await speakWait(last.content)}}}
- function startTalk(){if(talk)return;talk=true;miss=0;chat.classList.add('talking');tb.classList.add('on');tb.innerHTML='⏹ Konuşmayı bitir';sug.hidden=true;stopSpeak();
+ async function startTalk(){if(talk)return;stopSpeak();tb.disabled=true;const ok=await askMic();tb.disabled=false;if(!ok)return;talk=true;miss=0;chat.classList.add('talking');tb.classList.add('on');tb.innerHTML='⏹ Konuşmayı bitir';sug.hidden=true;stopSpeak();
   const g=hist.length?'Hu hu, seni dinliyorum!':'Hu hu! Hadi konuşalım. Ne merak ediyorsan sor, ben dinliyorum.';
   ui('speak','🦉 Konuşuyorum…');speakWait(g).then(()=>{if(talk)loop()})}
  function endTalk(quiet){if(!talk)return;talk=false;try{rec&&rec.abort()}catch(e){}rec=null;if(!quiet)stopSpeak();chat.classList.remove('talking');tb.classList.remove('on');tb.innerHTML='🗣️ Sağduyu ile konuş';ui('');if(st)st.hidden=true;if(ageNow()==='56')sug.hidden=false}
