@@ -1008,7 +1008,7 @@ html:has(#mg.mfull){overflow:hidden}
   <div class="yhead"><svg width="72" height="72" aria-hidden="true"><use href="#owl"/></svg><div><h2 id="yt">Merhaba! Kaç yaşındasın?</h2><p>Sana en uygun oyunlara götüreyim.</p></div></div>
   <div class="yopts">
     <button type="button" data-y="56"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M8 21c0-3 1.8-5 4-5s4 2 4 5"/></svg></span><b>5-6 yaş</b><small>Okul öncesi ve 1. sınıf: resimli, sesli oyunlar</small></button>
-    <button type="button" data-y="79"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13"/><path d="M4 19h16M9 9h6M9 13h4"/></svg></span><b>7-9 yaş</b><small>1-4. sınıf: kolay, eğlenceli oyunlar</small></button>
+    <button type="button" data-y="79"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13"/><path d="M4 19h16M9 9h6M9 13h4"/></svg></span><b>7-9 yaş</b><small>1-4. sınıf: Oyun alanındaki oyunlar</small></button>
     <button type="button" data-y="1014"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="3"/><path d="M7 13h4M9 11v4M15 12h.01M18 14h.01"/></svg></span><b>10-14 yaş</b><small>5-8. sınıf: 3D oyunlar ve Dijital macera</small></button>
     <button type="button" data-y="ad"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/></svg></span><b>Aile ya da öğretmenim</b><small>Giriş yap, çocuğun ilerlemesini gör</small></button>
   </div>
@@ -2112,7 +2112,7 @@ if(window.claude&&window.claude.use){
 (()=>{const y=document.getElementById('ydlg');if(!y||!y.showModal)return;
  const go=v=>{try{sessionStorage.setItem('ks-yas',v)}catch(e){}y.close();
   if(v==='ad'){const b=document.getElementById('loginb');if(b)setTimeout(()=>b.click(),150);return}
-  const id=v==='56'||v==='79'?'minikler':v==='1014'?'oyunlar':null;
+  const id=v==='56'?'minikler':v==='79'||v==='1014'?'oyunlar':null;
   if(id)setTimeout(()=>{const t=document.getElementById(id);if(t){t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+id)}},120)};
  y.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>go(b.dataset.y));
  document.getElementById('yskip').onclick=()=>go('skip');
