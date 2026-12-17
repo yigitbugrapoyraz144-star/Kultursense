@@ -5,18 +5,19 @@ const GKEY = process.env.GEMINI_API_KEY;
 const AKEY = process.env.ANTHROPIC_API_KEY;
 const KEY = GKEY || AKEY;
 const MODEL = process.env.MODEL || 'claude-haiku-5-5';
-const GMODELS = (process.env.GEMINI_MODELS || 'gemini-flash-latest,gemini-flash-lite-latest').split(',');
+const GMODELS = (process.env.GEMINI_MODELS || 'gemini-flash-lite-latest,gemini-3.5-flash-lite').split(',');
 
 async function askGemini(messages) {
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: SYSTEM }] },
     contents: messages.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
-    generationConfig: { maxOutputTokens: 2000, temperature: 0.6 }
+    generationConfig: { maxOutputTokens: 700, temperature: 0.6 }
   });
   for (const m of GMODELS) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m.trim()}:generateContent`, {
-        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': GKEY }, body
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': GKEY }, body,
+        signal: AbortSignal.timeout(9000)
       });
       const j = await r.json();
       if (!r.ok) { console.error('Gemini hatası:', m, r.status, j && j.error && j.error.message); continue; }

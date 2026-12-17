@@ -2038,13 +2038,15 @@ async function ask(t){
  const b=add('a','Düşünüyorum…');
  try{
   let ans;
-  if(mode==='local'){await new Promise(r=>setTimeout(r,350));ans=kbAnswer(t)}
+  const [kb,ks,kw]=kbFind(t);
+  if(mode==='local'||(kb&&(ks>=4||(ks>=2&&kw<=4)))){ans=kb||kbAnswer(t)}
   else if(mode==='claude'){
    const input=h.map((m,i)=>i===0?{role:'user',content:RULES+m.content}:m);
    const r=await sample(input,{cache:false,onText:({text})=>{if(text){b.textContent=text;msgs.scrollTop=msgs.scrollHeight}}});
    ans=r.text;
   }else{
-   const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:h})});
+   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);
+   const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:h}),signal:ctl.signal}).finally(()=>clearTimeout(to));
    if(r.status===429)throw{code:'rate_limited'};
    if(!r.ok)throw{code:'server'};
    ans=(await r.json()).text;
@@ -2052,7 +2054,7 @@ async function ask(t){
   ans=(ans||'').trim()||'Bunu cevaplayamadım, başka türlü sorar mısın?';
   b.textContent=ans;addSay(b,ans);hist.push({role:'assistant',content:ans});
  }catch(err){
-  if(!(err&&err.code==='not_granted')){const a2=kbAnswer(t);b.textContent=a2;addSay(b,a2);hist.push({role:'assistant',content:a2});busy=false;send.disabled=false;inp.focus();return}
+  if(!(err&&err.code==='not_granted')){const a2=kbFind(t)[0]||'Şu an yapay zekâya ulaşamadım. Biraz sonra yeniden sorar mısın? Bu arada yapay zekâ, deepfake, iyi istem yazma, kişisel bilgiler ya da kültürel mirasımız hakkında hemen cevap verebilirim.';b.textContent=a2;addSay(b,a2);hist.push({role:'assistant',content:a2});busy=false;send.disabled=false;inp.focus();return}
   hist.pop();b.remove();
   if(err&&err.code==='not_granted')add('e','Sağduyu bu görünümde kullanılamıyor.');
   else if(err&&err.code==='rate_limited')add('e','Şu an çok fazla soru geldi. Biraz bekleyip yeniden dener misin?');
@@ -2061,7 +2063,7 @@ async function ask(t){
  busy=false;send.disabled=false;inp.focus();
 }
 const KB=[
-[['merhaba','selam','gunaydin','iyi aksamlar','nasilsin'],'Merhaba! Ben baykuş Sağduyu. Yapay zekâ, iyi istem yazmak, sahte görüntüler, internette güvenlik ya da kültürel mirasımız hakkında sorabilirsin.'],
+[['merhaba','selam','slm','sa','naber','nbr','ne haber','napiyorsun','naptin','nasilsin','gunaydin','iyi aksamlar','hey'],'Merhaba, iyiyim, teşekkür ederim! Ben baykuş Sağduyu. Yapay zekâ, iyi istem yazmak, sahte görüntüler, internette güvenlik ya da kültürel mirasımız hakkında sorabilirsin.'],
 [['sen kimsin','adin ne','kimsin','sagduyu kim'],'Ben Sağduyu, KültürSense sitesinin baykuş asistanıyım. Yapay zekâyı doğru, güvenli ve kültürümüze uygun kullanmayı öğrenmene yardım ediyorum.'],
 [['yapay zeka nedir','yapay zeka ne','yz nedir','yapay zeka nasil calisir','nasil ogrenir'],'Yapay zekâ, çok sayıda örnekten öğrenerek tahmin yapan bir bilgisayar programıdır. Düşünen bir insan değildir; gördüğü verilerdeki kalıpları kullanır. Bu yüzden ona verilen bilgi yanlışsa cevabı da yanlış olabilir. Dijital macerada “Yapay zekâ nasıl çalışır” oyununu deneyebilirsin.'],
 [['her zaman dogru','yanilir mi','hata yapar','dogru mu soyler','guvenebilir'],'Hayır, yapay zekâ her zaman doğruyu söylemez. Bazen çok emin görünerek yanlış bilgi verebilir. Önemli bilgileri ders kitabından, öğretmeninden ya da güvenilir bir siteden kontrol et.'],
@@ -2095,8 +2097,9 @@ const KB=[
 [['tesekkur','sagol','eyvallah'],'Rica ederim! Merak ettiğin başka bir şey olursa yine sor.'],
 ];
 function kbNorm(t){return ' '+t.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'}[c])).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ')+' '}
-function kbAnswer(q){const n=kbNorm(q);let best=null,bs=0;for(const [ks,a] of KB){let s=0;for(const k of ks){if(n.includes(' '+k))s+=k.split(' ').length*2+(n.includes(' '+k+' ')?1:0)}if(s>bs){bs=s;best=a}}
- return best||'Bunu internetsiz modda bilmiyorum. Yapay zekâ, iyi istem yazma, deepfake, kişisel bilgileri koruma, kültürel mirasımız ya da sitedeki oyunlar hakkında sorabilirsin. İnternete bağlanınca daha çok soruya cevap verebilirim.'}
+function kbAnswer(q){return kbFind(q)[0]||'Bunu internetsiz modda bilmiyorum. Yapay zekâ, iyi istem yazma, deepfake, kişisel bilgileri koruma, kültürel mirasımız ya da sitedeki oyunlar hakkında sorabilirsin. İnternete bağlanınca daha çok soruya cevap verebilirim.'}
+function kbFind(q){const n=kbNorm(q);let best=null,bs=0;for(const [ks,a] of KB){let s=0;for(const k of ks){if(k.length<=3?n.includes(' '+k+' '):n.includes(' '+k))s+=k.split(' ').length*2+(n.includes(' '+k+' ')?1:0)}if(s>bs){bs=s;best=a}}
+ return [best,bs,n.trim().split(' ').length]}
 const API=location.protocol.startsWith('http')?'api/asistan':'https://kultursense.vercel.app/api/asistan';
 function enable(m){mode=m;fab.hidden=false;document.querySelectorAll('[data-ask]').forEach(a=>a.hidden=false)}
 if(window.claude&&window.claude.use){
