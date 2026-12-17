@@ -1459,6 +1459,9 @@ const LV=[
 let adv=load('kultursense-levels',{done:[],stars:{}}),heroI=load('kultursense-hero',null);
 if(!adv||!Array.isArray(adv.done))adv={done:[],stars:{}};
 const adlg=$('adlg'),abody=$('abody'),anext=$('anext'),aalt=$('aalt'),adots=$('adots');
+let reTop=0;adlg.addEventListener('close',e=>{if(reTop){reTop=0;e.stopImmediatePropagation()}});
+function dlgTop(){const f=document.fullscreenElement||document.webkitFullscreenElement;if(f!==document.documentElement)return;const d=adlg;if(!d.open)return;reTop=1;const db=d.querySelector('.db'),y=db?db.scrollTop:0;d.close();d.showModal();if(db)db.scrollTop=y}
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,dlgTop));
 const unlocked=i=>true;
 const finalOpen=()=>true;
 const miniStar=on=>`<svg width="14" height="14" style="fill:${on?'#ffcd3c':'var(--line)'}" aria-hidden="true"><use href="#star"/></svg>`;
