@@ -1316,13 +1316,23 @@ function render(){
 $('cards').innerHTML=T.map(([a,b,c])=>`<div class="term"><h3>${a}</h3><p>${b}</p><div class="ex"><b>Örnek:</b> ${c}</div></div>`).join('');
 
 /* ---------- speech ---------- */
+/* ---------- eğlenceli Sağduyu sesi ---------- */
+let FAC=null;const fac=()=>{try{FAC=FAC||new (window.AudioContext||window.webkitAudioContext)();if(FAC.state==='suspended')FAC.resume();return FAC}catch(e){return null}};
+const fx=(kind)=>{const a=fac();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(0,t);
+ const env=(st,d,v)=>{g.gain.linearRampToValueAtTime(v,t+st+.02);g.gain.linearRampToValueAtTime(0,t+st+d)};
+ if(kind==='hoot'){o.type='sine';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(380,t+.18);o.frequency.setValueAtTime(560,t+.24);o.frequency.exponentialRampToValueAtTime(400,t+.44);env(0,.18,.22);g.gain.linearRampToValueAtTime(.22,t+.26);g.gain.linearRampToValueAtTime(0,t+.46);o.start(t);o.stop(t+.5)}
+ else if(kind==='yay'){o.type='triangle';[523,659,784,1046].forEach((f,k)=>o.frequency.setValueAtTime(f,t+k*.09));env(0,.42,.2);o.start(t);o.stop(t+.45)}
+ else if(kind==='boing'){o.type='square';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(90,t+.35);g.gain.linearRampToValueAtTime(.08,t+.02);g.gain.linearRampToValueAtTime(0,t+.38);o.start(t);o.stop(t+.4)}
+ else{o.type='sine';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(900,t+.15);env(0,.17,.15);o.start(t);o.stop(t+.2)}};
+let FV=null;const pickV=()=>{if(FV||!window.speechSynthesis)return FV;const vs=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));FV=vs.find(v=>/female|kadın|yelda|filiz|seda|emel/i.test(v.name))||vs[0]||null;return FV};
+window.__fun=u=>{u.lang='tr-TR';const v=pickV();if(v)u.voice=v;u.pitch=1.75;u.rate=1.05;return u};window.__fx=fx;
 let tts=null;const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
 const canSpeak=()=>!!(tts||synth);
 async function speak(text){
  if(tts){try{await tts.speak(text,{language:'tr'})}catch(e){if(e&&e.code==='not_granted'){tts=null;updSpk()}}return}
- if(synth){synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';u.rate=.95;synth.speak(u)}
+ if(synth){synth.cancel();fx('hoot');const u=__fun(new SpeechSynthesisUtterance(text)),k=++SPK;setTimeout(()=>{if(k===SPK)synth.speak(u)},380)}
 }
-function stopSpeak(){try{tts&&tts.stop()}catch(e){}synth&&synth.cancel()}
+let SPK=0;function stopSpeak(){SPK++;try{tts&&tts.stop()}catch(e){}synth&&synth.cancel()}
 function updSpk(){document.querySelectorAll('.spk,.say,.spk2').forEach(b=>b.hidden=!canSpeak())}
 
 /* ---------- quiz ---------- */
@@ -1494,7 +1504,7 @@ const MPR=['Süpersin','Yaşasın','Vay canına','Bravo','Harikasın'],NUM=['bir
 function say(t){if(canSpeak())speak(t)}window.__say=say;
 function sayW(t){return new Promise(r=>{let ok=0;const done=()=>{if(!ok){ok=1;r()}};setTimeout(done,Math.min(7000,1200+t.length*60));
  if(tts){tts.speak(t,{language:'tr'}).then(()=>setTimeout(done,250)).catch(()=>{});return}
- if(synth){synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.9;u.onend=()=>setTimeout(done,250);synth.speak(u)}})}
+ if(synth){synth.cancel();const u=__fun(new SpeechSynthesisUtterance(t));u.rate=1;u.onend=()=>setTimeout(done,250);synth.speak(u)}})}
 function mstkDraw(){$('stk').innerHTML=mstk.length?`<p>Çıkartmaların 🎁 ${mstk.length}</p><div>${mstk.map(e=>`<span>${e}</span>`).join('')}</div>`:'<p>Oyunu bitir, çıkartma kap! ⭐</p>'}
 const MG=[
  {e:'🤖',t:'Makineyi bul',c:'#cfe3ff',run:gMak},
@@ -1511,12 +1521,12 @@ function mPlay(i){stopSpeak();mg.classList.add('mfull');fsGo(mg);MS={i,lock:0};
  $('mback').onclick=mMenu;$('msay').onclick=()=>say(MS.voice);MG[i].run()}
 const mDots=(t,c)=>$('mdots').innerHTML=Array.from({length:t},(_,k)=>`<i class="${k<c?'ok':k===c?'cur':''}"></i>`).join('');
 function mAsk(t,v){MS.c=MS.fb='';$('mq').textContent=t;MS.voice=v||t;$('mfb').textContent='';$('mfb').className='mfb';MS.lock=0;say(MS.voice);clearTimeout(window.__mIdle);const tok=MS,q=t;window.__mIdle=setTimeout(()=>{if(MS===tok&&!MS.lock&&$('mq')&&$('mq').textContent===q)say('Hadi, sen yaparsın! '+MS.voice)},12000)}
-function mOk(el,msg,next){const tok=MS;MS.lock=1;if(el)el.classList.add('ok');const p=rnd(MPR);$('mfb').textContent=p+'! '+msg;$('mfb').className='mfb ok';sayW(p+'! '+msg).then(()=>{if(MS===tok)next()})}
-function mNo(el,msg){logA({k:'mini',g:MG[MS.i].t,q:$('mq').textContent,ok:false,c:MS.c||'',fb:MS.fb||''});if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}$('mfb').textContent=msg;$('mfb').className='mfb no';say(msg)}
+function mOk(el,msg,next){const tok=MS;MS.lock=1;if(el)el.classList.add('ok');const p=rnd(MPR);$('mfb').textContent=p+'! '+msg;$('mfb').className='mfb ok';fx('yay');sayW(rnd(['Hu hu! ','Yuppi! ','Vay vay vay! ','Hop hop! '])+p+'! '+msg).then(()=>{if(MS===tok)next()})}
+function mNo(el,msg){logA({k:'mini',g:MG[MS.i].t,q:$('mq').textContent,ok:false,c:MS.c||'',fb:MS.fb||''});if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}$('mfb').textContent=msg;$('mfb').className='mfb no';fx('boing');setTimeout(()=>say(rnd(['Hoppala! ','Ups! ','Eyvah eyvah! ','Hımmm… '])+msg),300)}
 function mWin(lesson){const i=MS.i;if(!mpass.includes(i)){mpass.push(i);store('kultursense-mpass',mpass)}dEvent('mini');logA({k:'mini',g:MG[i].t,end:100});let s=STK.find(x=>!mstk.includes(x));if(s){mstk.push(s);store(MSTK,mstk);mstkDraw()}else s=rnd(STK);
  $('mdots').innerHTML='';$('mq').textContent='Kazandın! 🎉';$('mfb').textContent=lesson;$('mfb').className='mfb';
  $('marea').innerHTML=`<div class="mwin"><span class="mst">${s}</span><p>Çıkartma senin!</p><div class="mwb"><button class="btn p" id="magain" type="button">🔁 Bir daha</button><button class="btn o" id="mmenu" type="button">🎮 Başka oyun</button></div></div>`;
- $('magain').onclick=()=>mPlay(i);$('mmenu').onclick=mMenu;say('Yaşasın, kazandın! Çıkartma senin. '+lesson)}
+ $('magain').onclick=()=>mPlay(i);$('mmenu').onclick=mMenu;fx('yay');say('Hu hu hu! Yaşasın, kazandın! Çıkartma senin. '+lesson)}
 function mPics(opts,two,onPick){$('marea').innerHTML=`<div class="mpics${two?' two':''}">${opts.map((o,k)=>`<button class="mpic" type="button" data-k="${k}"><span aria-hidden="true">${o[0]}</span><small>${o[1]}</small></button>`).join('')}</div>`;
  $('marea').querySelectorAll('.mpic').forEach(b=>b.onclick=()=>{if(!MS.lock)onPick(+b.dataset.k,b)})}
 
@@ -2471,7 +2481,7 @@ const FAV={
   ['📱','Sosyal medya','Akışında gördüğün videoları bir algoritma seçer. Hep aynı şeyleri görüyorsan farklı kaynaklara da bak.'],
   ['🏀','Spor','Kulüpler oyuncuların performansını yapay zekâyla inceliyor. Ama takım ruhunu hiçbir veri ölçemez.'],
   ['🏛️','Tarih','Göbeklitepe 11 bin yıldan daha eski. Yapay zekâ böyle bir bilgiyi yanlış söylerse güvenilir bir kaynaktan kontrol et.']]}};
-const talk=(t,on)=>{if(!on||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';speechSynthesis.speak(u)};
+const talk=(t,on)=>{if(!on||!window.speechSynthesis)return;speechSynthesis.cancel();const u=window.__fun?__fun(new SpeechSynthesisUtterance(t)):new SpeechSynthesisUtterance(t);u.lang='tr-TR';window.__fx&&__fx('hoot');setTimeout(()=>speechSynthesis.speak(u),380)};
 for(const id in FAV){const sec=document.getElementById(id);const w=sec&&sec.querySelector('.wrap');if(!w)continue;const f=FAV[id];
  const box=document.createElement('div');box.className='fav';
  box.innerHTML='<h3>'+f.t+'</h3><p>'+f.d+'</p><div class="fl"></div><div class="fs" aria-live="polite"></div>';
