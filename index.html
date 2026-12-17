@@ -698,6 +698,9 @@ html:has(#mg.mfull){overflow:hidden}
 html[data-age] section.band,html[data-age] footer.band,html[data-age] .adultbar,html[data-age] #links>a:not([data-ask]),html[data-age] #loginb,html[data-age] #regb{display:none!important}
 html[data-age="56"] #minikler,html[data-age="79"] #oyunlar,html[data-age="1014"] #macera{display:block!important;min-height:calc(100vh - 72px)}
 html[data-age="79"] #tiles [data-go="macera"],html[data-age="79"] #tiles [data-go="mini"]{display:none!important}
+
+#msgs .m.a.typing::after{content:'';display:inline-block;width:8px;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;opacity:.6;animation:tcur .8s steps(1) infinite}
+@keyframes tcur{50%{opacity:0}}
 </style>
 </head>
 <body>
@@ -2033,6 +2036,10 @@ $('cx').onclick=closeChat;
 chat.addEventListener('keydown',e=>{if(e.key==='Escape')closeChat()});
 document.querySelectorAll('[data-ask]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openChat(a.id==='trysag'?out.textContent:'')}));
 form.addEventListener('submit',e=>{e.preventDefault();const t=inp.value.trim();if(t)ask(t)});
+function typeWords(el,t){return new Promise(res=>{const w=t.split(/(\s+)/);let i=0;el.textContent='';el.classList.add('typing');
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const step=()=>{if(reduce){el.textContent=t;i=w.length}else{el.textContent+=w[i++]||'';if(w[i]&&/^\s+$/.test(w[i]))el.textContent+=w[i++]}
+  msgs.scrollTop=msgs.scrollHeight;if(i<w.length)setTimeout(step,45+Math.random()*35);else{el.classList.remove('typing');res()}};step()})}
 async function ask(t){
  if(busy||!mode)return;
  busy=true;send.disabled=true;inp.value='';sug.hidden=true;
@@ -2055,9 +2062,9 @@ async function ask(t){
    ans=(await r.json()).text;
   }
   ans=(ans||'').trim()||'Bunu cevaplayamadım, başka türlü sorar mısın?';
-  b.textContent=ans;addSay(b,ans);hist.push({role:'assistant',content:ans});
+  await typeWords(b,ans);addSay(b,ans);hist.push({role:'assistant',content:ans});
  }catch(err){
-  if(!(err&&err.code==='not_granted')){const a2=kbFind(t)[0]||'Şu an yapay zekâya ulaşamadım. Biraz sonra yeniden sorar mısın? Bu arada yapay zekâ, deepfake, iyi istem yazma, kişisel bilgiler ya da kültürel mirasımız hakkında hemen cevap verebilirim.';b.textContent=a2;addSay(b,a2);hist.push({role:'assistant',content:a2});busy=false;send.disabled=false;inp.focus();return}
+  if(!(err&&err.code==='not_granted')){const a2=kbFind(t)[0]||'Şu an yapay zekâya ulaşamadım. Biraz sonra yeniden sorar mısın? Bu arada yapay zekâ, deepfake, iyi istem yazma, kişisel bilgiler ya da kültürel mirasımız hakkında hemen cevap verebilirim.';await typeWords(b,a2);addSay(b,a2);hist.push({role:'assistant',content:a2});busy=false;send.disabled=false;inp.focus();return}
   hist.pop();b.remove();
   if(err&&err.code==='not_granted')add('e','Sağduyu bu görünümde kullanılamıyor.');
   else if(err&&err.code==='rate_limited')add('e','Şu an çok fazla soru geldi. Biraz bekleyip yeniden dener misin?');
