@@ -2110,16 +2110,14 @@ if(window.claude&&window.claude.use){
 
 /* ---------- Yaş seçimi ---------- */
 (()=>{const y=document.getElementById('ydlg');if(!y||!y.showModal)return;
- const go=v=>{try{sessionStorage.setItem('ks-yas',v)}catch(e){}y.close();
+ const go=v=>{y.close();
   if(v==='ad'){const b=document.getElementById('loginb');if(b)setTimeout(()=>b.click(),150);return}
   const id=v==='56'?'minikler':v==='79'?'oyunlar':v==='1014'?'macera':null;
   if(id)setTimeout(()=>{const t=document.getElementById(id);if(t){t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+id)}},120)};
  y.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>go(b.dataset.y));
  document.getElementById('yskip').onclick=()=>go('skip');
- y.addEventListener('cancel',()=>{try{sessionStorage.setItem('ks-yas','skip')}catch(e){}});
- let seen=null;try{seen=sessionStorage.getItem('ks-yas')}catch(e){}
- const deep=location.hash&&location.hash.length>1;
- if(!seen&&!deep&&!document.querySelector('dialog[open]'))y.showModal();
+ let acct=null;try{acct=localStorage.getItem('kultursense-session')||sessionStorage.getItem('kultursense-session')}catch(e){}
+ if(!acct&&!document.querySelector('dialog[open]'))y.showModal();
 })();
 </script>
 </body>
