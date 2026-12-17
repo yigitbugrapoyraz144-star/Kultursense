@@ -2013,12 +2013,13 @@ async function ask(t){
  const b=add('a','Düşünüyorum…');
  try{
   let ans;
-  if(mode==='claude'){
+  if(mode==='local'){await new Promise(r=>setTimeout(r,350));ans=kbAnswer(t)}
+  else if(mode==='claude'){
    const input=h.map((m,i)=>i===0?{role:'user',content:RULES+m.content}:m);
    const r=await sample(input,{cache:false,onText:({text})=>{if(text){b.textContent=text;msgs.scrollTop=msgs.scrollHeight}}});
    ans=r.text;
   }else{
-   const r=await fetch('api/asistan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:h})});
+   const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:h})});
    if(r.status===429)throw{code:'rate_limited'};
    if(!r.ok)throw{code:'server'};
    ans=(await r.json()).text;
@@ -2026,6 +2027,7 @@ async function ask(t){
   ans=(ans||'').trim()||'Bunu cevaplayamadım, başka türlü sorar mısın?';
   b.textContent=ans;addSay(b,ans);hist.push({role:'assistant',content:ans});
  }catch(err){
+  if(!(err&&err.code==='not_granted')){const a2=kbAnswer(t);b.textContent=a2;addSay(b,a2);hist.push({role:'assistant',content:a2});busy=false;send.disabled=false;inp.focus();return}
   hist.pop();b.remove();
   if(err&&err.code==='not_granted')add('e','Sağduyu bu görünümde kullanılamıyor.');
   else if(err&&err.code==='rate_limited')add('e','Şu an çok fazla soru geldi. Biraz bekleyip yeniden dener misin?');
@@ -2033,12 +2035,51 @@ async function ask(t){
  }
  busy=false;send.disabled=false;inp.focus();
 }
+const KB=[
+[['merhaba','selam','gunaydin','iyi aksamlar','nasilsin'],'Merhaba! Ben baykuş Sağduyu. Yapay zekâ, iyi istem yazmak, sahte görüntüler, internette güvenlik ya da kültürel mirasımız hakkında sorabilirsin.'],
+[['sen kimsin','adin ne','kimsin','sagduyu kim'],'Ben Sağduyu, KültürSense sitesinin baykuş asistanıyım. Yapay zekâyı doğru, güvenli ve kültürümüze uygun kullanmayı öğrenmene yardım ediyorum.'],
+[['yapay zeka nedir','yapay zeka ne','yz nedir','yapay zeka nasil calisir','nasil ogrenir'],'Yapay zekâ, çok sayıda örnekten öğrenerek tahmin yapan bir bilgisayar programıdır. Düşünen bir insan değildir; gördüğü verilerdeki kalıpları kullanır. Bu yüzden ona verilen bilgi yanlışsa cevabı da yanlış olabilir. Dijital macerada “Yapay zekâ nasıl çalışır” oyununu deneyebilirsin.'],
+[['her zaman dogru','yanilir mi','hata yapar','dogru mu soyler','guvenebilir'],'Hayır, yapay zekâ her zaman doğruyu söylemez. Bazen çok emin görünerek yanlış bilgi verebilir. Önemli bilgileri ders kitabından, öğretmeninden ya da güvenilir bir siteden kontrol et.'],
+[['yanlis bilgi verilirse','yanlis veri','veri hatali','cop veri'],'Yapay zekâya yanlış bilgi verilirse o da hatalı sonuç üretir. Buna “çöp girerse çöp çıkar” denir. Dijital macerada “Veri ayıklama” oyununda bunu deneyebilirsin.'],
+[['deepfake','derin sahte','sahte video','sahte ses','sahte goruntu'],'Deepfake, yapay zekâ ile yapılmış sahte görüntü, video ya da sestir. Anlamak için yüzün kenarlarına, göz kırpmaya, ellere ve parmaklara, dudak ile sesin uyumuna bak. En önemlisi videoyu kimin yayımladığını kontrol et. Sahte görüntü avı oyununda pratik yapabilirsin.'],
+[['nasil anlarim','sahte mi','gercek mi','dogrulama','kaynak kontrol','teyit','haber'],'Şaşırtıcı bir haber ya da video gördüğünde hemen paylaşma. Önce kimin yayımladığına bak, sonra aynı haberi güvenilir başka kaynaklarda ara. Tarihine ve fotoğrafın aslına da dikkat et. Emin değilsen bir büyüğüne sor.'],
+[['istem','prompt','komut','nasil soru sor','iyi soru'],'İyi bir istem kime, ne kadar ve nasıl bir cevap istediğini söyler. Örneğin “Ebru anlat” yerine “6. sınıf öğrencisi için ebru sanatını 5 kısa cümlede anlat” yazarsan çok daha iyi cevap alırsın. İstem atölyesinde parçaları seçip kendi istemini kurabilirsin.'],
+[['kisisel bilgi','adres','telefon','sifre','paylasmamali','gizlilik','ne paylas'],'Yapay zekâya ya da internette tanımadığın kişilere ad soyad, ev adresi, telefon, okul adı, şifre ve fotoğraf gibi kişisel bilgilerini verme. Sevdiğin renk ya da okuduğun kitap gibi bilgiler sorun değildir. Emin olmadığında ailene sor.'],
+[['odev','odevimi yaz','odev yap','kopya'],'Ödevini yapay zekâya yazdırıp “ben yazdım” demek doğru değildir. Ama anlamadığın bir konuyu açıklamasını ya da yazım hatalarını kontrol etmesini isteyebilirsin. Yapay zekâyı bir yardımcı gibi kullan, yerine düşünen biri gibi değil.'],
+[['etik','dogru kullanim','yanlis kullanim','izinsiz','emek'],'Yapay zekâyı etik kullanmak; yaptığın işte yapay zekâdan yardım aldığını belirtmek, başkasının sesini ya da fotoğrafını izinsiz değiştirmemek ve başkasının emeğini kendininmiş gibi göstermemek demektir.'],
+[['zorbalik','kotu hissediyorum','uzgunum','tehdit','korkuyorum','tehlike'],'Bunu yaşadığın için üzgünüm. Lütfen hemen ailene ya da öğretmenine anlat; yalnız değilsin. Acil bir tehlike varsa 112’yi arayabilirsin.'],
+[['dijital vatandas','nezaket','siber','internette davranis'],'Dijital vatandaşlık, internette de gerçek hayattaki gibi saygılı ve dürüst olmaktır. Kırıcı yorum yazma, yalan haber yayma ve başkalarının bilgisini izinsiz paylaşma. “Dijital nezaket” oyunu bunu anlatıyor.'],
+[['ebru'],'Ebru, kitre ile yoğunlaştırılmış suyun üzerine boyalar serpilip desen oluşturulan ve bu desenin kâğıda aktarıldığı geleneksel bir Türk sanatıdır. UNESCO Somut Olmayan Kültürel Miras Listesi’ndedir.'],
+[['karagoz','hacivat','golge oyunu'],'Karagöz ile Hacivat, deriden yapılmış renkli tasvirlerle perde arkasında oynatılan geleneksel Türk gölge oyunudur. Japon oyunu değildir. Yapay zekâ böyle bir yanlış söylerse güvenilir bir kaynaktan kontrol etmelisin.'],
+[['cini','iznik','kutahya'],'Çini, kil üzerine desen çizilip sırlanarak fırınlanan süslü seramik sanatıdır. İznik ve Kütahya çinileriyle ünlüdür; camilerin ve sarayların duvarlarında görebilirsin.'],
+[['hat sanati','hattat','kaligrafi'],'Hat sanatı, yazıyı güzel ve sanatlı bir şekilde yazma sanatıdır. Hattatlar kamış kalemle çalışır ve bir harfi bile yıllarca çalışarak öğrenir.'],
+[['minyatur'],'Minyatür, kitapları süslemek için yapılan küçük ve ayrıntılı resimlerdir. Osmanlı döneminde tarihî olayları ve günlük hayatı anlatmak için kullanılmıştır.'],
+[['kultur','miras','kulturel miras','gelenek','unesco'],'Kültürel miras, atalarımızdan bize kalan ve bizim de gelecek kuşaklara aktaracağımız değerlerdir: ebru, çini, Karagöz, halk oyunları, türküler, yemekler ve tarihî yapılar gibi. Kültür haritasında 16 şehrin mirasını keşfedebilirsin.'],
+[['yapay zeka kultur','kulture etkisi','kulturu bozar','kulturu korur'],'Yapay zekâ kültürümüzü tanıtmak ve korumak için kullanılabilir, ama yanlış bilgi de üretebilir. Örneğin geleneksel bir sanatı yanlış anlatabilir. Bu yüzden kültürel bilgileri müzeler, ansiklopediler ve öğretmenlerinden kontrol etmelisin.'],
+[['kultursense','site ne','bu site','proje','tubitak','kim yapti'],'KültürSense, ortaokul öğrencilerine yapay zekâyı doğru, güvenli ve kültürel değerlere uygun kullanmayı oyunlarla öğreten bir TÜBİTAK 2204-A projesidir. Hazırlayan Yiğit Buğra Poyraz, danışmanı Burak Turgut, okulu RİZE BİST MTAL.'],
+[['hangi oyun','oyunlar','ne var','bolumler','neler var'],'Sitede şunlar var: Dijital macera (10 oyun ve Büyük Final), İnsan mı yapay zekâ mı?, Sahte görüntü avı, Kültür haritası, İstem atölyesi, Sınıf yarışması, Bilgi ölçer ve 5-6 yaş için Minikler köşesi.'],
+[['macera','10 oyun','buyuk final','sertifika'],'Dijital macerada önce bir kahraman seçersin, sonra 10 oyundan istediğine girersin; sıra yoktur. İstediğin zaman Büyük Final’e katılıp Dijital Rehber sertifikanı alabilirsin.'],
+[['insan mi yapay zeka mi','kim yazdi'],'“İnsan mı, yapay zekâ mı?” oyununda bir yazıyı okuyup kimin yazdığını tahmin edersin. İpucu: insan yazılarında kişisel anılar ve duygular olur, yapay zekâ yazıları çoğu zaman genel ve kusursuz görünür.'],
+[['harita','sehir','damga'],'Kültür haritasında 16 şehrin kültürel mirasını keşfeder, her şehirde damga toplarsın. Ülkemizin farklı bölgelerinin zenginliğini görmek için güzel bir oyun.'],
+[['yarisma','sinif','takim','akilli tahta'],'Sınıf yarışması, akıllı tahtada takımlar hâlinde oynanır. Öğretmenin soruyu gösterir, takımlar sırayla cevap verip puan toplar.'],
+[['bilgi olcer','test','on test','son test','puan'],'Bilgi ölçer 10 soruluk kısa bir testtir. Oyunlardan önce ve sonra çözersen ne kadar öğrendiğini görürsün. Not verilmez, rahat ol.'],
+[['minikler','kucuk','kardes','5 yas','6 yas'],'Minikler köşesi 5-6 yaş için resimli ve sesli oyunlardan oluşur. Her oyunda baykuşun altında o oyunun hangi gelişime katkı sağladığı yazar.'],
+[['giris','kaydol','hesap','ogretmen','aile','veli','panel'],'Aile ve öğretmenler “Kaydol” ile ad ve şifre belirleyip giriş yapabilir. Panelde çocuğun hangi oyunu oynadığını ve hangi soruları yanlış yaptığını görürler. Bilgiler sadece o cihazda saklanır.'],
+[['tam ekran','telefon','tablet','yan cevir','mobil'],'Oyunlar telefon, tablet ve bilgisayarda tam ekran açılır. Telefonda ekranı yan çevirirsen oyun alanı büyür. “Küçült” düğmesiyle tam ekrandan çıkabilirsin.'],
+[['internetsiz','cevrimdisi','internet yok','offline'],'Şu an internetsiz moddayım, bu yüzden cevaplarımı içimdeki hazır bilgilerden veriyorum. İnternete bağlanırsan daha ayrıntılı sohbet edebilirim.'],
+[['tesekkur','sagol','eyvallah'],'Rica ederim! Merak ettiğin başka bir şey olursa yine sor.'],
+];
+function kbNorm(t){return ' '+t.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'}[c])).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ')+' '}
+function kbAnswer(q){const n=kbNorm(q);let best=null,bs=0;for(const [ks,a] of KB){let s=0;for(const k of ks){if(n.includes(' '+k))s+=k.split(' ').length*2+(n.includes(' '+k+' ')?1:0)}if(s>bs){bs=s;best=a}}
+ return best||'Bunu internetsiz modda bilmiyorum. Yapay zekâ, iyi istem yazma, deepfake, kişisel bilgileri koruma, kültürel mirasımız ya da sitedeki oyunlar hakkında sorabilirsin. İnternete bağlanınca daha çok soruya cevap verebilirim.'}
+const API=location.protocol.startsWith('http')?'api/asistan':'https://kultursense.vercel.app/api/asistan';
 function enable(m){mode=m;fab.hidden=false;document.querySelectorAll('[data-ask]').forEach(a=>a.hidden=false)}
 if(window.claude&&window.claude.use){
  window.claude.use('sample').then(s=>{if(s){sample=s;enable('claude')}}).catch(()=>{});
  window.claude.use('tts').then(t=>{if(t){tts=t;updSpk()}}).catch(()=>{});
-}else if(location.protocol.startsWith('http')){
- fetch('api/asistan',{method:'GET'}).then(r=>{if(r.ok)enable('server')}).catch(()=>{});
+}else{
+ enable('local');
+ fetch(API,{method:'GET'}).then(r=>{if(r.ok)mode='server'}).catch(()=>{});
 }
 }
 </script>

@@ -42,6 +42,11 @@ function limited(ip) {
 
 module.exports = async (req, res) => {
   res.setHeader('cache-control', 'no-store');
+  // İnternetsiz sürüm (bilgisayardaki HTML dosyası) de bu uç noktaya bağlanabilsin
+  res.setHeader('access-control-allow-origin', '*');
+  res.setHeader('access-control-allow-methods', 'GET, POST, OPTIONS');
+  res.setHeader('access-control-allow-headers', 'content-type');
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method === 'GET') return res.status(KEY ? 200 : 503).json({ ok: !!KEY });
   if (req.method !== 'POST') return res.status(405).json({});
   if (!KEY) return res.status(503).json({ error: 'API anahtarı tanımlı değil' });
