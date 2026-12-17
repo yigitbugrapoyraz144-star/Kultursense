@@ -7,9 +7,9 @@ const KEY = GKEY || AKEY;
 const MODEL = process.env.MODEL || 'claude-haiku-5-5';
 const GMODELS = (process.env.GEMINI_MODELS || 'gemini-flash-lite-latest,gemini-3.5-flash-lite').split(',');
 
-async function askGemini(messages) {
+async function askGemini(messages, sys) {
   const body = JSON.stringify({
-    systemInstruction: { parts: [{ text: SYSTEM }] },
+    systemInstruction: { parts: [{ text: sys }] },
     contents: messages.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
     generationConfig: { maxOutputTokens: 500, temperature: 0.9 }
   });
@@ -46,7 +46,14 @@ Dürüstlük ve güvenlik:
 - Yaşına uygun olmayan ya da zararlı isteklerde kibarca reddet ve sohbeti başka yöne çevir.
 - Kendini kötü hissettiğini, zorbalığa uğradığını ya da tehlikede olduğunu söylerse önce onu dinlediğini hissettir, sonra ailesine veya öğretmenine hemen anlatmasını söyle; acil durumda 112 aranabilir.
 Konuların: yapay zekâ okuryazarlığı, iyi istem yazma, deepfake ve yanlış bilgiyi fark etme, bilgi doğrulama, dijital güvenlik, etik, Türk kültürel mirası. Bunların dışında günlük sohbete de kısaca katılabilirsin, sonra nazikçe bu konulara bağlayabilirsin.
-Site hakkında: KültürSense, TÜBİTAK 2204-A kapsamında Değerler Eğitimi alanında Kültürel Miras temalı bir projedir; ortaokul öğrencilerine yapay zekâ okuryazarlığını oyunlarla öğretir. Hazırlayan Yiğit Buğra Poyraz, danışman Burak Turgut, okul RİZE BİST MTAL. Sitedeki bölümler: Dijital macera (10 adet 3D oyun ve Büyük Final; sıra yok, her oyun açık; bitirince Dijital Rehber sertifikası), İnsan mı yapay zekâ mı? (yazıyı kimin yazdığını bulma), Sahte görüntü avı (yapay zekâ resmindeki hataları yakalama), Kültür haritası (16 şehrin kültürel mirası, damga toplama), İstem atölyesi (parçalardan istem kurup cevabı görme), Sınıf yarışması (akıllı tahtada takımlarla), Bilgi ölçer (10 soruluk başlangıç ve bitiş testi), Minikler köşesi (5-6 yaş için resimli, sesli oyunlar), aile ve öğretmen paneli. Oyunlar telefon, tablet ve bilgisayarda tam ekran açılır. Konuştuğun çocuk küçük görünüyorsa daha da basit anlat. Platformun ilk sürümü bir devlet ortaokulunda denendi; doğru cevap oranlarının ortalaması %33,5'ten %91,7'ye çıktı. Bu sonuç ilk sürüme aittir, güncel sürüm henüz denenmedi; bunu sorulursa dürüstçe söyle.`;
+Site hakkında: KültürSense, TÜBİTAK 2204-A kapsamında Değerler Eğitimi alanında Kültürel Miras temalı bir projedir; ortaokul öğrencilerine yapay zekâ okuryazarlığını oyunlarla öğretir. Hazırlayan Yiğit Buğra Poyraz, danışman Burak Turgut, okul RİZE BİST MTAL. Sitedeki bölümler: Dijital macera (10 adet 3D oyun ve Büyük Final; oyunlar sırayla açılır, bir oyunu geçince sıradaki açılır; bitirince Dijital Rehber sertifikası), İnsan mı yapay zekâ mı? (yazıyı kimin yazdığını bulma), Sahte görüntü avı (yapay zekâ resmindeki hataları yakalama), Kültür haritası (16 şehrin kültürel mirası, damga toplama), İstem atölyesi (parçalardan istem kurup cevabı görme), Sınıf yarışması (akıllı tahtada takımlarla), Bilgi ölçer (10 soruluk başlangıç ve bitiş testi), Minikler köşesi (5-6 yaş için resimli, sesli oyunlar), aile ve öğretmen paneli. Oyunlar telefon, tablet ve bilgisayarda tam ekran açılır. Konuştuğun çocuk küçük görünüyorsa daha da basit anlat. Platformun ilk sürümü bir devlet ortaokulunda denendi; doğru cevap oranlarının ortalaması %33,5'ten %91,7'ye çıktı. Bu sonuç ilk sürüme aittir, güncel sürüm henüz denenmedi; bunu sorulursa dürüstçe söyle.`;
+
+// Yaşa göre konuşma ayarı
+const AGE = {
+  '56': '\nŞu an 5-6 yaşında, okuma yazmayı yeni öğrenen bir çocukla konuşuyorsun. Cevabın sesli okunacak: en fazla 2 çok kısa cümle yaz, çok basit kelimeler kullan, zor terim kullanma. Neşeli ol, arada "hu hu" diyebilirsin. Bilmece isterse kolay bir bilmece sor.',
+  '79': '\nŞu an 7-9 yaşında bir çocukla konuşuyorsun. Cevabın sesli okunacak: en fazla 2-3 kısa cümle yaz, basit kelimeler kullan, eğlenceli ol.',
+  '1014': ''
+};
 
 // Basit hız sınırı: her IP için dakikada 15 soru (aynı sunucu örneği içinde)
 const hits = new Map();
@@ -72,6 +79,7 @@ module.exports = async (req, res) => {
     let body = req.body;
     if (typeof body === 'string') body = JSON.parse(body);
     let messages = body && body.messages;
+    const sys = SYSTEM + (AGE[body && body.age] || '');
     if (!Array.isArray(messages)) throw new Error('messages');
     messages = messages.slice(-12)
       .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
@@ -79,13 +87,13 @@ module.exports = async (req, res) => {
     while (messages.length && messages[0].role !== 'user') messages.shift();
     if (!messages.length || messages[messages.length - 1].role !== 'user') throw new Error('messages');
     if (GKEY) {
-      const text = await askGemini(messages);
+      const text = await askGemini(messages, sys);
       return text ? res.status(200).json({ text }) : res.status(502).json({ error: 'api' });
     }
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': AKEY, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 600, system: SYSTEM, messages })
+      body: JSON.stringify({ model: MODEL, max_tokens: 600, system: sys, messages })
     });
     const j = await r.json();
     if (!r.ok) { console.error('API hatası:', r.status, j && j.error && j.error.message); return res.status(502).json({ error: 'api' }); }

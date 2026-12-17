@@ -901,6 +901,20 @@ details.mgel[open] summary{margin-bottom:8px}
  .mtile{min-height:160px;font-size:22px}
  .mtile .e{font-size:54px}
 }
+.cmic{flex:none;width:48px;height:48px;border-radius:12px;border:2px solid var(--p);background:var(--pl);color:var(--p);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.cf .cmic{background:var(--pl);color:var(--p);border:2px solid var(--p)}
+.cmic.on{background:#e5484d;border-color:#e5484d;color:#fff;animation:micp 1s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 0 8px rgba(229,72,77,.18)}}
+.chat[data-age="56"] .cmic,.chat[data-age="79"] .cmic{width:60px;height:60px;border-radius:16px}
+.chat[data-age="56"] .cmic svg,.chat[data-age="79"] .cmic svg{width:28px;height:28px}
+.chat[data-age="56"] .sug{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chat[data-age="56"] .sug[hidden]{display:none}
+.chat[data-age="56"] .sug button{font-size:17px;min-height:56px;padding:8px 10px;border-radius:14px;text-align:left}
+.chat[data-age="56"] .m{font-size:18px}
+.ylisten{margin-top:8px;padding:8px 16px;min-height:44px;border-radius:999px;border:2px solid var(--p);background:var(--pl);color:var(--p);font:inherit;font-size:17px;font-weight:600;cursor:pointer;animation:ylp 2s ease-in-out infinite}
+.ylisten:active{transform:scale(.96)}
+@keyframes ylp{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--p) 18%,transparent)}}
+@media (prefers-reduced-motion:reduce){.ylisten,.cmic.on{animation:none}}
 </style>
 </head>
 <body>
@@ -1214,7 +1228,7 @@ details.mgel[open] summary{margin-bottom:8px}
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <dialog id="ydlg" aria-labelledby="yt">
-  <div class="yhead"><svg width="72" height="72" aria-hidden="true"><use href="#owl"/></svg><div><h2 id="yt">Merhaba! Kaç yaşındasın?</h2><p>Sana en uygun oyunlara götüreyim.</p></div></div>
+  <div class="yhead"><svg width="72" height="72" aria-hidden="true"><use href="#owl"/></svg><div><h2 id="yt">Merhaba! Kaç yaşındasın?</h2><p>Sana en uygun oyunlara götüreyim.</p><button type="button" class="ylisten" id="ylisten">🔊 Dinle</button></div></div>
   <div class="yopts">
     <button type="button" data-y="56"><span class="yp" style="--yb:#fff1c9" aria-hidden="true"><i>🧸</i><i>🎈</i><i>🐱</i></span><b>5-6 yaş</b><small>Okul öncesi ve 1. sınıf: resimli, sesli oyunlar</small></button>
     <button type="button" data-y="79"><span class="yp" style="--yb:#dff3e6" aria-hidden="true"><i>🦕</i><i>🚀</i><i>⚽</i></span><b>7-9 yaş</b><small>1-4. sınıf: Oyun alanındaki oyunlar</small></button>
@@ -1255,6 +1269,7 @@ details.mgel[open] summary{margin-bottom:8px}
   <p class="cnote">Adını, adresini ya da okulunu yazma. Sağduyu da yanılabilir; önemli bilgileri kaynaktan kontrol et.</p>
   <form class="cf" id="cf">
     <input id="ci" type="text" autocomplete="off" placeholder="Sorunu yaz…" aria-label="Sorun" maxlength="500">
+    <button id="cmic" class="cmic" type="button" aria-label="Sesle sor" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     <button id="cs" type="submit" aria-label="Gönder"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg></button>
   </form>
 </section>
@@ -1973,7 +1988,7 @@ function startLevel(i){aStop();aOpen(`Oyun ${i+1}: ${LV[i].t}`,'Hikâye');
 const TQ=[['Yapay zekâya yanlış bilgi verilirse ne olur?','Hatalı sonuç üretebilir','Her zaman doğruyu bulur','Bilgisayar kapanır'],['Hangisi yapay zekânın yanlış kullanımıdır?','Ödevi yapay zekâya yazdırıp “ben yazdım” demek','Anlamadığım bir konuyu açıklamasını istemek','Yazım hatalarımı kontrol ettirmek'],['Deepfake nedir?','Yapay zekâ ile yapılmış sahte görüntü ya da ses','Bir bilgisayar oyunu','Bir fotoğraf makinesi'],['Yapay zekâ “Karagöz bir Japon oyunudur” dedi. Ne yaparsın?','Güvenilir bir kaynaktan kontrol ederim','Hemen inanırım','Arkadaşlarıma paylaşırım'],['Hangisi etik bir davranıştır?','Yapay zekâ ile yaptığım resimde bunu belirtmek','Birinin sesini izinsiz taklit ettirmek','Arkadaşımın fotoğrafını izinsiz değiştirmek'],['Şaşırtıcı bir haber gördün. İlk ne yaparsın?','Haberin kaynağına bakarım','Hemen paylaşırım','Yorumları okuyup inanırım'],['Hangisi daha iyi bir istemdir?','“6. sınıf için ebru sanatını 5 cümlede anlat.”','“Ebru anlat.”','“Bir şey yaz.”'],['Şüpheli bir videoda ilk neye bakarsın?','Videoyu kimin yayımladığına','Kaç kişinin beğendiğine','Videonun müziğine'],['Yapay zekâ ile sohbet ederken hangisini paylaşmamalısın?','Ev adresimi','Sevdiğim rengi','Okuduğum kitabın adını'],['Yapay zekânın verdiği bilgi her zaman doğru mudur?','Hayır, kontrol etmek gerekir','Evet, her zaman doğrudur','Sadece uzun cevaplar doğrudur']];
 function openTest(){aOpen('Bilgi ölçer','10 soru · Doğru cevaplar sonda gösterilmez');const p=TEST.pre,q=TEST.post;
  const cmp=p?`<div class="tcmp"><div><span>Başlangıç</span><b>${p.s}/10</b></div><div><span>Bitiş</span><b>${q?q.s+'/10':'–'}</b></div></div>`:'';
- abody.innerHTML=`<div class="story"><svg aria-hidden="true"><use href="#owl"/></svg><p>${!p?'Oyunlara başlamadan önce ne bildiğini görelim. Bilmiyorsan tahmin et, sorun değil. Bu bir sınav değil.':!q?'Başlangıç testini çözdün. Oyunları oynadıktan sonra bitiş testini çöz ve ne kadar öğrendiğini gör.':'İki testi de çözdün. İstersen bitiş testini yeniden çözebilirsin.'}</p></div>${cmp}`;
+ abody.innerHTML=`<div class="story"><svg aria-hidden="true"><use href="#owl"/></svg><p>${!p?'Hadi ne bildiğine bakalım! Bilmiyorsan tahmin et, bu bir sınav değil 😊':!q?'Başlangıç testi tamam! Oyunları oyna, sonra bitiş testiyle ne kadar öğrendiğini gör 🚀':'İki testi de çözdün. İstersen bitiş testini yeniden çözebilirsin.'}</p></div>${cmp}`;
  anext.textContent=!p?'Başlangıç testine başla':'Bitiş testine başla';anext.hidden=false;anext.onclick=()=>runTest(!p?'pre':'post');
  if(!p){aalt.hidden=true}else{aalt.textContent='Başlangıç testini yeniden çöz';aalt.hidden=!!q;aalt.onclick=()=>runTest('pre')}}
 function runTest(kind){const ord=TQ.map((x,i)=>i),ans=[];let i=0;anext.hidden=true;aalt.hidden=true;
@@ -2392,13 +2407,34 @@ function add(cls,t){const d=document.createElement('div');d.className='m '+cls;d
 function addSay(d,t){const b=document.createElement('button');b.type='button';b.className='say';b.textContent='Sesli oku';b.hidden=!canSpeak();b.onclick=()=>speak(t);d.append(b)}
 sug.innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join('');
 sug.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
-function openChat(pre){chat.hidden=false;fab.hidden=true;if(pre)inp.value=pre;inp.focus()}
+function openChat(pre){chat.hidden=false;fab.hidden=true;if(pre)inp.value=pre;if(window.__chatAge)window.__chatAge();if(document.documentElement.dataset.age!=='56')inp.focus()}
 function closeChat(){chat.hidden=true;fab.hidden=false;stopSpeak();fab.focus()}
 fab.onclick=()=>openChat();
 $('cx').onclick=closeChat;
 chat.addEventListener('keydown',e=>{if(e.key==='Escape')closeChat()});
 document.querySelectorAll('[data-ask]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openChat(a.id==='trysag'?out.textContent:'')}));
 form.addEventListener('submit',e=>{e.preventDefault();const t=inp.value.trim();if(t)ask(t)});
+/* Yaşa göre sohbet: küçüklere resimli sorular, sesli cevap ve mikrofon */
+const AGECHAT={
+ '56':{hi:'Hu hu! Ben Sağduyu. Bir resme bas ya da mikrofona konuş!',ph:'Mikrofona bas, konuş 🎤',s:['🤖 Robot ne yapar?','🦉 Sen kimsin?','🎨 Ebru ne demek?','🎈 Bana bir bilmece sor']},
+ '79':{hi:'Hu hu! Ben Sağduyu. Merak ettiğini sor; yazabilir ya da mikrofona konuşabilirsin!',ph:'Yaz ya da 🎤 bas',s:['🤖 Yapay zekâ nedir?','🦕 Yapay zekâ dinozor çizebilir mi?','🔒 Neleri paylaşmamalıyım?','🧩 Bana bir bilmece sor']},
+ '1014':{hi:'Merhaba! Ben baykuş Sağduyu. Yapay zekâ, iyi istem yazmak, sahte videolar ya da kültürel mirasımız hakkında ne merak ediyorsan sor.',ph:'Sorunu yaz ya da 🎤 bas',s:SUG}};
+const ageNow=()=>document.documentElement.dataset.age||'';window.__chatAge=()=>chatAge();
+function chatAge(){const c=AGECHAT[ageNow()];if(!c)return null;
+ if(hist.length===0){const f=msgs.querySelector('.m.a');if(f)f.textContent=c.hi;sug.innerHTML=c.s.map(x=>`<button type="button">${x}</button>`).join('');sug.hidden=false}
+ inp.placeholder=c.ph;chat.dataset.age=ageNow();return c}
+window.__chatAfter=t=>{const a=ageNow();if((a==='56'||a==='79')&&canSpeak())speak(t);if(a==='56'){sug.hidden=false}};
+fab.addEventListener('click',()=>{const c=chatAge();if(c&&ageNow()==='56'&&hist.length===0&&canSpeak())speak(c.hi)});
+sug.addEventListener('click',()=>stopSpeak(),true);
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('cmic');if(!SR||!mic)return;mic.hidden=false;let rec=null;
+ const stop=()=>{mic.classList.remove('on');mic.setAttribute('aria-label','Sesle sor');rec=null};
+ mic.onclick=()=>{if(rec){rec.stop();return}if(busy)return;stopSpeak();
+  try{rec=new SR()}catch(e){return}rec.lang='tr-TR';rec.interimResults=true;rec.maxAlternatives=1;let txt='';
+  rec.onresult=e=>{txt=Array.from(e.results).map(r=>r[0].transcript).join(' ');inp.value=txt};
+  rec.onerror=e=>{stop();if(e.error==='not-allowed')add('e','Mikrofon izni verilmedi. İstersen yazarak sorabilirsin.')};
+  rec.onend=()=>{stop();const t=txt.trim();if(t)ask(t)};
+  mic.classList.add('on');mic.setAttribute('aria-label','Dinliyorum, bitirmek için bas');inp.value='';inp.placeholder='Dinliyorum… 👂';
+  try{rec.start()}catch(e){stop()}}})();
 function typeWords(el,t){return new Promise(res=>{const w=t.split(/(\s+)/);let i=0;el.textContent='';el.classList.add('typing');
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const step=()=>{if(reduce){el.textContent=t;i=w.length}else{el.textContent+=w[i++]||'';if(w[i]&&/^\s+$/.test(w[i]))el.textContent+=w[i++]}
@@ -2419,23 +2455,27 @@ async function ask(t){
    ans=r.text;
   }else{
    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);
-   const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:h}),signal:ctl.signal}).finally(()=>clearTimeout(to));
+   const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:h,age:document.documentElement.dataset.age||''}),signal:ctl.signal}).finally(()=>clearTimeout(to));
    if(r.status===429)throw{code:'rate_limited'};
    if(!r.ok)throw{code:'server'};
    ans=(await r.json()).text;
   }
   ans=(ans||'').trim()||'Bunu cevaplayamadım, başka türlü sorar mısın?';
-  await typeWords(b,ans);addSay(b,ans);hist.push({role:'assistant',content:ans});
+  await typeWords(b,ans);addSay(b,ans);hist.push({role:'assistant',content:ans});if(window.__chatAfter)window.__chatAfter(ans);
  }catch(err){
-  if(!(err&&err.code==='not_granted')){const a2=kbFind(t)[0]||'Şu an yapay zekâya ulaşamadım. Biraz sonra yeniden sorar mısın? Bu arada yapay zekâ, deepfake, iyi istem yazma, kişisel bilgiler ya da kültürel mirasımız hakkında hemen cevap verebilirim.';await typeWords(b,a2);addSay(b,a2);hist.push({role:'assistant',content:a2});busy=false;send.disabled=false;inp.focus();return}
+  if(!(err&&err.code==='not_granted')){const a2=kbFind(t)[0]||'Şu an yapay zekâya ulaşamadım. Biraz sonra yeniden sorar mısın? Bu arada yapay zekâ, deepfake, iyi istem yazma, kişisel bilgiler ya da kültürel mirasımız hakkında hemen cevap verebilirim.';await typeWords(b,a2);addSay(b,a2);if(window.__chatAfter)window.__chatAfter(a2);hist.push({role:'assistant',content:a2});busy=false;send.disabled=false;if(ageNow()!=='56')inp.focus();return}
   hist.pop();b.remove();
   if(err&&err.code==='not_granted')add('e','Sağduyu bu görünümde kullanılamıyor.');
   else if(err&&err.code==='rate_limited')add('e','Şu an çok fazla soru geldi. Biraz bekleyip yeniden dener misin?');
   else add('e','Bir sorun oldu, cevap alınamadı. Lütfen tekrar dene.');
  }
- busy=false;send.disabled=false;inp.focus();
+ busy=false;send.disabled=false;if(ageNow()!=='56')inp.focus();
 }
 const KB=[
+[['bilmece'],'Hu hu, bilmece zamanı! Benim kocaman gözlerim var, geceleri uyanığım, hu hu diye öterim. Ben kimim? Evet, baykuş!'],
+[['robot ne yapar','robot nedir'],'Robotlar insanların verdiği işleri yapan makinelerdir. Toz alır, oyuncak taşır, bazen konuşur bile! Ama düşünmeyi insanlardan öğrenirler.'],
+[['dinozor cizebilir','dinozor'],'Evet, yapay zekâ dinozor resmi çizebilir! Ama o resim gerçek fotoğraf değildir. Gerçek dinozorları kimse fotoğraflamadı, çok çok eskiden yaşadılar.'],
+[['ebru ne demek'],'Ebru, suyun üstüne boya damlatıp desen yapma sanatıdır. Sonra kâğıdı suya koyunca desen kâğıda geçer. Çok eski ve güzel bir sanatımızdır!'],
 [['merhaba','selam','slm','sa','naber','nbr','ne haber','napiyorsun','naptin','nasilsin','gunaydin','iyi aksamlar','hey'],'Merhaba, iyiyim, teşekkür ederim! Ben baykuş Sağduyu. Yapay zekâ, iyi istem yazmak, sahte görüntüler, internette güvenlik ya da kültürel mirasımız hakkında sorabilirsin.'],
 [['sen kimsin','adin ne','kimsin','sagduyu kim'],'Ben Sağduyu, KültürSense sitesinin baykuş asistanıyım. Yapay zekâyı doğru, güvenli ve kültürümüze uygun kullanmayı öğrenmene yardım ediyorum.'],
 [['yapay zeka nedir','yapay zeka ne','yz nedir','yapay zeka nasil calisir','nasil ogrenir'],'Yapay zekâ, çok sayıda örnekten öğrenerek tahmin yapan bir bilgisayar programıdır. Düşünen bir insan değildir; gördüğü verilerdeki kalıpları kullanır. Bu yüzden ona verilen bilgi yanlışsa cevabı da yanlış olabilir. Dijital macerada “Yapay zekâ nasıl çalışır” oyununu deneyebilirsin.'],
@@ -2547,7 +2587,7 @@ const tip=o.querySelector('.tip'),TALK='Benimle konuşmak ister misin?';tip.text
 let task=null,lastTask=Date.now()-45000,tipN=0;
 const KT=['Mola ver, biraz zıpla! 🤸','Bilmediğin şeyi büyüğüne sor 👨‍👩‍👧','Su içmeyi unutma 💧','Gözlerini dinlendir 👀'];const TIPS=['Yapay zekâ da yanılabilir; bilgiyi her zaman kontrol et.','Kişisel bilgilerini (adres, şifre) kimseyle paylaşma.','Bir resim çok tuhaf görünüyorsa, yapay zekâ yapmış olabilir.','Kültürümüzü öğrenmek için ailene bir hikâye sor.'];
 const nextTask=()=>window.__owlTask?window.__owlTask():null;
-const busy=()=>document.querySelector('dialog[open]')||document.fullscreenElement||document.querySelector('.mfull');
+const busy=()=>document.querySelector('dialog[open]')||document.fullscreenElement||document.querySelector('.mfull')||!document.getElementById('chat').hidden;
 const sayTip=(t,isTask)=>{tip.textContent=t;o.classList.toggle('task',!!isTask);
  const sm=innerWidth<600,w=sm?180:240,cx=x+(sm?42:60);let off=0;if(cx-w/2<8)off=8-(cx-w/2);if(cx+w/2>innerWidth-8)off=innerWidth-8-(cx+w/2);
  tip.style.setProperty('--tx',off+'px');o.classList.toggle('below',y<(sm?150:190))};
@@ -2574,6 +2614,16 @@ setTimeout(fly,2000);
 <script>
 (()=>{const ab=document.getElementById('abody');if(!ab)return;const fix=()=>{const q=[...ab.children].find(c=>c.matches&&c.matches('p.q'));const has=q&&ab.querySelector('.opt');ab.classList.toggle('quiz',!!has);if(has&&!(q.parentElement.classList.contains('qhead'))){const h=document.createElement('div');h.className='qhead';h.innerHTML='<svg aria-hidden="true"><use href="#owl"/></svg>';q.before(h);h.append(q)}else if(!has&&ab.querySelector(':scope>.qhead .opt')===null&&!ab.querySelector('.opt'))ab.classList.remove('quiz')};
  new MutationObserver(()=>{if(ab.querySelector(':scope>.qhead')){ab.classList.toggle('quiz',!!ab.querySelector('.opt'));return}fix()}).observe(ab,{childList:true})})();
+</script>
+<script>
+(()=>{const b=document.getElementById('ylisten'),y=document.getElementById('ydlg');if(!b||!y)return;
+ const T='Merhaba! Ben baykuş Sağduyu. Kaç yaşındasın? Beş ya da altı yaşındaysan ayıcıklı resme bas. Yedi, sekiz ya da dokuz yaşındaysan dinozorlu resme bas. On yaş ve üstüysen oyun kollu resme bas. Annen, baban ya da öğretmenin ise aile resmine bassın.';
+ const sp=t=>{if(window.__say)window.__say(t);else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';speechSynthesis.cancel();speechSynthesis.speak(u)}};
+ if(!('speechSynthesis' in window)){b.hidden=true;return}
+ b.onclick=()=>sp(T);
+ y.querySelectorAll('[data-y]').forEach(o=>o.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&b.dataset.on){const w=o.querySelector('b');w&&sp(w.textContent.replace('-',' ya da '))}}));
+ b.addEventListener('click',()=>{b.dataset.on=1});
+})();
 </script>
 </body>
 </html>
