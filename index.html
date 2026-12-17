@@ -2049,7 +2049,7 @@ async function ask(t){
  try{
   let ans;
   const [kb,ks,kw]=kbFind(t);
-  if(mode==='local'||(kb&&(ks>=4||(ks>=2&&kw<=4)))){ans=kb||kbAnswer(t)}
+  if(mode==='local'||(mode!=='server'&&kb&&(ks>=4||(ks>=2&&kw<=4)))){ans=kb||kbAnswer(t)}
   else if(mode==='claude'){
    const input=h.map((m,i)=>i===0?{role:'user',content:RULES+m.content}:m);
    const r=await sample(input,{cache:false,onText:({text})=>{if(text){b.textContent=text;msgs.scrollTop=msgs.scrollHeight}}});
