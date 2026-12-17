@@ -851,6 +851,56 @@ details.mgel summary h3{display:inline;font-size:16px;color:var(--soft)}details.
 details.mgel[open] summary{margin-bottom:8px}
 .mtile .say{display:block;font-size:14px;opacity:.7;margin-top:2px}
 @media (prefers-reduced-motion:reduce){.mlisten{animation:none}}
+
+/* ===== Tablet ayarları (dokunmatik, 700–1400px) ===== */
+@media (pointer:coarse) and (min-width:700px) and (max-width:1400px),(hover:none) and (min-width:700px) and (max-width:1400px){
+ html{-webkit-text-size-adjust:100%}
+ body{font-size:18px;-webkit-tap-highlight-color:transparent}
+ button,a,[role=button]{touch-action:manipulation}
+ .wrap{padding-left:28px;padding-right:28px}
+ /* 7-9 oyun kartları: daha geniş ve okunur */
+ .play .tiles{grid-template-columns:repeat(2,1fr);gap:20px}
+ .tile{min-height:220px;padding:24px}
+ .tile b{font-size:24px}
+ .tile small{font-size:17px}
+ .tile .tdev,.tile .tdev *{font-size:15px!important;line-height:1.4}
+ .tile .tlock span{font-size:17px}
+ .tile:active{transform:scale(.97)}
+ /* 10-14 macera seviyeleri */
+ .path{grid-template-columns:repeat(2,1fr);gap:16px}
+ .lv{padding:20px;gap:6px}
+ .lv b{font-size:22px}
+ .lv .n{font-size:16px}
+ .gel{font-size:16px;line-height:1.45}
+ .gel span{font-size:14px}
+ .lv:active:not(:disabled){transform:scale(.97)}
+ /* Minikler: büyük resimli kutular */
+ .mmenu{grid-template-columns:repeat(3,1fr);gap:18px}
+ .mtile{min-height:190px;font-size:26px}
+ .mtile .e{font-size:64px}
+ .mlisten{font-size:26px;padding:18px 28px}
+ .mpic small{font-size:20px}
+ .mq{font-size:30px}
+ .mfb{font-size:24px}
+ /* Sevdiğin şeyler: büyük ve boşluksuz */
+ .fav{padding:20px 24px}
+ .fav .fl{gap:14px}
+ .fav button{width:124px;padding:14px 6px;font-size:17px}
+ .fav .fs{min-height:0}
+ /* Yaş seçimi kutuları */
+ #ydlg [data-y]{min-height:150px}
+ #ydlg [data-y] b,#ydlg [data-y] strong{font-size:22px}
+ /* Sağduyu'ya sor düğmesi içeriği kapatmasın */
+ #fab{transform:scale(.92);transform-origin:right bottom}
+ main,section{scroll-margin-top:12px}
+ body{padding-bottom:84px}
+}
+@media (pointer:coarse) and (min-width:1000px) and (max-width:1400px) and (orientation:landscape),(hover:none) and (min-width:1000px) and (max-width:1400px) and (orientation:landscape){
+ .play .tiles{grid-template-columns:repeat(3,1fr)}
+ .mmenu{grid-template-columns:repeat(3,1fr);gap:14px}
+ .mtile{min-height:160px;font-size:22px}
+ .mtile .e{font-size:54px}
+}
 </style>
 </head>
 <body>
