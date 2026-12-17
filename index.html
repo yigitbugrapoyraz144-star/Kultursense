@@ -993,7 +993,7 @@ details.mgel[open] summary{margin-bottom:8px}
     <div class="intro">
       <svg aria-hidden="true"><use href="#owl"/></svg>
       <h2>Minikler köşesi</h2>
-      <p>Dinle, bak, dokun! 🎧👀👆</p>
+      <p>Dinle, bak, tıkla! 🎧👀👆</p>
       <button class="mlisten" id="mlisten" type="button">🔊 Sağduyu’yu dinle</button>
       <details class="mgel">
         <summary><h3>Aileler için: Bu oyunlar neyi geliştirir?</h3></summary>
@@ -1514,7 +1514,7 @@ const MG=[
  {e:'🎈',t:'Say ve patlat',c:'#e6dcff',run:gSay}];
 let MS=null;
 let mpass=load('kultursense-mpass',[]);
-function mMenu(){stopSpeak();fsOut();mg.classList.remove('mfull');MS=null;if(window.__mmOn)say('Hangi oyunu oynayalım? Bir resme dokun!');window.__mmOn=1;mg.innerHTML=`<p class="mq">Hangi oyun? 👇</p><div class="mmenu">${MG.map((g,i)=>{const lk=i>0&&!mpass.includes(i-1);return `<button class="mtile${lk?' locked':''}" type="button" data-i="${i}" ${lk?'aria-disabled="true"':''} style="--c:${g.c}"><span class="e" aria-hidden="true">${lk?'🔒':g.e}</span>${g.t}${mpass.includes(i)?'<small class="mok">⭐ Geçildi</small>':''}</button>`}).join('')}</div>`}
+function mMenu(){stopSpeak();fsOut();mg.classList.remove('mfull');MS=null;if(window.__mmOn)say('Hangi oyunu oynayalım? Bir resme tıkla!');window.__mmOn=1;mg.innerHTML=`<p class="mq">Hangi oyun? 👇</p><div class="mmenu">${MG.map((g,i)=>{const lk=i>0&&!mpass.includes(i-1);return `<button class="mtile${lk?' locked':''}" type="button" data-i="${i}" ${lk?'aria-disabled="true"':''} style="--c:${g.c}"><span class="e" aria-hidden="true">${lk?'🔒':g.e}</span>${g.t}${mpass.includes(i)?'<small class="mok">⭐ Geçildi</small>':''}</button>`}).join('')}</div>`}
 mg.addEventListener('click',e=>{const b=e.target.closest('.mtile');if(!b)return;if(b.classList.contains('locked')){say('Bu kapı kilitli! Önce öbür oyunu bitir.');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}mPlay(+b.dataset.i)});
 function mPlay(i){stopSpeak();mg.classList.add('mfull');fsGo(mg);MS={i,lock:0};
  mg.innerHTML=`<div class="mtop"><button type="button" id="mback" aria-label="Oyunlardan çık">⬅</button><div class="mdots" id="mdots"></div><button type="button" id="msay" aria-label="Bir daha dinle" ${canSpeak()?'':'hidden'}>🔊</button></div><p class="mq" id="mq"></p><div id="marea"></div><p class="mfb" id="mfb"></p>`;
@@ -1535,7 +1535,7 @@ const MAKINE=[['🤖','robot'],['💻','bilgisayar'],['📱','telefon'],['🚗',
 function gMak(){const R=5,tg=shuffle([0,0,0,1,1]),cs=shuffle(CANLI),ms=shuffle(MAKINE);let r=0;
  const round=()=>{if(r>=R)return mWin('Robot da telefon da makine. Yapay zekâ canlı değil!');mDots(R,r);
   const fm=!tg[r],ans=fm?ms[r]:cs[r],opts=shuffle([ans,...shuffle(fm?cs:ms).slice(0,2)]);
-  mAsk(fm?'Hangisi makine? 🤖':'Hangisi canlı? 🌱',(fm?'Hangisi makine?':'Hangisi canlı?')+' Dokun bakalım!');
+  mAsk(fm?'Hangisi makine? 🤖':'Hangisi canlı? 🌱',(fm?'Hangisi makine?':'Hangisi canlı?')+' Tıkla bakalım!');
   MS.c=ans[1];mPics(opts,0,(k,b)=>{const o=opts[k];if(o===ans)mOk(b,fm?`${cap(o[1])} bir makine. Bip bip!`:`${cap(o[1])} canlı. Yer, içer, büyür!`,()=>{r++;round()});
    else mNo(b,`Hımm, bu ${o[1]}. ${fm?'O canlı!':'O makine!'} Tekrar dene.`)})};round()}
 
@@ -1554,7 +1554,7 @@ function gNe(){const R=5,qs=shuffle(NE).slice(0,R);let r=0;
  const round=()=>{if(r>=R)return mWin('Doğruyu seçtin! Takılınca büyüğüne sor.');mDots(R,r);
   const q=qs[r],opts=shuffle([q[1],q[2]]);
   mAsk(q[0],`${q[0]} Ne yapmalısın? ${opts[0][1]} mı, ${opts[1][1]} mı?`);
-  MS.c=q[1][1];MS.fb=q[3];mPics(opts,1,(k,b)=>{if(opts[k]===q[1])mOk(b,q[3],()=>{r++;round()});else mNo(b,'Olmaz o! Öbürüne dokun.')})};round()}
+  MS.c=q[1][1];MS.fb=q[3];mPics(opts,1,(k,b)=>{if(opts[k]===q[1])mOk(b,q[3],()=>{r++;round()});else mNo(b,'Olmaz o! Öbürüne tıkla.')})};round()}
 
 const RT=[['🌷','laleye'],['🧿','nazar boncuğuna'],['🍎','elmaya'],['🫖','çaydanlığa'],['⭐','yıldıza']];
 function gRob(){const R=4,N=4,ts=shuffle(RT);let r=0;
@@ -1569,7 +1569,7 @@ function gRob(){const R=4,N=4,ts=shuffle(RT);let r=0;
   const t=ts[r],cmd=[];
   const draw=()=>{$('mgrd').innerHTML=[...Array(N*N).keys()].map(c=>`<div>${c===id(...me)?'🤖':c===id(...goal)?t[0]:rocks.has(c)?'🪨':''}</div>`).join('');$('mcmd').textContent=cmd.join(' ')};
   $('marea').innerHTML=`<div class="mgrid" id="mgrd"></div><div class="marrows"><button class="u" type="button" data-d="0,-1" aria-label="Yukarı">⬆</button><button class="l" type="button" data-d="-1,0" aria-label="Sola">⬅</button><button class="d" type="button" data-d="0,1" aria-label="Aşağı">⬇</button><button class="r" type="button" data-d="1,0" aria-label="Sağa">➡</button></div><div class="mcmd" id="mcmd"></div>`;
-  mAsk(`Robotu ${t[1]} götür ${t[0]}`,`Robotu ${t[1]} götür. Oklara dokun! Taşa dikkat.`);draw();
+  mAsk(`Robotu ${t[1]} götür ${t[0]}`,`Robotu ${t[1]} götür. Oklara tıkla! Taşa dikkat.`);draw();
   $('marea').querySelectorAll('.marrows button').forEach(b=>b.onclick=()=>{if(MS.lock)return;const[dx,dy]=b.dataset.d.split(',').map(Number),nx=me[0]+dx,ny=me[1]+dy;
    if(nx<0||ny<0||nx>=N||ny>=N)return mNo($('mgrd'),'Dur! Oradan çıkamaz.');
    if(rocks.has(id(nx,ny)))return mNo($('mgrd'),'Ay, taş var! Başka yoldan.');
@@ -1581,7 +1581,7 @@ function gEs(){const PR=[3,4],pool=shuffle(KUL);let r=0,used=0;
  const round=()=>{if(r>=PR.length)return mWin('Bunlar bizim kültürümüz. Hepsini tanıdın!');mDots(PR.length,r);
   const its=pool.slice(used,used+PR[r]);used+=PR[r];const deck=shuffle([...its,...its]);let up=[],got=0;
   $('marea').innerHTML=`<div class="mmem" style="--n:${PR[r]===3?3:4}">${deck.map((d,k)=>`<button class="mcard" type="button" data-k="${k}" aria-label="Kart ${k+1}">🦉</button>`).join('')}</div>`;
-  mAsk('Eşini bul 🃏','Kartlara dokun. Aynı iki resmi bul!');
+  mAsk('Eşini bul 🃏','Kartlara tıkla. Aynı iki resmi bul!');
   const cs=[...$('marea').querySelectorAll('.mcard')];
   cs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(MS.lock||up.includes(k)||b.classList.contains('got'))return;
    b.classList.add('up');b.textContent=deck[k][0];b.setAttribute('aria-label',deck[k][1]);up.push(k);say(deck[k][1]);
@@ -1600,7 +1600,7 @@ function gSay(){const R=5;let r=0;
    if(n===tn){b.classList.add('pop');mOk(null,`${cap(NUM[n-1])} tane ${it[1]} vardı.`,()=>{r++;round()})}
    else mNo(b,`Sayalım: ${NUM.slice(0,n).join(', ')}. ${cap(NUM[n-1])} tane! Bir daha say.`)})};round()}
 mstkDraw();mMenu();
-{const L=$('mlisten');if(L)L.onclick=()=>say('Merhaba minik! Ben Sağduyu. Aşağıdaki oyunlardan birine dokun. Ben sana ne yapacağını söylerim. Hadi oynayalım!')}
+{const L=$('mlisten');if(L)L.onclick=()=>say('Merhaba minik! Ben Sağduyu. Aşağıdaki oyunlardan birine tıkla. Ben sana ne yapacağını söylerim. Hadi oynayalım!')}
 
 
 /* ---------- teacher panel ---------- */
@@ -1735,7 +1735,7 @@ abody.addEventListener('click',e=>{
 });
 function runCatch(cb){
  aRun=null;const goal=15;let got=0,miss=0,over=false;
- $('as').textContent='Elmas ve yıldızları yakala, bombalara dokunma';
+ $('as').textContent='Elmas ve yıldızları yakala, bombalardan kaç';
  abody.innerHTML=`<div class="chud"><span>Toplanan: <b id="cgot">0</b> / ${goal}</span><span class="lvbar"><i id="cbar" style="transform:scaleX(0)"></i></span><span>Hata: <b id="cmiss">0</b></span></div><div class="catch" id="carea" aria-label="Oyun alanı"></div><div class="legend"><span>💎 doğru veri</span><span>🌟 kaynaklı bilgi +2</span><span>💣 virüs</span></div>`;
  const area=$('carea');
  const upd=()=>{$('cgot').textContent=got;$('cmiss').textContent=miss;$('cbar').style.transform=`scaleX(${Math.min(1,got/goal)})`};
@@ -1750,7 +1750,7 @@ function runCatch(cb){
 }
 function runMem(cb){
  aRun=null;const terms=shuffle(TERMS).slice(0,6),deck=shuffle([...terms,...terms]);let open=[],found=0,moves=0,lock=false;
- $('as').textContent='Kartlara dokun, aynı iki kavramı bul';
+ $('as').textContent='Kartlara tıkla, aynı iki kavramı bul';
  abody.innerHTML=`<p class="chud"><span>Bulunan çift: <b id="mfound">0</b> / 6</span><span>Hamle: <b id="mmoves">0</b></span></p><div class="mem" id="mem">${deck.map((t,i)=>`<button type="button" class="q" data-i="${i}" aria-label="Kapalı kart"></button>`).join('')}</div>`;
  $('mem').onclick=e=>{const b=e.target.closest('button');if(!b||lock||!b.classList.contains('q'))return;
   b.classList.remove('q');b.classList.add('up');b.textContent=deck[b.dataset.i];b.setAttribute('aria-label',deck[b.dataset.i]);open.push(b);
@@ -1897,7 +1897,7 @@ window.__owlTask=()=>{const v=document.documentElement.dataset.age;
    if(i>=0)return{t:'Sıradaki görevin: Oyun '+(i+1)+' – “'+LV[i].t+'”. Hadi başlayalım!',go:()=>{const b=document.querySelector('.lv[data-i="'+i+'"]');b?b.click():startLevel(i)}};
    if(!adv.cert)return{t:'Tüm oyunları bitirdin! Şimdi Büyük Final görevi seni bekliyor.',go:()=>{const b=document.querySelector('.lv[data-i="f"]');b&&b.click()}}}
   if(v==='79'){const k=ORD79.find(k=>!TPASS[k]());if(k){const n=TILES.find(x=>x[0]===k)[2];return{t:'Görev: “'+n+'” oyununda '+TNEED[k]+'.',go:()=>GO[k]()}}}
-  if(v==='56'){const i=MG.findIndex((g,i)=>!mpass.includes(i));if(i>=0)return{t:'Hadi “'+MG[i].t+'” oynayalım! '+MG[i].e,go:()=>mPlay(i),v:'Hadi '+MG[i].t+' oynayalım! Bana dokun.'}}
+  if(v==='56'){const i=MG.findIndex((g,i)=>!mpass.includes(i));if(i>=0)return{t:'Hadi “'+MG[i].t+'” oynayalım! '+MG[i].e,go:()=>mPlay(i),v:'Hadi '+MG[i].t+' oynayalım! Bana tıkla.'}}
   if(v&&typeof dTask==='function'){const d=dTask();const dt=typeof d==='string'?d:(d&&(d.t||d[0]))||'';if(dt)return{t:'Günün görevi: '+dt,go:null}}}catch(e){console.warn('owltask',e)}
  return null};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.lock){e.preventDefault();toast('Bu oyun kilitli. Önce “'+TILES.find(x=>x[0]===b.dataset.lock)[2]+'” oyununda '+TNEED[b.dataset.lock]+'.');return}const f=GO[b.dataset.go];if(f){e.preventDefault();f()}});
@@ -1960,7 +1960,7 @@ const FAKE=[
   h:[[318,190,26,'Çatalın yedi dişi var'],[88,190,30,'Bardak düz ama içindeki meyve suyu eğik duruyor'],[150,140,26,'Kavanozdaki yazı bozuk: “R3ÇL”']]}];
 function openFake(){fsGo();wide(1);let si=0;aOpen('Sahte görüntü avı','');
  const scene=()=>{const s=FAKE[si],found=[];let miss=0;$('as').textContent=`Resim ${si+1} / ${FAKE.length} · ${s.t}`;anext.hidden=true;aalt.hidden=true;
-  abody.innerHTML=`<p class="q">Bu resmi yapay zekâ yaptı. İçinde 3 hata var. Hatalara dokun.</p><div class="fkw"><svg class="fk" viewBox="0 0 400 300" role="img" aria-label="${s.t}">${s.svg}<g id="fkm"></g></svg></div><p class="fkc" id="fkc">0 / 3 bulundu</p><ul class="fkl" id="fkl"></ul>`;vsay('Bu resmi yapay zekâ yaptı. İçinde üç hata var. Hatalara dokun.');
+  abody.innerHTML=`<p class="q">Bu resmi yapay zekâ yaptı. İçinde 3 hata var. Hatalara tıkla.</p><div class="fkw"><svg class="fk" viewBox="0 0 400 300" role="img" aria-label="${s.t}">${s.svg}<g id="fkm"></g></svg></div><p class="fkc" id="fkc">0 / 3 bulundu</p><ul class="fkl" id="fkl"></ul>`;vsay('Bu resmi yapay zekâ yaptı. İçinde üç hata var. Hatalara tıkla.');
   const svg=abody.querySelector('.fk');svg.addEventListener('click',e=>{if(found.length>=3)return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
    const k=s.h.findIndex((h,j)=>!found.includes(j)&&Math.hypot(q.x-h[0],q.y-h[1])<=h[2]);
    if(k<0){miss++;$('fkm').insertAdjacentHTML('beforeend',`<text x="${q.x}" y="${q.y+6}" text-anchor="middle" font-size="18" fill="#c62f45" class="fkx">✗</text>`);if(miss===3){const j=s.h.findIndex((h,j)=>!found.includes(j));$('fkm').insertAdjacentHTML('beforeend',`<circle cx="${s.h[j][0]}" cy="${s.h[j][1]}" r="${s.h[j][2]}" fill="#ffcd3c55" class="fkhint"/>`);$('fkc').textContent='İpucu: sarı parlayan yere bak'}return}
@@ -1975,8 +1975,8 @@ const TRO=[[26.04,40.74],[26.36,41.25],[26.6,41.6],[26.4,41.82],[27,42.03],[28,4
 const CITY=[['İstanbul',28.97,41.01,'🕌','Tarihi alanları 1985’te UNESCO Dünya Mirası listesine girdi. Sultanahmet Camii’nin içi binlerce İznik çinisiyle süslüdür.','Sultanahmet Camii’nin içi neyle süslüdür?','İznik çinileri','Ebru kâğıtları','Hasır örgüler'],['Edirne',26.56,41.68,'🤼','Kırkpınar Yağlı Güreşleri yüzyıllardır yapılır. Mimar Sinan’ın ustalık eseri Selimiye Camii de buradadır.','Edirne’de yapılan ünlü güreşin adı nedir?','Kırkpınar','Sumo','Halat çekme'],['Bursa',29.06,40.19,'🎭','Karagöz ile Hacivat’ın şehri olarak bilinir. Bursa ve Cumalıkızık 2014’te UNESCO listesine girdi.','Bursa hangi gölge oyunuyla bilinir?','Karagöz ile Hacivat','Kukla tiyatrosu','Pandomim'],['İznik',29.72,40.43,'🏺','Mercan kırmızısıyla ünlü İznik çinileri yüzyıllardır burada yapılır.','İznik hangi sanatla ünlüdür?','Çini','Ebru','Kilim'],['Kütahya',29.98,39.42,'🎨','Kütahya da çini ve seramikle ünlüdür. Ustalar bugün de atölyelerde çini yapar.','Kütahya hangi sanatla ünlüdür?','Çini ve seramik','Bakırcılık','Gümüş işçiliği'],['Efes',27.34,37.94,'🏛️','İzmir’in Selçuk ilçesindeki antik kent Efes, 2015’te UNESCO Dünya Mirası listesine girdi.','Efes nedir?','Antik bir kent','Bir dağ','Bir göl'],['Pamukkale',29.12,37.92,'⛲','Denizli’deki beyaz travertenleriyle ünlü Pamukkale ve Hierapolis, 1988’de UNESCO listesine girdi.','Pamukkale’nin beyaz basamaklarına ne denir?','Traverten','Peri bacası','Kumul'],['Konya',32.49,37.87,'🌀','Mevlânâ Müzesi buradadır. Mevlevi Sema Töreni UNESCO listesindedir.','Konya’da hangi ünlü müze vardır?','Mevlânâ Müzesi','Deniz Müzesi','Uzay Müzesi'],['Akşehir',31.42,38.36,'🫏','Nasreddin Hoca’nın yaşadığı kabul edilen şehir. Her yıl onun adına şenlik yapılır.','Akşehir kimin şehri olarak bilinir?','Nasreddin Hoca','Dede Korkut','Keloğlan'],['Kapadokya',34.83,38.64,'🎈','Peri bacaları yanardağ küllerinin aşınmasıyla oluştu. Göreme 1985’te UNESCO listesine girdi.','Peri bacaları nasıl oluştu?','Yanardağ küllerinin aşınmasıyla','İnsanlar yaptı','Denizden çıktı'],['Hattuşa',34.61,40.02,'🦁','Çorum’daki Hattuşa, Hititlerin başkentiydi ve 1986’da UNESCO listesine girdi. Aslanlı Kapı çok ünlüdür.','Hattuşa hangi uygarlığın başkentiydi?','Hititler','Romalılar','Osmanlılar'],['Trabzon',39.66,40.69,'⛰️','Sümela Manastırı sarp bir kayalığın yamacına kurulmuştur. Horon, Karadeniz’in ünlü halk oyunudur.','Karadeniz’in ünlü halk oyunu hangisidir?','Horon','Zeybek','Kaşık oyunu'],['Göbeklitepe',38.92,37.22,'🗿','Şanlıurfa’daki Göbeklitepe, yaklaşık 11 bin yıldan eski bir tapınak alanıdır. 2018’de UNESCO listesine girdi.','Göbeklitepe yaklaşık kaç yıllıktır?','11 bin yıldan eski','100 yıllık','500 yıllık'],['Gaziantep',37.38,37.07,'🥮','Antep baklavası ve bakırcılık ünlüdür. Zeugma Mozaik Müzesi’ndeki mozaikler çok bilinir.','Zeugma Müzesi neyle ünlüdür?','Mozaiklerle','Çinilerle','Halılarla'],['Mardin',40.74,37.31,'🏘️','Sarı taştan yapılmış evleri ve dar sokaklarıyla ünlüdür. Taş işçiliği çok eskidir.','Mardin evleri neyden yapılmıştır?','Taştan','Ahşaptan','Camdan'],['Van',43.38,38.5,'🐈','Gözleri farklı renkte olabilen Van kedisi ve Van Gölü’ndeki Akdamar Adası ünlüdür.','Van kedisinin gözleri nasıl olabilir?','İki farklı renkte','Hep mor','Üç tane']];
 function openMap(){fsGo();wide(1);aOpen('Kültür haritası',`${EXTRA.visited.length} / ${CITY.length} şehir keşfedildi`);anext.hidden=true;
  const poly=TRO.map(([a,b])=>PX(a).toFixed(1)+','+PY(b).toFixed(1)).join(' ');
- abody.innerHTML=`<p class="q">Bir şehre dokun, kültürel mirasını keşfet. Soruyu bilirsen damga kazanırsın.</p><div class="mapw"><svg class="map" viewBox="-10 -10 820 372" role="img" aria-label="Türkiye kültür haritası"><polygon points="${poly}" fill="#dff5e6" stroke="#2fa86b" stroke-width="3" stroke-linejoin="round"/><ellipse cx="${PX(28.2)}" cy="${PY(40.72)}" rx="45" ry="13" fill="#bfe3ff"/><ellipse cx="${PX(42.9)}" cy="${PY(38.65)}" rx="20" ry="12" fill="#bfe3ff"/><ellipse cx="${PX(33.4)}" cy="${PY(38.8)}" rx="9" ry="12" fill="#eef7ff"/>${CITY.map((c,i)=>{const v=EXTRA.visited.includes(i);return `<g class="pin${v?' v':''}" data-c="${i}" tabindex="0" role="button" aria-label="${c[0]}${v?', keşfedildi':''}"><circle cx="${PX(c[1])}" cy="${PY(c[2])}" r="17" fill="${v?'#ffcd3c':'#fff'}" stroke="${v?'#b98700':'#5b23b8'}" stroke-width="3"/><text x="${PX(c[1])}" y="${PY(c[2])+6}" text-anchor="middle" font-size="17">${c[3]}</text><text class="pl" x="${PX(c[1])}" y="${PY(c[2])+(i===0?-22:32)}" text-anchor="middle">${c[0]}</text></g>`}).join('')}</svg></div><div class="mcard2" id="mcard2"><p>Haritadan bir şehir seç.</p></div>`;
- vsay('Bir şehre dokun, kültürel mirasını keşfet.');
+ abody.innerHTML=`<p class="q">Bir şehre tıkla, kültürel mirasını keşfet. Soruyu bilirsen damga kazanırsın.</p><div class="mapw"><svg class="map" viewBox="-10 -10 820 372" role="img" aria-label="Türkiye kültür haritası"><polygon points="${poly}" fill="#dff5e6" stroke="#2fa86b" stroke-width="3" stroke-linejoin="round"/><ellipse cx="${PX(28.2)}" cy="${PY(40.72)}" rx="45" ry="13" fill="#bfe3ff"/><ellipse cx="${PX(42.9)}" cy="${PY(38.65)}" rx="20" ry="12" fill="#bfe3ff"/><ellipse cx="${PX(33.4)}" cy="${PY(38.8)}" rx="9" ry="12" fill="#eef7ff"/>${CITY.map((c,i)=>{const v=EXTRA.visited.includes(i);return `<g class="pin${v?' v':''}" data-c="${i}" tabindex="0" role="button" aria-label="${c[0]}${v?', keşfedildi':''}"><circle cx="${PX(c[1])}" cy="${PY(c[2])}" r="17" fill="${v?'#ffcd3c':'#fff'}" stroke="${v?'#b98700':'#5b23b8'}" stroke-width="3"/><text x="${PX(c[1])}" y="${PY(c[2])+6}" text-anchor="middle" font-size="17">${c[3]}</text><text class="pl" x="${PX(c[1])}" y="${PY(c[2])+(i===0?-22:32)}" text-anchor="middle">${c[0]}</text></g>`}).join('')}</svg></div><div class="mcard2" id="mcard2"><p>Haritadan bir şehir seç.</p></div>`;
+ vsay('Bir şehre tıkla, kültürel mirasını keşfet.');
  const pick=i=>{const c=CITY[i],v=EXTRA.visited.includes(i),opts=shuffle([[c[6],1],[c[7],0],[c[8],0]]);
   $('mcard2').innerHTML=`<h4><span aria-hidden="true">${c[3]}</span> ${c[0]}</h4><p>${c[4]}</p>${v?'<p class="stamp">Damga kazanıldı</p>':`<p class="mq2">${c[5]}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${esc(o[0])}</button>`).join('')}</div>`}`;vsay(c[0]+'. '+c[4]+(v?'':' '+c[5]));
   $('mcard2').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const r=!!opts[+b.dataset.k][1];logA({k:'oyun',g:'Kültür haritası',q:c[5],ok:r,c:c[6],fb:c[4]});
@@ -2247,23 +2247,23 @@ function g3Rounds(items,o){aRun={items,i:0,res:[]};const step=()=>{if(!G3)return
 const optFb=(it,x)=>(typeof x[2]==='string'&&x[2])||it.fb||'';
 const sayIt=(it,opts)=>it.q+' '+opts.map(x=>x[0]).join(', ');
 const xs=n=>n===2?[-1.7,1.7]:n===3?[-3.1,0,3.1]:[-4,-1.35,1.35,4];
-/* dokunmalı oyunlar: balon, kapı, kale, taş, fener, döner kart */
+/* tıklamalı oyunlar: balon, kapı, kale, taş, fener, döner kart */
 const TAP={
- balloons:{cam:[0,2.6,8.2],look:[0,2,0],intro:'Doğru cevabın balonuna dokun',build(opts,G){const cols=[0xff7a8a,0x6ab8ff,0xffb84d,0x8be07a];return opts.map((x,k)=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.SphereGeometry(.75,24,16),new THREE.MeshLambertMaterial({color:cols[k%4]}));b.scale.y=1.15;b.position.y=3.3;const s=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,1.1),MAT(0x555555));s.position.y=2.15;const l=label(x[0],2.6,1.25);l.position.y=1.15;g.add(b,s,l);g.position.x=xs(opts.length)[k]*(opts.length>2?.86:1);const ph=k*1.7,t0=G.t+k*.12;g.position.y=-6;G.upd.push(()=>{const e=Math.max(0,Math.min(1,(G.t-t0)/.9)),r=(1-e)**3*-6;if(!g.userData.go){g.position.y=r+Math.sin(G.t*1.6+ph)*.12;b.rotation.z=Math.sin(G.t*1.3+ph)*.08}});Object.assign(g.userData,{b,s,l,col:cols[k%4]});return g})},
+ balloons:{cam:[0,2.6,8.2],look:[0,2,0],intro:'Doğru cevabın balonuna tıkla',build(opts,G){const cols=[0xff7a8a,0x6ab8ff,0xffb84d,0x8be07a];return opts.map((x,k)=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.SphereGeometry(.75,24,16),new THREE.MeshLambertMaterial({color:cols[k%4]}));b.scale.y=1.15;b.position.y=3.3;const s=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,1.1),MAT(0x555555));s.position.y=2.15;const l=label(x[0],2.6,1.25);l.position.y=1.15;g.add(b,s,l);g.position.x=xs(opts.length)[k]*(opts.length>2?.86:1);const ph=k*1.7,t0=G.t+k*.12;g.position.y=-6;G.upd.push(()=>{const e=Math.max(0,Math.min(1,(G.t-t0)/.9)),r=(1-e)**3*-6;if(!g.userData.go){g.position.y=r+Math.sin(G.t*1.6+ph)*.12;b.rotation.z=Math.sin(G.t*1.3+ph)*.08}});Object.assign(g.userData,{b,s,l,col:cols[k%4]});return g})},
   anim(g,right,done){g.userData.go=1;const U=g.userData,b=U.b;tw(.16,q=>{const z=1+q*.3;b.scale.set(z,1.15*z,z)},()=>{const p=b.getWorldPosition(new THREE.Vector3());b.visible=false;popSnd(right);burst(p,[U.col,U.col,0xffffff]);if(right){burst(p,OK);burst(p,[0xffd23f,0xff7ab8,0x7ad0ff])}const pf=popTxt(right?'PAT!':'PÖF!',right?'#2f9e5b':'#d62f4b');pf.position.copy(p);G3.S.add(pf);tw(.6,q=>{pf.position.y=p.y+q*.8;pf.scale.setScalar(1.6+q*.6);pf.material.opacity=1-q*q},()=>G3&&G3.S.remove(pf));U.l.material.color&&U.l.material.color.set(right?0xc8f7d6:0xffd0d7);tw(.5,q=>{U.s.position.y=2.15-q*1.6;U.s.rotation.z=q*.8},()=>{U.s.visible=false;setTimeout(done,250)})})}},
  doors:{env:'room',cam:[0,2.2,8],look:[0,1.9,0],intro:'Doğru kapıyı aç',build(opts,G){if(!G.wall){const w=new THREE.Mesh(new THREE.PlaneGeometry(30,10),MAT(0x6b4fb0));w.position.set(0,4,-.15);const f=new THREE.Mesh(new THREE.PlaneGeometry(30,20),MAT(0x3a2a6a));f.rotation.x=-Math.PI/2;G.S.add(w,f);G.wall=1}
   return opts.map((x,k)=>{const g=new THREE.Group();const n=opts.length,X=xs(n)[k]*(n>2?.9:1);const lt=new THREE.Mesh(new THREE.PlaneGeometry(2.1,3.3),new THREE.MeshBasicMaterial({color:0x140c28}));lt.position.set(0,1.65,-.1);const piv=new THREE.Group();piv.position.set(-1.05,0,0);const d=new THREE.Mesh(new THREE.BoxGeometry(2.1,3.3,.12),MAT(0xc98a4b));d.position.set(1.05,1.65,0);const kn=new THREE.Mesh(new THREE.SphereGeometry(.09),MAT(0xffcd3c));kn.position.set(1.8,1.6,.1);piv.add(d,kn);const l=label(x[0],2.5,1.2);l.position.set(0,3.95,.05);g.add(lt,piv,l);g.position.x=X;g.userData.p=piv;g.userData.lt=lt;return g})},
   anim(g,right,done){g.userData.lt.material.color.set(right?0xfff1a8:0x3a0c18);tw(.7,q=>{g.userData.p.rotation.y=-q*1.7},()=>{if(right)burst(g.position.clone().setY(1.6).setZ(.5),OK);done()})}},
- goals:{cam:[0,3,9.5],look:[0,1.4,-1],intro:'Topu doğru kaleye at: kaleye dokun',build(opts,G){if(!G.ball){const b=new THREE.Mesh(new THREE.SphereGeometry(.35,20,14),MAT(0xffffff));b.position.set(0,.35,4.5);G.S.add(b);G.ball=b}
+ goals:{cam:[0,3,9.5],look:[0,1.4,-1],intro:'Topu doğru kaleye at: kaleye tıkla',build(opts,G){if(!G.ball){const b=new THREE.Mesh(new THREE.SphereGeometry(.35,20,14),MAT(0xffffff));b.position.set(0,.35,4.5);G.S.add(b);G.ball=b}
   return opts.map((x,k)=>{const g=new THREE.Group();const m=MAT(0xffffff),p=(px,py,h,r)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,h),m);c.position.set(px,py,0);if(r)c.rotation.z=Math.PI/2;g.add(c)};p(-1.2,.8,1.6);p(1.2,.8,1.6);p(0,1.6,2.48,1);const net=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.6),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.25}));net.position.set(0,.8,-.3);g.add(net);const l=label(x[0],2.7,1.2);l.position.y=2.55;g.add(l);g.position.set(xs(opts.length)[k]*(opts.length>2?.95:1),0,-2);g.userData.net=net;return g})},
   anim(g,right,done){const b=G3.ball,s=b.position.clone(),e=g.position.clone().setY(.8);tw(.75,q=>{b.position.lerpVectors(s,e,q);b.position.y=s.y+(e.y-s.y)*q+Math.sin(q*Math.PI)*2;b.rotation.x-=.3},()=>{if(right){g.userData.net.material.color.set(0x5fd393);burst(e,OK)}else{g.userData.net.material.color.set(0xff8a9a)}tw(.4,q=>{if(!right)b.position.z=e.z+q*2},()=>{b.position.copy(s);done()})})}},
- stones:{env:'water',cam:[0,3.4,8],look:[0,1,-.5],intro:'Doğru taşa dokun, kahramanın zıplasın',build(opts,G){if(!G.hero){const sh=new THREE.Mesh(new THREE.BoxGeometry(14,.6,3),MAT(0xe3c48d));sh.position.set(0,.1,5);G.S.add(sh);const h=heroSprite();h.position.set(0,1.15,4.6);G.S.add(h);G.hero=h}
+ stones:{env:'water',cam:[0,3.4,8],look:[0,1,-.5],intro:'Doğru taşa tıkla, kahramanın zıplasın',build(opts,G){if(!G.hero){const sh=new THREE.Mesh(new THREE.BoxGeometry(14,.6,3),MAT(0xe3c48d));sh.position.set(0,.1,5);G.S.add(sh);const h=heroSprite();h.position.set(0,1.15,4.6);G.S.add(h);G.hero=h}
   return opts.map((x,k)=>{const g=new THREE.Group();const st=new THREE.Mesh(new THREE.CylinderGeometry(1,1.15,.5,20),MAT(0x9aa0a8));st.position.y=.15;const l=label(x[0],2.7,1.25);l.position.set(0,1.6,0);g.add(st,l);g.position.set(xs(opts.length)[k]*(opts.length>2?.95:1),0,-1);const ph=k;G.upd.push(()=>{if(!g.userData.sink)st.position.y=.15+Math.sin(G.t*2+ph)*.05});g.userData.st=st;return g})},
   anim(g,right,done){const h=G3.hero,s=h.position.clone(),e=g.position.clone().setY(1.05);tw(.7,q=>{h.position.lerpVectors(s,e,q);h.position.y=s.y+(e.y-s.y)*q+Math.sin(q*Math.PI)*2.2},()=>{if(right){burst(e,OK);tw(.5,()=>{},()=>{h.position.copy(s);done()})}else{g.userData.sink=1;tw(.6,q=>{g.userData.st.position.y=.15-q*.9;h.position.y=e.y-q*1.2},()=>{h.position.copy(s);g.userData.st.position.y=.15;g.userData.sink=0;done()})}})}},
- lanterns:{env:'night',cam:[0,2.4,8.5],look:[0,1.9,0],intro:'Doğru feneri yak: ona dokun',build(opts,G){if(!G.row){G.row=[];for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.18),new THREE.MeshBasicMaterial({color:0x3a3560}));m.position.set(-5.4+i*1.2,4.6,-3);G.S.add(m);G.row.push(m)}G.lit=0}
+ lanterns:{env:'night',cam:[0,2.4,8.5],look:[0,1.9,0],intro:'Doğru feneri yak: ona tıkla',build(opts,G){if(!G.row){G.row=[];for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.18),new THREE.MeshBasicMaterial({color:0x3a3560}));m.position.set(-5.4+i*1.2,4.6,-3);G.S.add(m);G.row.push(m)}G.lit=0}
   return opts.map((x,k)=>{const g=new THREE.Group();const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,2.2),MAT(0x6a5a8a));pole.position.y=1.1;const bulb=new THREE.Mesh(new THREE.SphereGeometry(.42,20,14),new THREE.MeshLambertMaterial({color:0x8a86b0,emissive:0x000000}));bulb.position.y=2.6;const cap=new THREE.Mesh(new THREE.ConeGeometry(.5,.35,8),MAT(0x6a5a8a));cap.position.y=3.15;const l=label(x[0],2.7,1.25,{bg:'#fffbe8'});l.position.y=.55;l.position.z=.4;g.add(pole,bulb,cap,l);g.position.x=xs(opts.length)[k]*(opts.length>2?.92:1);g.userData.b=bulb;return g})},
   anim(g,right,done){const b=g.userData.b;if(right){const L=new THREE.PointLight(0xffd36b,6,8);L.position.copy(b.position);g.add(L);tw(.6,q=>{b.material.emissive.setRGB(q,q*.8,q*.3)},()=>{burst(b.getWorldPosition(new THREE.Vector3()),[0xffcd3c,0xfff1a8]);const r=G3.row[G3.lit++%10];r&&r.material.color.set(0xffcd3c);done()})}else tw(.7,q=>{const f=Math.sin(q*30)>0?.6:0;b.material.emissive.setRGB(f,0,f*.2)},()=>{b.material.emissive.set(0);done()})}},
- carousel:{cam:[0,2.2,9],look:[0,1.8,0],intro:'Dönen kartlardan doğru olana dokun',build(opts,G){const ring=new THREE.Group();ring.position.set(0,1.9,-1.5);G.S.add(ring);const n=opts.length,gs=opts.map((x,k)=>{const l=label(x[0],3,1.45);const a=k/n*Math.PI*2;l.position.set(Math.sin(a)*3.4,0,Math.cos(a)*3.4);l.lookAt(Math.sin(a)*8,0,Math.cos(a)*8);ring.add(l);return l});
+ carousel:{cam:[0,2.2,9],look:[0,1.8,0],intro:'Dönen kartlardan doğru olana tıkla',build(opts,G){const ring=new THREE.Group();ring.position.set(0,1.9,-1.5);G.S.add(ring);const n=opts.length,gs=opts.map((x,k)=>{const l=label(x[0],3,1.45);const a=k/n*Math.PI*2;l.position.set(Math.sin(a)*3.4,0,Math.cos(a)*3.4);l.lookAt(Math.sin(a)*8,0,Math.cos(a)*8);ring.add(l);return l});
   G.upd.push(()=>{if(!ring.userData.stop)ring.rotation.y+=G.dt*.35;gs.forEach(l=>{l.quaternion.copy(ring.quaternion).invert()})});gs.ring=ring;G.curRing=ring;return gs},
   anim(l,right,done){const ring=G3.curRing;ring.userData.stop=1;const p=l.getWorldPosition(new THREE.Vector3());if(right){burst(p,OK);tw(.6,q=>{l.scale.setScalar(1+Math.sin(q*Math.PI)*.35)},done)}else{l.material.color.set(0xffb0bb);tw(.6,q=>{l.position.y=Math.sin(q*40)*.08},()=>{l.position.y=0;done()})}},
   clear(G){G.curRing&&G.S.remove(G.curRing)}}
@@ -2295,7 +2295,7 @@ function runnerBase(n){
  return G;
 }
 function playGates(items,o){
- const n=Math.max(...items.map(i=>i.o.length));const G=runnerBase(n);$('g3h').textContent='Doğru cevabın kapısından geç: ◀ ▶ ya da ekrana dokun';
+ const n=Math.max(...items.map(i=>i.o.length));const G=runnerBase(n);$('g3h').textContent='Doğru cevabın kapısından geç: ◀ ▶ ya da ekrana tıkla';
  g3Rounds(items,{...o,show(it,ans){let opts=it.keep||it.scene||it.three||it.two?it.o.slice():shuffle(it.o);G.lanes=xs(opts.length);G.li=Math.min(G.li,opts.length-1);g3Q((it.two?'Bu güvenli mi? ':'')+(it.scene?it.scene+': ':'')+it.q,sayIt(it,opts));
   G.cur=opts;const LN=opts.length===2?['◀ Sol','Sağ ▶']:['◀ Sol','Orta','Sağ ▶'];$('g3h').innerHTML=opts.map((x,k)=>`<b>${LN[k]}:</b> ${esc(x[0])}`).join(' &nbsp;·&nbsp; ');const row=new THREE.Group();row.position.z=-46;opts.forEach((x,k)=>{const g=new THREE.Group();const m=MAT(0xffcd3c);[-1.25,1.25].forEach(px=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,3),m);c.position.set(px,1.5,0);g.add(c)});const l=label(x[0],2.9,1.5);l.position.y=2.7;g.add(l);g.position.x=G.lanes[k]*(opts.length>2?.95:1);row.add(g)});
   G.S.add(row);G.move.push(row);G.speed=6.5;
@@ -2321,7 +2321,7 @@ function playCatch(o){
 }
 function playMem(o){
  const G=g3Start('day');G.C.position.set(0,7.5,4.2);G.C.lookAt(0,0,-.4);const tbl=new THREE.Mesh(new THREE.BoxGeometry(11,.3,7.6),MAT(0x9a6af2));tbl.position.set(0,-.15,-.4);G.S.add(tbl);
- const pr=shuffle(KP).slice(0,6),deck=shuffle(pr.flatMap((p,i)=>[{t:p[0],id:i},{t:p[1],id:i}]));let open=[],found=0,moves=0;$('as').textContent='Birbirine ait iki kartı bul';g3Q('Kartlara dokun. Birbirine ait olanları eşleştir: Ebru ile su üstünde boya gibi.');$('g3h').innerHTML='Bulunan <b id="mf">0</b> / 6 · Hamle <b id="mm">0</b>';
+ const pr=shuffle(KP).slice(0,6),deck=shuffle(pr.flatMap((p,i)=>[{t:p[0],id:i},{t:p[1],id:i}]));let open=[],found=0,moves=0;$('as').textContent='Birbirine ait iki kartı bul';g3Q('Kartlara tıkla. Birbirine ait olanları eşleştir: Ebru ile su üstünde boya gibi.');$('g3h').innerHTML='Bulunan <b id="mf">0</b> / 6 · Hamle <b id="mm">0</b>';
  const backT=cardTex('?',{bg:'#5b23b8',fg:'#ffcd3c',bd:'#ffcd3c'});
  const cards=deck.map((t,i)=>{const g=new THREE.Group();const f=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.5),new THREE.MeshBasicMaterial({map:cardTex(t.t)}));f.rotation.x=Math.PI/2;f.position.y=-.01;const b=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.5),new THREE.MeshBasicMaterial({map:backT}));b.rotation.x=-Math.PI/2;b.position.y=.01;g.add(f,b);g.position.set(-3.9+(i%4)*2.6,.05,-2.4+Math.floor(i/4)*1.95);g.rotation.z=0;g.userData.k=i;G.S.add(g);return g});
  G.pick=cards;const flip=(g,up,d)=>{const s=g.rotation.z,e=up?Math.PI:0;tw(.3,q=>{g.rotation.z=s+(e-s)*q;g.position.y=.05+Math.sin(q*Math.PI)*.6},d)};
@@ -2460,14 +2460,14 @@ if(window.claude&&window.claude.use){
 <script>
 (()=>{
 const FAV={
- minikler:{t:'Sevdiğin şeyler',d:'Bir resme dokun, Sağduyu anlatsın.',sp:1,i:[
+ minikler:{t:'Sevdiğin şeyler',d:'Bir resme tıkla, Sağduyu anlatsın.',sp:1,i:[
   ['🐱','Kedi','Bazı telefonlar kedi resmini tanır. Ama bazen köpeğe de kedi der. Yapay zekâ da yanılabilir.'],
   ['🎈','Balon','Kırmızı balon, mavi balon! Sen renkleri bilirsin. Bilgisayar ise renkleri sayılarla öğrenir.'],
   ['🧸','Ayıcık','Bazı oyuncaklar konuşur. Oyuncağına adını ve evinin adresini söyleme. Bu senin sırrın.'],
   ['🖍️','Boya','Ebru, suyun üstüne boya serperek yapılan eski bir sanatımız. Sen de renkleri karıştırmayı dene.'],
   ['🚗','Araba','Bazı arabalar kendi kendine gidebiliyor. Ama yine de büyükler onları kontrol eder.'],
   ['🍦','Dondurma','Maraş dondurması o kadar yapışkan ki bıçakla kesilir! Bu da bizim kültürümüzden.']]},
- oyunlar:{t:'Sevdiğin şeyler ve yapay zekâ',d:'Birine dokun, Sağduyu sana bir şey anlatsın.',sp:1,i:[
+ oyunlar:{t:'Sevdiğin şeyler ve yapay zekâ',d:'Birine tıkla, Sağduyu sana bir şey anlatsın.',sp:1,i:[
   ['🦕','Dinozor','Yapay zekâ dinozor resmi çizebilir ama dinozorların fotoğrafı hiç çekilmedi. Gördüğün resimler bilim insanlarının tahminidir.'],
   ['🚀','Uzay','Bazı uzay araçları yolunu yapay zekâ yardımıyla bulur. Ama son kararı yine mühendisler verir.'],
   ['🤖','Robot','Robotları ve yapay zekâyı insanlar yapar. Onlara ne öğretirsek onu bilirler.'],
