@@ -2075,7 +2075,7 @@ function g3Start(env,hud){
  G3.ro=new ResizeObserver(fit);G3.ro.observe(cv);fit();
  const ray=new THREE.Raycaster(),v=new THREE.Vector2();
  cv.addEventListener('pointerdown',e=>{if(!G3)return;if(G3.lane&&!G3.tap){const r=cv.getBoundingClientRect();G3.lane(e.clientX-r.left<r.width/2?-1:1);return}if(!G3.tap||G3.lock)return;const r=cv.getBoundingClientRect();v.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v,C);const hit=ray.intersectObjects(G3.pick,true)[0];if(!hit)return;let o=hit.object;while(o&&o.userData.k==null)o=o.parent;if(o)G3.tap(o.userData.k)});
- let last=performance.now();const loop=now=>{if(!G3)return;G3.dt=Math.min(.05,(now-last)/1000);last=now;G3.t+=G3.dt;
+ let last=performance.now();const loop=now=>{if(!G3)return;if(G3.paused){last=now;G3.raf=requestAnimationFrame(loop);return}G3.dt=Math.min(.05,(now-last)/1000);last=now;G3.t+=G3.dt;
   const cur=G3.tw;G3.tw=[];const keep=cur.filter(a=>{a.t+=G3.dt;const q=Math.min(1,a.t/a.d);a.f(q);if(q>=1){a.done&&a.done();return false}return true});if(G3)G3.tw=keep.concat(G3.tw);
   G3.upd.forEach(f=>f(G3.dt));R.render(S,C);G3.raf=requestAnimationFrame(loop)};G3.raf=requestAnimationFrame(loop);
  rotAdd();
@@ -2083,7 +2083,7 @@ function g3Start(env,hud){
 }
 function g3Q(t,say){$('g3q').textContent=t;window.__ext&&vsay(say||t);$('g3s').onclick=()=>speak(say||t)}
 function g3Toast(t,ok){const e=$('g3t');if(!e)return;e.hidden=false;e.className='g3t '+(ok?'ok':'no');e.textContent=t;clearTimeout(e._t);e._t=setTimeout(()=>{e.hidden=true},2600)}
-function g3Fb(right,txt,next){const f=$('g3f');f.hidden=false;f.className='g3fb '+(right?'ok':'no');$('g3fp').innerHTML=`<strong>${right?'Doğru!':'Bu sefer olmadı.'}</strong> ${esc(txt||'')}`;const b=$('g3fn');b.focus();b.onclick=()=>{f.hidden=true;stopSpeak();next()}}
+function g3Fb(right,txt,next){const f=$('g3f');f.hidden=false;if(G3)G3.paused=1;f.className='g3fb '+(right?'ok':'no');$('g3fp').innerHTML=`<strong>${right?'Doğru!':'Bu sefer olmadı.'}</strong> ${esc(txt||'')}`;const b=$('g3fn');b.focus();b.onclick=()=>{f.hidden=true;if(G3)G3.paused=0;stopSpeak();next()}}
 /* ortak tur yönetimi */
 function g3Rounds(items,o){aRun={items,i:0,res:[]};const step=()=>{if(!G3)return;if(aRun.i>=items.length){o.end(aRun.res.filter(Boolean).length/aRun.res.length);return}$('as').textContent=`${aRun.i+1} / ${items.length}`;drawADots();o.show(items[aRun.i],(right,fbTxt)=>{aRun.res.push(right);o.onAns&&o.onAns(items[aRun.i],right);drawADots();g3Fb(right,fbTxt,()=>{o.clear&&o.clear();aRun.i++;step()})})};step()}
 const optFb=(it,x)=>(typeof x[2]==='string'&&x[2])||it.fb||'';
