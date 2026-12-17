@@ -703,15 +703,26 @@ html[data-age="79"] #tiles [data-go="macera"],html[data-age="79"] #tiles [data-g
 @keyframes tcur{50%{opacity:0}}
 
 /* uçan baykuş */
-#flyowl{position:fixed;left:0;top:0;width:120px;height:120px;z-index:40;cursor:pointer;display:block;border:0;background:none;padding:0;filter:drop-shadow(0 6px 8px rgb(30 10 60/.25))}
-#flyowl svg{width:120px;height:120px;display:block}
-#flyowl .w{position:absolute;top:56px;width:50px;height:26px;border-radius:50%;background:#9b6cf0;border:2px solid #fff;transform-origin:center top}
-#flyowl .w.l{left:-22px;transform-origin:right center}#flyowl .w.r{right:-22px;transform-origin:left center}
-#flyowl.fly .w.l{animation:flapL .22s ease-in-out infinite alternate}#flyowl.fly .w.r{animation:flapR .22s ease-in-out infinite alternate}
-@keyframes flapL{from{transform:rotate(25deg)}to{transform:rotate(-35deg)}}@keyframes flapR{from{transform:rotate(-25deg)}to{transform:rotate(35deg)}}
-#flyowl .tip{position:absolute;bottom:124px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font:600 14px/1.2 inherit;opacity:0;transition:opacity .2s}
+#flyowl{position:fixed;left:0;top:0;width:120px;height:120px;z-index:40;cursor:pointer;display:block;border:0;background:none;padding:0;filter:drop-shadow(0 8px 10px rgb(40 20 5/.3))}
+#flyowl .ob{position:relative;width:120px;height:120px;display:block;z-index:1;animation:obob 3s ease-in-out infinite}
+#flyowl .wl,#flyowl .wr{position:absolute;top:40px;width:70px;height:44px;z-index:0;transition:transform .3s}
+#flyowl .owg{width:100%;height:100%;display:block}
+#flyowl .wl{left:-30px;transform-origin:64px 8px;transform:rotate(-58deg) scale(.7)}
+#flyowl .wr{right:-30px;transform-origin:6px 8px;transform:rotate(58deg) scale(.7)}#flyowl .wr .owg{transform:scaleX(-1)}
+#flyowl.fly .wl{animation:owlL .32s ease-in-out infinite alternate}
+#flyowl.fly .wr{animation:owlR .32s ease-in-out infinite alternate}
+@keyframes owlL{from{transform:rotate(-38deg)}to{transform:rotate(28deg) scaleY(.75)}}
+@keyframes owlR{from{transform:rotate(38deg)}to{transform:rotate(-28deg) scaleY(.75)}}
+@keyframes obob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+#flyowl .lid{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);animation:blink 5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1.9)}}
+#flyowl .pu{transition:transform .3s}
+#flyowl:hover .pu{transform:translate(-1px,-1px)}
+#flyowl .tip{position:absolute;bottom:126px;left:50%;transform:translateX(calc(-50% + var(--tx,0px)));width:240px;white-space:normal;text-align:center;background:#fffdf8;color:#2b1c0e;border:2px solid #c99a62;border-radius:16px;padding:10px 12px;font:600 15px/1.35 inherit;box-shadow:0 6px 16px rgb(40 20 5/.18);opacity:0;pointer-events:none;transition:opacity .25s}
+#flyowl.below .tip{bottom:auto;top:126px}
+#flyowl.task .tip{background:#fff7e0;border-color:#e09a1a}
 #flyowl.perch .tip{opacity:1}
-@media (prefers-reduced-motion:reduce){#flyowl.fly .w{animation:none}}
+@media (prefers-reduced-motion:reduce){#flyowl.fly .wl,#flyowl.fly .wr,#flyowl .ob,#flyowl .lid{animation:none}}
 /* yaşa göre sevilen şeyler */
 .fav{grid-column:1/-1;align-self:start;margin:0 0 24px;padding:16px 20px;border-radius:16px;background:var(--pl);border:1px solid var(--line)}
 .fav h3{margin:0 0 4px;font-size:20px}.fav>p{margin:0 0 12px;color:var(--soft)}
@@ -730,7 +741,7 @@ html[data-age="56"] .fav button{width:112px}html[data-age="56"] .fav button span
 :root[data-theme=dark] #ydlg .yp{filter:saturate(.9);background:color-mix(in srgb,var(--yb) 22%,var(--card))}
 @media(max-width:480px){#ydlg .yp{height:56px;font-size:32px;margin-bottom:4px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) #ydlg .yp{background:color-mix(in srgb,var(--yb) 22%,var(--card))}}
-@media(max-width:600px){#flyowl,#flyowl svg{width:84px;height:84px}#flyowl .w{top:40px;width:36px;height:18px}#flyowl .w.l{left:-16px}#flyowl .w.r{right:-16px}#flyowl .tip{bottom:88px}}
+@media(max-width:600px){#flyowl,#flyowl .ob{width:84px;height:84px}#flyowl .wl,#flyowl .wr{top:28px;width:49px;height:31px}#flyowl .wl{left:-21px;transform-origin:45px 6px}#flyowl .wr{right:-21px;transform-origin:4px 6px}#flyowl .tip{bottom:90px;width:180px;font-size:13px;padding:8px 10px}#flyowl.below .tip{top:90px}}
 
 .hprev{position:relative;height:200px;margin:0 0 12px;border-radius:16px;overflow:hidden;background:linear-gradient(#cfe9ff,#eaf6ff)}
 .hprev canvas{width:100%;height:100%;display:block}
@@ -1860,6 +1871,15 @@ const ORD79=['yz','fake','map','prompt','race','test'],TPASS={yz:()=>(EXTRA.yzBe
 function tLocked(k){const i=ORD79.indexOf(k);if(i<=0)return null;const pk=ORD79[i-1];return TPASS[pk]()?null:pk}
 function tilesDraw(){if(!window.__ext)return;$('tiles').innerHTML=TILES.map(([k,e,t,d,c])=>{const i=tileInfo(k);return `${(()=>{const lk=tLocked(k);return lk?`<button class="tile locked" type="button" data-go="${k}" data-lock="${lk}" aria-disabled="true" style="--c:${c}"><span class="tlock">${lockI}<span>Kilitli: önce “${TILES.find(x=>x[0]===lk)[2]}” oyununda ${TNEED[lk]}</span></span>`:`<button class="tile${TPASS[k]&&TPASS[k]()?' passed':''}" type="button" data-go="${k}" style="--c:${c}">${TPASS[k]&&TPASS[k]()&&k!=='test'?'<span class="tok">Geçildi</span>':''}`})()}${TART[k]?`<span class="tart"><svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${TART[k]}</svg></span>`:`<span class="te">${svgI(TICO[k])}</span>`}<b>${t}</b><small>${d}</small>${TDEV[k]?`<span class="tdev"><svg class="tdi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z" fill="#ffd23f" stroke="#5b23b8" stroke-width="1.8" stroke-linejoin="round"/></svg><span><i>Gelişim</i>${TDEV[k][0]}</span></span><span class="tdev kf"><svg class="tdi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v8M12 18c-2-1-4-1-5-3M12 16c2-1 3.5-1 4.5-3" stroke="#2f9e5b" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M7 5l2.5 2L12 3l2.5 4L17 5v4a5 5 0 0 1-10 0z" fill="#ff5a6e" stroke="#b42340" stroke-width="1.4" stroke-linejoin="round"/></svg><span><i>Kültürel farkındalık</i>${TDEV[k][1]}</span></span>`:''}${i?`<span class="ti">${(m=>m?`<span class="tbar"><i style="width:${Math.round(100*m[1]/m[2])}%"></i></span>`:'')(i.match(/^(\d+)\/(\d+)/))}${i}</span>`:''}</button>`}).join('')}
 const GO={macera:()=>$('macera').scrollIntoView({behavior:'smooth'}),mini:()=>$('minikler').scrollIntoView({behavior:'smooth'}),prompt:()=>{$('own').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('ownt').focus(),500)},yz:openYZ,fake:openFake,map:openMap,race:openRace,test:openTest,settings:openSettings,plan:openPlans,karne:openKarne,export:openExport,import:openImport,dolap:openDolap,proje:showProj,gizlilik:openPriv};
+window.__owlTask=()=>{const v=document.documentElement.dataset.age;
+ try{if(v==='1014'){if(heroI==null)return{t:'Görev: Önce kahramanını seç, sonra maceraya başla!',go:()=>{const b=document.querySelector('.lv[data-i="0"]');b?b.click():$('macera').scrollIntoView({behavior:'smooth'})}};
+   const i=LV.findIndex((l,i)=>!adv.done.includes(i));
+   if(i>=0)return{t:'Sıradaki görevin: Oyun '+(i+1)+' – “'+LV[i].t+'”. Hadi başlayalım!',go:()=>{const b=document.querySelector('.lv[data-i="'+i+'"]');b?b.click():startLevel(i)}};
+   if(!adv.cert)return{t:'Tüm oyunları bitirdin! Şimdi Büyük Final görevi seni bekliyor.',go:()=>{const b=document.querySelector('.lv[data-i="f"]');b&&b.click()}}}
+  if(v==='79'){const k=ORD79.find(k=>!TPASS[k]());if(k){const n=TILES.find(x=>x[0]===k)[2];return{t:'Görev: “'+n+'” oyununda '+TNEED[k]+'.',go:()=>GO[k]()}}}
+  if(v==='56'){const i=MG.findIndex((g,i)=>!mpass.includes(i));if(i>=0)return{t:'Görev: “'+MG[i].t+'” oyununu oyna. Sen yaparsın!',go:()=>mPlay(i)}}
+  if(v&&typeof dTask==='function'){const d=dTask();const dt=typeof d==='string'?d:(d&&(d.t||d[0]))||'';if(dt)return{t:'Günün görevi: '+dt,go:null}}}catch(e){console.warn('owltask',e)}
+ return null};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.lock){e.preventDefault();toast('Bu oyun kilitli. Önce “'+TILES.find(x=>x[0]===b.dataset.lock)[2]+'” oyununda '+TNEED[b.dataset.lock]+'.');return}const f=GO[b.dataset.go];if(f){e.preventDefault();f()}});
 
 /* kahraman dolabı ve rozetler */
@@ -2449,19 +2469,34 @@ for(const id in FAV){const sec=document.getElementById(id);const w=sec&&sec.quer
  f.i.forEach(([e,n,tx])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML='<span aria-hidden="true">'+e+'</span>'+n;
   b.onclick=()=>{fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fs.innerHTML='<svg aria-hidden="true"><use href="#owl"/></svg><p></p>';fs.querySelector('p').textContent=tx;talk(tx,f.sp)};fl.appendChild(b)});
  w.prepend(box)}
-// uçan baykuş
-const o=document.createElement('button');o.id='flyowl';o.type='button';o.setAttribute('aria-label','Sağduyu’ya sor');
-o.innerHTML='<i class="w l"></i><i class="w r"></i><svg aria-hidden="true"><use href="#owl"/></svg><span class="tip">Hu hu! Bana dokun</span>';
+// uçan baykuş (gerçekçi) + görevler
+const o=document.createElement('button');o.id='flyowl';o.type='button';o.setAttribute('aria-label','Sağduyu: benimle konuşmak ister misin?');
+o.innerHTML='<span class="wl"><svg class="owg" viewBox="0 0 70 44" aria-hidden="true"><path d="M66 6C50 2 30 4 16 12 8 17 3 25 2 34l6-3-2 8 8-5-1 8 9-6 1 7 8-7 3 6 7-8 4 4 5-9 6 2C64 24 68 14 66 6Z" fill="url(#fwg)" stroke="#4a2e17" stroke-width="1.2"/><path d="M62 9C48 8 32 12 22 20M60 15C48 16 36 21 28 28M56 22C48 24 40 29 35 34" stroke="#3b230f" stroke-width="1.4" fill="none" opacity=".55"/><g fill="#f3e2c4" opacity=".7"><circle cx="48" cy="11" r="1.6"/><circle cx="38" cy="14" r="1.4"/><circle cx="44" cy="19" r="1.4"/><circle cx="33" cy="22" r="1.3"/></g></svg></span><span class="wr"><svg class="owg" viewBox="0 0 70 44" aria-hidden="true"><path d="M66 6C50 2 30 4 16 12 8 17 3 25 2 34l6-3-2 8 8-5-1 8 9-6 1 7 8-7 3 6 7-8 4 4 5-9 6 2C64 24 68 14 66 6Z" fill="url(#fwg)" stroke="#4a2e17" stroke-width="1.2"/><path d="M62 9C48 8 32 12 22 20M60 15C48 16 36 21 28 28M56 22C48 24 40 29 35 34" stroke="#3b230f" stroke-width="1.4" fill="none" opacity=".55"/><g fill="#f3e2c4" opacity=".7"><circle cx="48" cy="11" r="1.6"/><circle cx="38" cy="14" r="1.4"/><circle cx="44" cy="19" r="1.4"/><circle cx="33" cy="22" r="1.3"/></g></svg></span><svg class="ob" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="fbd" cx="50%" cy="35%" r="65%"><stop offset="0" stop-color="#b98a55"/><stop offset=".6" stop-color="#8a5a2e"/><stop offset="1" stop-color="#5a3518"/></radialGradient><linearGradient id="fwg" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c6a38"/><stop offset="1" stop-color="#5b3a1c"/></linearGradient><radialGradient id="fdc" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fbf0dc"/><stop offset=".75" stop-color="#e8cfa6"/><stop offset="1" stop-color="#b98a55"/></radialGradient><radialGradient id="fey" cx="40%" cy="35%" r="60%"><stop offset="0" stop-color="#ffd25a"/><stop offset="1" stop-color="#e07a12"/></radialGradient><linearGradient id="fch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dcb6"/><stop offset="1" stop-color="#d4b183"/></linearGradient></defs><path d="M34 30 26 8l18 14ZM86 30l8-22-18 14Z" fill="#6b4220" stroke="#3f2611" stroke-width="1"/><ellipse cx="60" cy="66" rx="36" ry="44" fill="url(#fbd)"/><ellipse cx="60" cy="82" rx="22" ry="25" fill="url(#fch)"/><g stroke="#7a5230" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".75"><path d="M48 72q3 3 6 0M60 70q3 3 6 0M54 79q3 3 6 0M66 79q3 3 6 0M44 82q3 3 6 0M48 89q3 3 6 0M60 88q3 3 6 0M54 96q3 3 6 0M66 95q3 3 6 0"/></g><path d="M27 46C27 30 43 22 60 30 77 22 93 30 93 46 93 60 78 66 60 60 42 66 27 60 27 46Z" fill="url(#fdc)" stroke="#8a5a2e" stroke-width="1.5"/><path d="M60 30v20" stroke="#a7784a" stroke-width="1.2" opacity=".6"/><circle cx="45" cy="45" r="11" fill="#3a2410" opacity=".25"/><circle cx="75" cy="45" r="11" fill="#3a2410" opacity=".25"/><circle class="ey" cx="45" cy="45" r="9" fill="url(#fey)"/><circle class="ey" cx="75" cy="45" r="9" fill="url(#fey)"/><circle class="pu" cx="45.5" cy="45.5" r="4.6" fill="#140b05"/><circle class="pu" cx="75.5" cy="45.5" r="4.6" fill="#140b05"/><circle cx="43" cy="42.5" r="1.8" fill="#fff"/><circle cx="73" cy="42.5" r="1.8" fill="#fff"/><path class="lid" d="M36 45a9 9 0 0 1 18 0ZM66 45a9 9 0 0 1 18 0Z" fill="#9c6a38"/><path d="M60 50 55 56q5 9 10 0Z" fill="#3a2a1a"/><path d="M60 50 57 55q3 4 6 0Z" fill="#6b5236"/><g fill="#e3a43a" stroke="#7a4a10" stroke-width=".8"><path d="M48 106l-4 6M51 107v7M54 106l4 6M66 106l-4 6M69 107v7M72 106l4 6" stroke="#c98a2a" stroke-width="2.4" stroke-linecap="round"/></g></svg><span class="tip" role="status"></span>';
 document.body.appendChild(o);
-o.onclick=()=>{const f=document.getElementById('fab');if(f)f.click()};
+const tip=o.querySelector('.tip'),TALK='Benimle konuşmak ister misin?';tip.textContent=TALK;
+let task=null,lastTask=Date.now()-45000,tipN=0;
+const TIPS=['Yapay zekâ da yanılabilir; bilgiyi her zaman kontrol et.','Kişisel bilgilerini (adres, şifre) kimseyle paylaşma.','Bir resim çok tuhaf görünüyorsa, yapay zekâ yapmış olabilir.','Kültürümüzü öğrenmek için ailene bir hikâye sor.'];
+const nextTask=()=>window.__owlTask?window.__owlTask():null;
+const busy=()=>document.querySelector('dialog[open]')||document.fullscreenElement||document.querySelector('.mfull');
+const sayTip=(t,isTask)=>{tip.textContent=t;o.classList.toggle('task',!!isTask);
+ const sm=innerWidth<600,w=sm?180:240,cx=x+(sm?42:60);let off=0;if(cx-w/2<8)off=8-(cx-w/2);if(cx+w/2>innerWidth-8)off=innerWidth-8-(cx+w/2);
+ tip.style.setProperty('--tx',off+'px');o.classList.toggle('below',y<(sm?150:190))};
+o.onclick=()=>{if(task&&task.go&&o.classList.contains('task')){const g=task.go;task=null;o.classList.remove('perch','task');g();return}
+ const f=document.getElementById('fab');if(f)f.click()};
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let x=innerWidth-160,y=120;const place=()=>o.style.transform='translate('+x+'px,'+y+'px)';place();
-const fly=()=>{if(document.hidden||rm){setTimeout(fly,3000);return}
+let x=innerWidth-160,y=140;const place=()=>o.style.transform='translate('+x+'px,'+y+'px)';place();
+const perch=()=>{let hold=2800;
+ if(!busy()&&Date.now()-lastTask>45000){task=nextTask();if(task){lastTask=Date.now();sayTip(task.t+(task.go?' (Tıkla, seni götüreyim)':''),!!task.go);hold=9000}
+  else if(document.documentElement.dataset.age){lastTask=Date.now()-20000;sayTip('İpucu: '+TIPS[tipN++%TIPS.length]);hold=6500}else sayTip(TALK)}
+ else sayTip(TALK);
+ o.classList.add('perch');setTimeout(()=>{o.classList.remove('perch','task')},hold);return hold};
+const fly=()=>{if(document.hidden||rm){if(rm&&!document.hidden)perch();setTimeout(fly,rm?12000:3000);return}
+ if(busy()){setTimeout(fly,4000);return}
  const W=innerWidth-140,H=innerHeight-220,nx=20+Math.random()*(W-20),ny=90+Math.random()*Math.max(40,H-90),steps=[];
- for(let k=0;k<=8;k++){const t=k/8,px=x+(nx-x)*t,py=y+(ny-y)*t+Math.sin(t*Math.PI*2)*30,flip=nx<x?' scaleX(-1)':'';steps.push({transform:'translate('+px+'px,'+py+'px)'+flip})}
- o.classList.remove('perch');o.classList.add('fly');
- const a=o.animate(steps,{duration:2600+Math.random()*1200,easing:'ease-in-out'});
- a.onfinish=()=>{x=nx;y=ny;place();o.classList.remove('fly');o.classList.add('perch');setTimeout(()=>o.classList.remove('perch'),2500);setTimeout(fly,5000+Math.random()*4000)}};
+ for(let k=0;k<=10;k++){const t=k/10,px=x+(nx-x)*t,py=y+(ny-y)*t-Math.sin(t*Math.PI)*40+Math.sin(t*Math.PI*4)*6,flip=nx<x?' scaleX(-1)':'',tilt=' rotate('+((nx<x?-1:1)*8*Math.sin(t*Math.PI))+'deg)';steps.push({transform:'translate('+px+'px,'+py+'px)'+flip+tilt})}
+ o.classList.remove('perch','task');o.classList.add('fly');
+ const a=o.animate(steps,{duration:2800+Math.random()*1200,easing:'ease-in-out'});
+ a.onfinish=()=>{x=nx;y=ny;place();o.classList.remove('fly');const h=perch();setTimeout(fly,h+2500+Math.random()*3000)}};
 addEventListener('resize',()=>{x=Math.min(x,innerWidth-140);y=Math.min(y,innerHeight-140);place()});
 setTimeout(fly,2000);
 })();
