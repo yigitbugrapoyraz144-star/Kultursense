@@ -2112,7 +2112,7 @@ if(window.claude&&window.claude.use){
 (()=>{const y=document.getElementById('ydlg');if(!y||!y.showModal)return;
  const go=v=>{try{sessionStorage.setItem('ks-yas',v)}catch(e){}y.close();
   if(v==='ad'){const b=document.getElementById('loginb');if(b)setTimeout(()=>b.click(),150);return}
-  const id=v==='56'?'minikler':v==='79'||v==='1014'?'oyunlar':null;
+  const id=v==='56'?'minikler':v==='79'?'oyunlar':v==='1014'?'macera':null;
   if(id)setTimeout(()=>{const t=document.getElementById(id);if(t){t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+id)}},120)};
  y.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>go(b.dataset.y));
  document.getElementById('yskip').onclick=()=>go('skip');
