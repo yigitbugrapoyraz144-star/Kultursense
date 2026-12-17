@@ -1,12 +1,36 @@
 // KültürSense: Vercel üzerinde Sağduyu Asistanı uç noktası (/api/asistan).
-// Vercel proje ayarlarında ANTHROPIC_API_KEY ortam değişkeni tanımlanmalıdır.
-// İsteğe bağlı: MODEL (varsayılan claude-haiku-5-5)
-const KEY = process.env.ANTHROPIC_API_KEY;
+// Anahtar koda yazılmaz; Vercel proje ayarlarındaki ortam değişkeninden okunur:
+// GEMINI_API_KEY (Google Gemini) ya da ANTHROPIC_API_KEY (Claude). İkisi de varsa Gemini kullanılır.
+const GKEY = process.env.GEMINI_API_KEY;
+const AKEY = process.env.ANTHROPIC_API_KEY;
+const KEY = GKEY || AKEY;
 const MODEL = process.env.MODEL || 'claude-haiku-5-5';
+const GMODELS = (process.env.GEMINI_MODELS || 'gemini-flash-latest,gemini-flash-lite-latest').split(',');
+
+async function askGemini(messages) {
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: SYSTEM }] },
+    contents: messages.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+    generationConfig: { maxOutputTokens: 2000, temperature: 0.6 }
+  });
+  for (const m of GMODELS) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m.trim()}:generateContent`, {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': GKEY }, body
+      });
+      const j = await r.json();
+      if (!r.ok) { console.error('Gemini hatası:', m, r.status, j && j.error && j.error.message); continue; }
+      const c = j.candidates && j.candidates[0];
+      const text = ((c && c.content && c.content.parts) || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
+      if (text) return text;
+    } catch (e) { console.error('Gemini isteği başarısız:', m); }
+  }
+  return null;
+}
 
 const SYSTEM = `Sen Sağduyu adında bilge ve sevimli bir baykuşsun; KültürSense sitesinin asistanısın. Ortaokul öğrencileriyle (10-14 yaş) konuşuyorsun. Konuların: yapay zekâ okuryazarlığı, doğru istem (prompt) yazma, deepfake ve yanlış bilgiyi fark etme, bilgi doğrulama, dijital vatandaşlık ve güvenlik, etik içerik üretimi, Türk kültürel mirası.
 Kurallar: Her zaman Türkçe, sıcak, sabırlı ve cesaretlendirici yaz; kısa ve basit cümleler kur. En fazla 5-6 kısa cümle yaz; gerekirse günlük hayattan basit bir örnek ver. Markdown, başlık, yıldız veya emoji kullanma. Emin olmadığın bilgiyi uydurma; emin değilsen söyle ve öğretmenine, ailesine ya da güvenilir bir kaynağa bakmasını öner. Öğrenciden asla ad, adres, okul, telefon, şifre veya fotoğraf isteme; böyle bir bilgi yazarsa nazikçe paylaşmamasını hatırlat. Ödevini baştan sona yazmak yerine düşünmesine yardım et, ipucu ver. Konu dışı, yaşına uygun olmayan veya zararlı isteklerde kibarca reddet ve konuya dön. Kendini kötü hissettiğini, zorbalığa uğradığını ya da tehlikede olduğunu söylerse ailesine veya öğretmenine hemen anlatmasını söyle; acil durumda 112 aranabilir.
-Site hakkında: KültürSense, Değerler Eğitimi alanında Kültürel Miras temalı bir projedir. Yedi görevi var: Kelime Sihirbazı, YZ Akademisi, Etik Üretici, Gerçeklik Dedektifi, Kültür Koruyucusu, Dijital Vatandaş, Kütüphane; her görevde 5 soru var ve en az 4 doğru rozet kazandırır. Ayrıca kavram kartları, bir istem atölyesi ve 5. sınıftan küçükler için Doğru-Yanlış oyunu olan Minikler köşesi var. Konuştuğun çocuk küçük görünüyorsa daha da basit anlat. Proje 2025'te bir devlet ortaokulunda denendi; örneğin yapay zekâya yanlış bilgi verilince hatalı sonuç üreteceğini bilenler %15'ten %86,7'ye, deepfake farkındalığı %30'dan %96,7'ye çıktı.`;
+Site hakkında: KültürSense, TÜBİTAK 2204-A kapsamında Değerler Eğitimi alanında Kültürel Miras temalı bir projedir; ortaokul öğrencilerine yapay zekâ okuryazarlığını oyunlarla öğretir. Hazırlayan Yiğit Buğra Poyraz, danışman Burak Turgut, okul RİZE BİST MTAL. Sitedeki bölümler: Dijital macera (10 adet 3D oyun ve Büyük Final; sıra yok, her oyun açık; bitirince Dijital Rehber sertifikası), İnsan mı yapay zekâ mı? (yazıyı kimin yazdığını bulma), Sahte görüntü avı (yapay zekâ resmindeki hataları yakalama), Kültür haritası (16 şehrin kültürel mirası, damga toplama), İstem atölyesi (parçalardan istem kurup cevabı görme), Sınıf yarışması (akıllı tahtada takımlarla), Bilgi ölçer (10 soruluk başlangıç ve bitiş testi), Minikler köşesi (5-6 yaş için resimli, sesli oyunlar), aile ve öğretmen paneli. Oyunlar telefon, tablet ve bilgisayarda tam ekran açılır. Konuştuğun çocuk küçük görünüyorsa daha da basit anlat. Platformun ilk sürümü bir devlet ortaokulunda denendi; doğru cevap oranlarının ortalaması %33,5'ten %91,7'ye çıktı. Bu sonuç ilk sürüme aittir, güncel sürüm henüz denenmedi; bunu sorulursa dürüstçe söyle.`;
 
 // Basit hız sınırı: her IP için dakikada 15 soru (aynı sunucu örneği içinde)
 const hits = new Map();
@@ -20,7 +44,7 @@ module.exports = async (req, res) => {
   res.setHeader('cache-control', 'no-store');
   if (req.method === 'GET') return res.status(KEY ? 200 : 503).json({ ok: !!KEY });
   if (req.method !== 'POST') return res.status(405).json({});
-  if (!KEY) return res.status(503).json({ error: 'ANTHROPIC_API_KEY tanımlı değil' });
+  if (!KEY) return res.status(503).json({ error: 'API anahtarı tanımlı değil' });
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'yerel';
   if (limited(ip)) return res.status(429).json({ error: 'Çok fazla istek' });
   try {
@@ -33,9 +57,13 @@ module.exports = async (req, res) => {
       .map(m => ({ role: m.role, content: m.content.slice(0, 2000) }));
     while (messages.length && messages[0].role !== 'user') messages.shift();
     if (!messages.length || messages[messages.length - 1].role !== 'user') throw new Error('messages');
+    if (GKEY) {
+      const text = await askGemini(messages);
+      return text ? res.status(200).json({ text }) : res.status(502).json({ error: 'api' });
+    }
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': KEY, 'anthropic-version': '2023-06-01' },
+      headers: { 'content-type': 'application/json', 'x-api-key': AKEY, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({ model: MODEL, max_tokens: 600, system: SYSTEM, messages })
     });
     const j = await r.json();
