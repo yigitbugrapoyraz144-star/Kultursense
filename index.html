@@ -694,6 +694,10 @@ html:has(#mg.mfull){overflow:hidden}
 #ydlg .yopts small{color:var(--soft);font-size:15px;line-height:1.35}
 #ydlg .yskip{display:block;margin:16px auto 0;background:none;border:0;color:var(--soft);font:inherit;font-size:16px;text-decoration:underline;cursor:pointer;padding:8px}
 @media(max-width:480px){#ydlg{padding:16px}#ydlg .yhead{margin-bottom:12px}#ydlg .yhead p{font-size:15px}#ydlg .yopts{grid-template-columns:1fr;gap:8px}#ydlg .yopts button{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:2px;padding:10px 14px}#ydlg .yopts b{font-size:18px}#ydlg .yopts small{font-size:14px}#ydlg .yskip{margin-top:8px}#ydlg .yi{margin:0;width:40px;height:40px}#ydlg .yopts small{flex-basis:100%}#ydlg h2{font-size:24px}#ydlg .yhead svg{width:56px;height:56px}}
+
+html[data-age] section.band,html[data-age] footer.band,html[data-age] .adultbar,html[data-age] #links>a:not([data-ask]),html[data-age] #loginb,html[data-age] #regb{display:none!important}
+html[data-age="56"] #minikler,html[data-age="79"] #oyunlar,html[data-age="1014"] #macera{display:block!important;min-height:calc(100vh - 72px)}
+html[data-age="79"] #tiles [data-go="macera"],html[data-age="79"] #tiles [data-go="mini"]{display:none!important}
 </style>
 </head>
 <body>
@@ -1012,7 +1016,6 @@ html:has(#mg.mfull){overflow:hidden}
     <button type="button" data-y="1014"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="3"/><path d="M7 13h4M9 11v4M15 12h.01M18 14h.01"/></svg></span><b>10-14 yaş</b><small>5-8. sınıf: 3D oyunlar ve Dijital macera</small></button>
     <button type="button" data-y="ad"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/></svg></span><b>Aile ya da öğretmenim</b><small>Giriş yap, çocuğun ilerlemesini gör</small></button>
   </div>
-  <button type="button" class="yskip" id="yskip">Şimdilik geç</button>
 </dialog>
 <dialog id="dlg" aria-labelledby="dt">
   <div class="dh">
@@ -2113,12 +2116,22 @@ if(window.claude&&window.claude.use){
 
 /* ---------- Yaş seçimi ---------- */
 (()=>{const y=document.getElementById('ydlg');if(!y||!y.showModal)return;
- const go=v=>{y.close();
-  if(v==='ad'){const b=document.getElementById('loginb');if(b)setTimeout(()=>b.click(),150);return}
-  const id=v==='56'?'minikler':v==='79'?'oyunlar':v==='1014'?'macera':null;
-  if(id)setTimeout(()=>{const t=document.getElementById(id);if(t){t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+id)}},120)};
+ const SEC={'56':'minikler','79':'oyunlar','1014':'macera'};
+ const OKGO={'56':['mini','settings'],'79':['yz','fake','map','prompt','race','test','settings'],'1014':['macera','settings']};
+ const hasAcct=()=>{try{return !!(localStorage.getItem('kultursense-session')||sessionStorage.getItem('kultursense-session'))}catch(e){return false}};
+ const lock=v=>{document.documentElement.dataset.age=v;const id=SEC[v];history.replaceState(null,'','#'+id);setTimeout(()=>scrollTo(0,0),50)};
+ // Yaş seçildiyse başka bölüme geçişi engelle
+ document.addEventListener('click',e=>{const v=document.documentElement.dataset.age;if(!v)return;
+  const a=e.target.closest('a[href^="#"]');if(a&&!a.hasAttribute('data-ask')){const h=a.getAttribute('href').slice(1);if(h&&h!==SEC[v]){e.preventDefault();e.stopImmediatePropagation();scrollTo({top:0,behavior:'smooth'})}return}
+  const g=e.target.closest('[data-go]');if(g&&!OKGO[v].includes(g.dataset.go)&&['macera','yz','fake','map','prompt','race','test','mini'].includes(g.dataset.go)){e.preventDefault();e.stopImmediatePropagation()}},true);
+ addEventListener('hashchange',()=>{const v=document.documentElement.dataset.age;if(v&&location.hash!=='#'+SEC[v])history.replaceState(null,'','#'+SEC[v])});
+ let picked=0;
+ y.addEventListener('close',()=>{if(!picked&&!hasAcct())setTimeout(()=>{if(!y.open)y.showModal()},0)});
+ const go=v=>{picked=1;y.close();
+  if(v==='ad'){const b=document.getElementById('loginb');if(b)setTimeout(()=>{b.click();const ad=document.getElementById('adlg');ad.addEventListener('close',()=>{setTimeout(()=>{if(!hasAcct()&&!y.open){picked=0;y.showModal()}},50)},{once:true})},150);return}
+  lock(v)};
  y.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>go(b.dataset.y));
- document.getElementById('yskip').onclick=()=>go('skip');
+ y.addEventListener('cancel',e=>e.preventDefault());
  let acct=null;try{acct=localStorage.getItem('kultursense-session')||sessionStorage.getItem('kultursense-session')}catch(e){}
  if(!acct&&!document.querySelector('dialog[open]'))y.showModal();
 })();
