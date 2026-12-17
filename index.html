@@ -983,6 +983,30 @@ details.mgel[open] summary{margin-bottom:8px}
 
 /* QR kartı sadece bilgisayarda: telefon ve tablette gizli */
 @media (max-width:1024px),(pointer:coarse),(hover:none){.qrcard{display:none!important}}
+/* Renkli çocuk sertifikası */
+.cert.ck{border:10px solid transparent;border-radius:26px;padding:22px 18px 18px;background:linear-gradient(#fff,#fbf7ff) padding-box,linear-gradient(120deg,#7c3aed,#ec4899,#f59e0b,#10b981,#3b82f6,#7c3aed) border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ck>*{position:relative;z-index:1}
+.ck .ckconf{position:absolute;inset:0;z-index:0;pointer-events:none}
+.ck .ckconf i{position:absolute;width:12px;height:12px;border-radius:3px;background:var(--c);opacity:.35;transform:rotate(var(--r))}
+.ck .ckconf i:nth-child(3n){border-radius:50%;width:10px;height:10px}
+.ck .ckbrand{margin:0;font:700 14px "Nunito",sans-serif;letter-spacing:.5px;color:#7c3aed!important}
+.ck .ckhead{display:inline-flex;align-items:flex-end;gap:2px;margin:6px 0 0}
+.ck .ckowl{width:clamp(96px,16vw,130px);height:clamp(96px,16vw,130px);filter:drop-shadow(0 6px 10px rgba(91,35,184,.25))}
+.ck .ckhead .big-e{font-size:clamp(40px,6vw,56px);line-height:1}
+.ck .cktit{margin:4px 0 0;font:800 clamp(38px,6vw,60px)/1 "Baloo 2",sans-serif;color:#7c3aed}
+.ck .cksub{margin:6px 0 4px;font:800 clamp(20px,3vw,28px)/1.2 "Baloo 2",sans-serif;color:#db2777!important}
+.ck .nm{color:#3a2470}
+.ck .ckbad{list-style:none;padding:0;margin:10px auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:560px}
+.ck .ckbad li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;font:700 15px "Nunito",sans-serif;color:#3a2470;text-align:left;background:#f3ecff}
+.ck .ckbad li:nth-child(2){background:#ffe8f3}.ck .ckbad li:nth-child(3){background:#e3f4ff}.ck .ckbad li:nth-child(4){background:#fff3d6}
+.ck .ckbad span{font-size:22px}
+.ck .ckdone{font-size:14px;margin:4px 0}
+.ck .ckfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:12px;padding-top:10px;border-top:2px dashed #e4d6ff}
+.ck .ckfoot>div{display:flex;flex-direction:column;align-items:center;gap:2px;color:#3a2470}
+.ck .ckfoot small{color:var(--soft);font-size:12px}
+.ck .cksig b{font:700 20px "Baloo 2",sans-serif;color:#7c3aed}
+@media (max-width:520px){.ck .ckbad{grid-template-columns:1fr}.ck .crib{font-size:16px;padding:8px 14px}.cert.ck{border-width:7px;padding:16px 10px}}
+@media print{body.printing .cert.ck{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -1951,13 +1975,23 @@ function startFinal(){
 function showCert(n){
  const h=heroI!=null?HEROES[heroI]:DEFH,d=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
  $('as').textContent=n!=null?`${n} / 10 doğru`:'';adots.innerHTML='';
- abody.innerHTML=`<div class="cert"><div class="cstar" aria-hidden="true">⭐ ⭐ ⭐</div><div class="cowl"><svg width="84" height="84" aria-hidden="true"><use href="#owl"/></svg><span class="big-e" aria-hidden="true">${h[0]}</span></div><p>KültürSense</p><h3>Dijital Rehber Sertifikası</h3><div class="crib">Akıllı Baykuş’un Yıldız Öğrencisi</div><div class="nm" id="cname"></div><p class="cslo">Hu hu! Artık Sağduyu’nun yıldız öğrencisisin. Yapay zekâyı akıllıca, kültürünü gururla kullan! 🦉⭐</p><p>${adv.done.length===10?'10 oyunu ve Büyük Final’i':'Büyük Final’i'} başarıyla tamamladı.<br>Kahramanı: ${esc(h[1])} · ${esc(d)}</p></div>
+ abody.innerHTML=`<div class="cert ck"><div class="ckconf" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${(i*53)%97}%;top:${(i*37)%93}%;--c:${['#7c3aed','#ec4899','#f59e0b','#10b981','#3b82f6','#ef4444'][i%6]};--r:${i*29}deg"></i>`).join('')}</div>
+ <p class="ckbrand">KültürSense · Başarı Sertifikası</p>
+ <div class="ckhead"><svg class="ckowl" viewBox="0 0 64 64" aria-hidden="true"><use href="#owl"/></svg><span class="big-e" aria-hidden="true">${h[0]}</span></div>
+ <h3 class="cktit">Tebrikler!</h3>
+ <p class="cksub">İnterneti doğru kullanmayı öğrendin! 🎉</p>
+ <div class="crib">Akıllı Baykuş’un Yıldız Öğrencisi</div>
+ <div class="nm" id="cname"></div>
+ <ul class="ckbad"><li><span>🔍</span>Bilgiyi araştırırım</li><li><span>🔒</span>Bilgimi korurum</li><li><span>🤖</span>Yapay zekâyı akıllıca kullanırım</li><li><span>🏛️</span>Kültürüme sahip çıkarım</li></ul>
+ <p class="cslo">Hu hu! Artık Sağduyu’nun yıldız öğrencisisin. 🦉⭐</p>
+ <p class="ckdone">${adv.done.length===10?'10 oyunu ve Büyük Final’i':'Büyük Final’i'} başarıyla bitirdi · Kahramanı: ${esc(h[1])}</p>
+ <div class="ckfoot"><div><b>${esc(d)}</b><small>Tarih</small></div><div class="cksig"><svg width="34" height="34" aria-hidden="true"><use href="#owl"/></svg><b>Sağduyu</b><small>Akıllı baykuş</small></div></div></div>
  <div class="noprint cadd"><label>Adını yaz (sadece adın, soyadı yazma)<input class="namei" id="cin" maxlength="24" autocomplete="off" placeholder="Örnek: Ayşe"></label><button type="button" class="btn p" id="cadd">⭐ Adımı panoya yaz</button><p class="small" id="cmsg">Adın sertifikaya ve bu cihazdaki Yıldız Öğrenciler panosuna yazılır.</p></div>`;
  $('cin').oninput=e=>{$('cname').textContent=e.target.value};
  $('cadd').onclick=()=>{const nm=$('cin').value.trim().replace(/\s+/g,' ');if(!nm){$('cmsg').textContent='Önce adını yaz, sonra bas. 🙂';$('cin').focus();return}
   if(!SW.some(x=>x.n===nm&&x.d===d)){SW.push({n:nm,e:h[0],d,s:Object.values(adv.stars||{}).reduce((a,b)=>a+(+b||0),0),f:n==null?null:n});if(SW.length>60)SW=SW.slice(-60);store(SWK,SW);drawWall()}
   $('cadd').disabled=true;$('cadd').textContent='✅ Panoya yazıldı';$('cmsg').textContent='Tebrikler '+nm+'! Adın Yıldız Öğrenciler panosunda. 🎉';
-  if(window.__say)__say('Hu hu! Tebrikler '+nm+'! Adın yıldız öğrenciler panosuna yazıldı!')};if(window.__say)setTimeout(()=>__say('Hu hu! Tebrikler! Artık akıllı baykuşun yıldız öğrencisisin!'),400);
+  if(window.__say)__say('Hu hu! Tebrikler '+nm+'! Adın yıldız öğrenciler panosuna yazıldı!')};if(window.__say)setTimeout(()=>__say('Hu hu! Tebrikler! İnterneti doğru kullanmayı öğrendin! Artık akıllı baykuşun yıldız öğrencisisin!'),400);
  aalt.textContent=n==null?'Finali yeniden oyna':'Kapat';aalt.hidden=false;aalt.onclick=()=>n==null?startFinal():adlg.close();
  anext.textContent='Yazdır';anext.hidden=false;anext.onclick=()=>{document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)};
 }
