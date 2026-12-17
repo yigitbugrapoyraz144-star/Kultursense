@@ -703,14 +703,13 @@ html[data-age="79"] #tiles [data-go="macera"],html[data-age="79"] #tiles [data-g
 @keyframes tcur{50%{opacity:0}}
 
 /* uçan baykuş */
-#flyowl{position:fixed;left:0;top:0;width:64px;height:64px;z-index:40;cursor:pointer;display:none;border:0;background:none;padding:0;filter:drop-shadow(0 6px 8px rgb(30 10 60/.25))}
-html[data-age] #flyowl{display:block}
-#flyowl svg{width:64px;height:64px;display:block}
-#flyowl .w{position:absolute;top:30px;width:26px;height:14px;border-radius:50%;background:#5b2bb0;transform-origin:center top}
-#flyowl .w.l{left:-12px;transform-origin:right center}#flyowl .w.r{right:-12px;transform-origin:left center}
+#flyowl{position:fixed;left:0;top:0;width:120px;height:120px;z-index:40;cursor:pointer;display:block;border:0;background:none;padding:0;filter:drop-shadow(0 6px 8px rgb(30 10 60/.25))}
+#flyowl svg{width:120px;height:120px;display:block}
+#flyowl .w{position:absolute;top:56px;width:50px;height:26px;border-radius:50%;background:#9b6cf0;border:2px solid #fff;transform-origin:center top}
+#flyowl .w.l{left:-22px;transform-origin:right center}#flyowl .w.r{right:-22px;transform-origin:left center}
 #flyowl.fly .w.l{animation:flapL .22s ease-in-out infinite alternate}#flyowl.fly .w.r{animation:flapR .22s ease-in-out infinite alternate}
 @keyframes flapL{from{transform:rotate(25deg)}to{transform:rotate(-35deg)}}@keyframes flapR{from{transform:rotate(-25deg)}to{transform:rotate(35deg)}}
-#flyowl .tip{position:absolute;bottom:68px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font:600 14px/1.2 inherit;opacity:0;transition:opacity .2s}
+#flyowl .tip{position:absolute;bottom:124px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font:600 14px/1.2 inherit;opacity:0;transition:opacity .2s}
 #flyowl.perch .tip{opacity:1}
 @media (prefers-reduced-motion:reduce){#flyowl.fly .w{animation:none}}
 /* yaşa göre sevilen şeyler */
@@ -731,6 +730,7 @@ html[data-age="56"] .fav button{width:112px}html[data-age="56"] .fav button span
 :root[data-theme=dark] #ydlg .yp{filter:saturate(.9);background:color-mix(in srgb,var(--yb) 22%,var(--card))}
 @media(max-width:480px){#ydlg .yp{height:56px;font-size:32px;margin-bottom:4px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) #ydlg .yp{background:color-mix(in srgb,var(--yb) 22%,var(--card))}}
+@media(max-width:600px){#flyowl,#flyowl svg{width:84px;height:84px}#flyowl .w{top:40px;width:36px;height:18px}#flyowl .w.l{left:-16px}#flyowl .w.r{right:-16px}#flyowl .tip{bottom:88px}}
 </style>
 </head>
 <body>
@@ -2212,14 +2212,14 @@ o.innerHTML='<i class="w l"></i><i class="w r"></i><svg aria-hidden="true"><use 
 document.body.appendChild(o);
 o.onclick=()=>{const f=document.getElementById('fab');if(f)f.click()};
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let x=innerWidth-90,y=110;const place=()=>o.style.transform='translate('+x+'px,'+y+'px)';place();
-const fly=()=>{if(!document.documentElement.dataset.age||document.hidden||rm){setTimeout(fly,3000);return}
- const W=innerWidth-80,H=innerHeight-160,nx=20+Math.random()*(W-20),ny=90+Math.random()*Math.max(40,H-90),steps=[];
+let x=innerWidth-160,y=120;const place=()=>o.style.transform='translate('+x+'px,'+y+'px)';place();
+const fly=()=>{if(document.hidden||rm){setTimeout(fly,3000);return}
+ const W=innerWidth-140,H=innerHeight-220,nx=20+Math.random()*(W-20),ny=90+Math.random()*Math.max(40,H-90),steps=[];
  for(let k=0;k<=8;k++){const t=k/8,px=x+(nx-x)*t,py=y+(ny-y)*t+Math.sin(t*Math.PI*2)*30,flip=nx<x?' scaleX(-1)':'';steps.push({transform:'translate('+px+'px,'+py+'px)'+flip})}
  o.classList.remove('perch');o.classList.add('fly');
  const a=o.animate(steps,{duration:2600+Math.random()*1200,easing:'ease-in-out'});
  a.onfinish=()=>{x=nx;y=ny;place();o.classList.remove('fly');o.classList.add('perch');setTimeout(()=>o.classList.remove('perch'),2500);setTimeout(fly,5000+Math.random()*4000)}};
-addEventListener('resize',()=>{x=Math.min(x,innerWidth-80);y=Math.min(y,innerHeight-80);place()});
+addEventListener('resize',()=>{x=Math.min(x,innerWidth-140);y=Math.min(y,innerHeight-140);place()});
 setTimeout(fly,2000);
 })();
 </script>
