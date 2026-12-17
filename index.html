@@ -938,6 +938,17 @@ details.mgel[open] summary{margin-bottom:8px}
 #adlg #abody .g3 .g3t{font:700 clamp(18px,2vw,26px)/1.35 "Baloo 2",Nunito,sans-serif;padding:14px 18px;border-radius:16px;text-align:center}
 @media (max-width:520px){#adlg #abody .g3:not(.qlow) .g3q{padding:8px 10px;border-width:2px}#adlg #abody .g3:not(.qlow) .g3q p{font-size:17px}#adlg #abody .g3 .g3q .spk{width:40px;height:40px}#adlg #abody .g3 .g3hud{font-size:15px;padding:6px 12px}}
 @media (orientation:landscape) and (max-height:560px){#adlg #abody .g3:not(.qlow) .g3q{padding:6px 12px;border-width:2px}#adlg #abody .g3:not(.qlow) .g3q p{font-size:18px}#adlg #abody .g3 .g3q .spk{width:38px;height:38px}#adlg #abody .g3 .g3hud{font-size:15px;padding:5px 12px}#adlg #abody .g3 .g3t{font-size:17px;padding:8px 12px}}
+
+/* Sertifika sloganı */
+.cert{position:relative;overflow:hidden;background:linear-gradient(#fff,#fbf8ff)}
+.cert .cstar{font-size:26px;letter-spacing:6px;margin-bottom:4px}
+.cert .cowl{display:inline-flex;align-items:flex-end;gap:4px;margin-bottom:4px}
+.cert .cowl .big-e{font-size:44px;line-height:1}
+.cert .crib{display:inline-block;margin:10px auto 6px;padding:8px 26px;background:#ffcd3c;color:#3a2470;font:700 clamp(18px,2.4vw,24px)/1.2 "Baloo 2",sans-serif;border-radius:8px;position:relative;box-shadow:0 3px 0 #e0a800}
+.cert .crib::before,.cert .crib::after{content:"";position:absolute;top:8px;border:14px solid #f2b400;z-index:-1}
+.cert .crib::before{left:-18px;border-left-color:transparent}
+.cert .crib::after{right:-18px;border-right-color:transparent}
+.cert .cslo{color:#5b23b8!important;font-weight:700;font-size:18px;margin:8px auto;max-width:520px}
 </style>
 </head>
 <body>
@@ -1792,9 +1803,9 @@ function renderAdv(){
  $('hpick').onclick=pickHero;if(window.__ext){dDraw();togetherDraw()}
  $('path').innerHTML=LV.map((l,i)=>{const op=unlocked(i),st=adv.stars[i]||0,dn=adv.done.includes(i);
   return `<li><button class="lv${dn?' done':''}" type="button" data-i="${i}" ${op?'':'disabled'} aria-label="Oyun ${i+1}: ${esc(l.t)}${op?'':', kilitli'}"><span class="n">${op?'':lockI}Oyun ${i+1}<span class="s">${dn?[0,1,2].map(k=>miniStar(k<st)).join(''):''}</span></span><b>${esc(l.t)}</b><small class="gel"><span>💪 Ne kazanırsın?</span>${esc(l.g)}</small><small class="gel kf"><span>🌷 Kültür köşesi</span>${esc(l.kf)}</small></button></li>`}).join('')
- +`<li><button class="lv fin" type="button" data-i="f" ${finalOpen()?'':'disabled'}><span class="n">${finalOpen()?'':lockI}Büyük Final</span><b>Dijital Rehber sınavı</b><small class="gel"><span>💪 Ne kazanırsın?</span>Hepsini birleştir, sertifikanı kap! 🏅</small><small class="gel kf"><span>🌷 Kültür köşesi</span>Teknoloji + kültür = Dijital rehber sensin!</small>${finalOpen()?'':'<small>10 oyunu bitir, kapı açılsın! 🔓</small>'}</button></li>`;
+ +`<li><button class="lv fin" type="button" data-i="f" ${finalOpen()?'':'disabled'}><span class="n">${finalOpen()?'':lockI}Büyük Final</span><b>Dijital Rehber sınavı</b><small class="gel"><span>💪 Ne kazanırsın?</span>Akıllı baykuşun yıldız öğrencisi olmak ister misin? 🦉⭐</small><small class="gel kf"><span>🌷 Kültür köşesi</span>Teknoloji + kültür = Dijital rehber sensin!</small>${finalOpen()?'':'<small>10 oyunu bitir, kapı açılsın! 🔓</small>'}</button></li>`;
 }
-$('path').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;if(heroI==null){pickHero(b.dataset.i);return}b.dataset.i==='f'?startFinal():startLevel(+b.dataset.i)});
+$('path').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;if(heroI==null){pickHero(b.dataset.i);return}b.dataset.i==='f'?(adv.cert?(aOpen('Sertifikan'),showCert()):startFinal()):startLevel(+b.dataset.i)});
 let aTimer=null,aRun=null;
 function aStop(){clearInterval(aTimer);aTimer=null;stopSpeak();typeof g3Stop==='function'&&g3Stop()}
 adlg.addEventListener('close',()=>{aStop();document.body.classList.remove('printing')});
@@ -1905,10 +1916,10 @@ function startFinal(){
 function showCert(n){
  const h=heroI!=null?HEROES[heroI]:DEFH,d=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
  $('as').textContent=n!=null?`${n} / 10 doğru`:'';adots.innerHTML='';
- abody.innerHTML=`<div class="cert"><div class="big-e" aria-hidden="true">${h[0]}</div><p>KültürSense</p><h3>Dijital Rehber Sertifikası</h3><div class="nm" id="cname"></div><p>${adv.done.length===10?'10 oyunu ve Büyük Final’i':'Büyük Final’i'} başarıyla tamamladı.<br>Kahramanı: ${esc(h[1])} · ${esc(d)}</p></div>
+ abody.innerHTML=`<div class="cert"><div class="cstar" aria-hidden="true">⭐ ⭐ ⭐</div><div class="cowl"><svg width="84" height="84" aria-hidden="true"><use href="#owl"/></svg><span class="big-e" aria-hidden="true">${h[0]}</span></div><p>KültürSense</p><h3>Dijital Rehber Sertifikası</h3><div class="crib">Akıllı Baykuş’un Yıldız Öğrencisi</div><div class="nm" id="cname"></div><p class="cslo">Hu hu! Artık Sağduyu’nun yıldız öğrencisisin. Yapay zekâyı akıllıca, kültürünü gururla kullan! 🦉⭐</p><p>${adv.done.length===10?'10 oyunu ve Büyük Final’i':'Büyük Final’i'} başarıyla tamamladı.<br>Kahramanı: ${esc(h[1])} · ${esc(d)}</p></div>
  <label class="noprint">Sertifikadaki ad (isteğe bağlı, hiçbir yere kaydedilmez)<input class="namei" id="cin" maxlength="40" autocomplete="off"></label>`;
- $('cin').oninput=e=>{$('cname').textContent=e.target.value};
- aalt.textContent='Kapat';aalt.hidden=false;aalt.onclick=()=>adlg.close();
+ $('cin').oninput=e=>{$('cname').textContent=e.target.value};if(window.__say)setTimeout(()=>__say('Hu hu! Tebrikler! Artık akıllı baykuşun yıldız öğrencisisin!'),400);
+ aalt.textContent=n==null?'Finali yeniden oyna':'Kapat';aalt.hidden=false;aalt.onclick=()=>n==null?startFinal():adlg.close();
  anext.textContent='Yazdır';anext.hidden=false;anext.onclick=()=>{document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)};
 }
 renderAdv();render();
@@ -2578,7 +2589,7 @@ const KB=[
 [['yapay zeka kultur','kulture etkisi','kulturu bozar','kulturu korur'],'Yapay zekâ kültürümüzü tanıtmak ve korumak için kullanılabilir, ama yanlış bilgi de üretebilir. Örneğin geleneksel bir sanatı yanlış anlatabilir. Bu yüzden kültürel bilgileri müzeler, ansiklopediler ve öğretmenlerinden kontrol etmelisin.'],
 [['kultursense','site ne','bu site','proje','tubitak','kim yapti'],'KültürSense, ortaokul öğrencilerine yapay zekâyı doğru, güvenli ve kültürel değerlere uygun kullanmayı oyunlarla öğreten bir TÜBİTAK 2204-A projesidir. Hazırlayan Yiğit Buğra Poyraz, danışmanı Burak Turgut, okulu RİZE BİST MTAL.'],
 [['hangi oyun','oyunlar','ne var','bolumler','neler var'],'Sitede şunlar var: Dijital macera (10 oyun ve Büyük Final), İnsan mı yapay zekâ mı?, Sahte görüntü avı, Kültür haritası, İstem atölyesi, Sınıf yarışması, Bilgi ölçer ve 5-6 yaş için Minikler köşesi.'],
-[['macera','10 oyun','buyuk final','sertifika'],'Dijital macerada önce bir kahraman seçersin, sonra 10 oyundan istediğine girersin; sıra yoktur. İstediğin zaman Büyük Final’e katılıp Dijital Rehber sertifikanı alabilirsin.'],
+[['macera','10 oyun','buyuk final','sertifika'],'Dijital macerada önce bir kahraman seçersin, sonra 10 oyunu sırayla oynarsın; bir oyunu geçince sıradaki açılır. Hepsini bitirince Büyük Final’e girersin. Finali geçersen Dijital Rehber sertifikanı alır, akıllı baykuşun yıldız öğrencisi olursun!'],
 [['insan mi yapay zeka mi','kim yazdi'],'“İnsan mı, yapay zekâ mı?” oyununda bir yazıyı okuyup kimin yazdığını tahmin edersin. İpucu: insan yazılarında kişisel anılar ve duygular olur, yapay zekâ yazıları çoğu zaman genel ve kusursuz görünür.'],
 [['harita','sehir','damga'],'Kültür haritasında 16 şehrin kültürel mirasını keşfeder, her şehirde damga toplarsın. Ülkemizin farklı bölgelerinin zenginliğini görmek için güzel bir oyun.'],
 [['yarisma','sinif','takim','akilli tahta'],'Sınıf yarışması, akıllı tahtada takımlar hâlinde oynanır. Öğretmenin soruyu gösterir, takımlar sırayla cevap verip puan toplar.'],
