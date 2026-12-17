@@ -820,6 +820,9 @@ header{display:none!important}
 #abody.quiz .fb{background:#fff;border:0;border-radius:18px;font-size:clamp(17px,1.6vw,20px);padding:16px 20px}
 @media(max-width:640px){#abody.quiz{padding:14px}#abody.quiz>.qhead svg{width:56px;height:56px}}
 @media (prefers-reduced-motion:reduce){#abody.quiz>.qhead svg{animation:none}}
+#adlg #abody .g3.qlow .g3q{top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom));left:50%!important;right:auto!important;transform:translateX(-50%);width:min(860px,calc(100% - 32px));padding:14px 20px;border-radius:20px;background:#fff;box-shadow:0 6px 0 rgba(29,18,48,.15);align-items:center}
+#adlg #abody .g3.qlow .g3q p{text-align:center;font-size:clamp(19px,2.6vw,30px)!important;line-height:1.3}
+@media (max-height:560px){#adlg #abody .g3.qlow .g3q{bottom:calc(6px + env(safe-area-inset-bottom));padding:6px 12px;border-radius:14px;width:min(640px,calc(100% - 24px))}#adlg #abody .g3.qlow .g3q p{font-size:16px!important}#adlg #abody .g3.qlow .g3q .spk{width:34px;height:34px}#adlg #abody .g3.qlow .g3hud{display:none}}
 </style>
 </head>
 <body>
@@ -2199,7 +2202,7 @@ const TAP={
   clear(G){G.curRing&&G.S.remove(G.curRing)}}
 };
 function playTap(mode,items,o){
- const M_=TAP[mode],G=g3Start(M_.env||'day');G.C.position.set(...M_.cam);G.C.lookAt(...M_.look);
+ const M_=TAP[mode],G=g3Start(M_.env||'day');if(mode==='balloons')document.querySelector('#abody .g3').classList.add('qlow');G.C.position.set(...M_.cam);G.C.lookAt(...M_.look);
  $('g3h').textContent=M_.intro;let objs=[];
  g3Rounds(items,{...o,show(it,ans){const opts=it.keep||it.scene||it.three?it.o.slice():shuffle(it.o);g3Q((it.scene?it.scene+': ':'')+it.q,sayIt(it,opts));
   G.cur=opts;objs=M_.build(opts,G);objs.forEach((g,k)=>{g.userData.k=k;if(g.parent!==G.curRing)G.S.add(g)});G.pick=objs;G.lock=false;
