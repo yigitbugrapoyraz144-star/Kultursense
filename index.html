@@ -679,6 +679,21 @@ html:has(#mg.mfull){overflow:hidden}
 .qrcard b{display:block;font-family:'Baloo 2',sans-serif;font-size:20px;line-height:1.2;color:#3a1580}
 .qrcard span{display:block;font-size:15px;line-height:1.4;margin:4px 0}.qrcard small{font-weight:700;color:#5b23b8;font-size:14px}
 @media(max-width:520px){.qrcard{gap:12px;padding:10px 14px 10px 10px}.qrcard .qrimg{width:96px;height:96px}.qrcard b{font-size:18px}.qrcard span{font-size:14px}}
+
+#ydlg{width:min(560px,calc(100% - 24px));padding:24px}
+#ydlg .yhead{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+#ydlg .yhead svg{flex:none}
+#ydlg h2{margin:0;font-size:28px;line-height:1.15}
+#ydlg .yhead p{margin:4px 0 0;color:var(--soft);font-size:17px}
+#ydlg .yopts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ydlg .yopts button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--sf);color:var(--ink);text-align:left;cursor:pointer;font:inherit;transition:border-color .15s,background-color .15s,transform .1s}
+#ydlg .yopts button:hover,#ydlg .yopts button:focus-visible{border-color:var(--p);background:var(--pl);outline:none}
+#ydlg .yopts button:active{transform:scale(.98)}
+#ydlg .yi{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--pl);color:var(--p);margin-bottom:4px}
+#ydlg .yopts b{font-size:20px}
+#ydlg .yopts small{color:var(--soft);font-size:15px;line-height:1.35}
+#ydlg .yskip{display:block;margin:16px auto 0;background:none;border:0;color:var(--soft);font:inherit;font-size:16px;text-decoration:underline;cursor:pointer;padding:8px}
+@media(max-width:480px){#ydlg{padding:16px}#ydlg .yhead{margin-bottom:12px}#ydlg .yhead p{font-size:15px}#ydlg .yopts{grid-template-columns:1fr;gap:8px}#ydlg .yopts button{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:2px;padding:10px 14px}#ydlg .yopts b{font-size:18px}#ydlg .yopts small{font-size:14px}#ydlg .yskip{margin-top:8px}#ydlg .yi{margin:0;width:40px;height:40px}#ydlg .yopts small{flex-basis:100%}#ydlg h2{font-size:24px}#ydlg .yhead svg{width:56px;height:56px}}
 </style>
 </head>
 <body>
@@ -989,6 +1004,16 @@ html:has(#mg.mfull){overflow:hidden}
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="ydlg" aria-labelledby="yt">
+  <div class="yhead"><svg width="72" height="72" aria-hidden="true"><use href="#owl"/></svg><div><h2 id="yt">Merhaba! Kaç yaşındasın?</h2><p>Sana en uygun oyunlara götüreyim.</p></div></div>
+  <div class="yopts">
+    <button type="button" data-y="56"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M8 21c0-3 1.8-5 4-5s4 2 4 5"/></svg></span><b>5-6 yaş</b><small>Okul öncesi ve 1. sınıf: resimli, sesli oyunlar</small></button>
+    <button type="button" data-y="79"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13"/><path d="M4 19h16M9 9h6M9 13h4"/></svg></span><b>7-9 yaş</b><small>1-4. sınıf: kolay, eğlenceli oyunlar</small></button>
+    <button type="button" data-y="1014"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="3"/><path d="M7 13h4M9 11v4M15 12h.01M18 14h.01"/></svg></span><b>10-14 yaş</b><small>5-8. sınıf: 3D oyunlar ve Dijital macera</small></button>
+    <button type="button" data-y="ad"><span class="yi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/></svg></span><b>Aile ya da öğretmenim</b><small>Giriş yap, çocuğun ilerlemesini gör</small></button>
+  </div>
+  <button type="button" class="yskip" id="yskip">Şimdilik geç</button>
+</dialog>
 <dialog id="dlg" aria-labelledby="dt">
   <div class="dh">
     <div class="dtop"><h3 id="dt"></h3><button class="x" id="dx" type="button" aria-label="Kapat">×</button></div>
@@ -2082,6 +2107,20 @@ if(window.claude&&window.claude.use){
  fetch(API,{method:'GET'}).then(r=>{if(r.ok)mode='server'}).catch(()=>{});
 }
 }
+
+/* ---------- Yaş seçimi ---------- */
+(()=>{const y=document.getElementById('ydlg');if(!y||!y.showModal)return;
+ const go=v=>{try{sessionStorage.setItem('ks-yas',v)}catch(e){}y.close();
+  if(v==='ad'){const b=document.getElementById('loginb');if(b)setTimeout(()=>b.click(),150);return}
+  const id=v==='56'||v==='79'?'minikler':v==='1014'?'oyunlar':null;
+  if(id)setTimeout(()=>{const t=document.getElementById(id);if(t){t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+id)}},120)};
+ y.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>go(b.dataset.y));
+ document.getElementById('yskip').onclick=()=>go('skip');
+ y.addEventListener('cancel',()=>{try{sessionStorage.setItem('ks-yas','skip')}catch(e){}});
+ let seen=null;try{seen=sessionStorage.getItem('ks-yas')}catch(e){}
+ const deep=location.hash&&location.hash.length>1;
+ if(!seen&&!deep&&!document.querySelector('dialog[open]'))y.showModal();
+})();
 </script>
 </body>
 </html>
