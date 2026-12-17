@@ -915,6 +915,19 @@ details.mgel[open] summary{margin-bottom:8px}
 .ylisten:active{transform:scale(.96)}
 @keyframes ylp{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--p) 18%,transparent)}}
 @media (prefers-reduced-motion:reduce){.ylisten,.cmic.on{animation:none}}
+.ctalk{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 16px 0;min-height:52px;border-radius:14px;border:0;background:#1f9d55;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 #157a40}
+.ctalk[hidden]{display:none}
+.ctalk+.cnote,.tstat+.ctalk{margin-top:8px}
+.ctalk{margin-bottom:4px}
+.ctalk:active{transform:translateY(2px);box-shadow:0 1px 0 #157a40}
+.ctalk.on{background:#e5484d;box-shadow:0 3px 0 #b3363a}
+.chat[data-age="56"] .ctalk,.chat[data-age="79"] .ctalk{min-height:64px;font-size:21px}
+.tstat{margin:8px 16px 0;padding:12px;border-radius:14px;background:var(--pl);color:var(--p);text-align:center;font-size:19px;font-weight:700;cursor:pointer}
+.tstat[hidden]{display:none}
+.tstat[data-m="listen"]{background:#e7f7ee;color:#157a40;animation:tsp 1.2s ease-in-out infinite}
+@keyframes tsp{50%{box-shadow:0 0 0 6px rgba(31,157,85,.18)}}
+.chat.talking .sug{display:none}
+@media (prefers-reduced-motion:reduce){.tstat{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1266,6 +1279,8 @@ details.mgel[open] summary{margin-bottom:8px}
   </div>
   <div class="msgs" id="msgs" aria-live="polite"><div class="m a">Merhaba! Ben baykuş Sağduyu. Yapay zekâ, iyi istem yazmak, sahte videolar ya da kültürel mirasımız hakkında ne merak ediyorsan sorabilirsin.</div></div>
   <div class="sug" id="sug"></div>
+  <p class="tstat" id="tstat" hidden role="status"></p>
+  <button class="ctalk" id="ctalk" type="button" hidden>🗣️ Sağduyu ile konuş</button>
   <p class="cnote">Adını, adresini ya da okulunu yazma. Sağduyu da yanılabilir; önemli bilgileri kaynaktan kontrol et.</p>
   <form class="cf" id="cf">
     <input id="ci" type="text" autocomplete="off" placeholder="Sorunu yaz…" aria-label="Sorun" maxlength="500">
@@ -2416,27 +2431,52 @@ document.querySelectorAll('[data-ask]').forEach(a=>a.addEventListener('click',e=
 form.addEventListener('submit',e=>{e.preventDefault();const t=inp.value.trim();if(t)ask(t)});
 /* Yaşa göre sohbet: küçüklere resimli sorular, sesli cevap ve mikrofon */
 const AGECHAT={
- '56':{hi:'Hu hu! Ben Sağduyu. Bir resme bas ya da mikrofona konuş!',ph:'Mikrofona bas, konuş 🎤',s:['🤖 Robot ne yapar?','🦉 Sen kimsin?','🎨 Ebru ne demek?','🎈 Bana bir bilmece sor']},
- '79':{hi:'Hu hu! Ben Sağduyu. Merak ettiğini sor; yazabilir ya da mikrofona konuşabilirsin!',ph:'Yaz ya da 🎤 bas',s:['🤖 Yapay zekâ nedir?','🦕 Yapay zekâ dinozor çizebilir mi?','🔒 Neleri paylaşmamalıyım?','🧩 Bana bir bilmece sor']},
+ '56':{hi:'Hu hu! Ben Sağduyu. Benimle konuşmak için yeşil düğmeye bas!',ph:'Mikrofona bas, konuş 🎤',s:['🤖 Robot ne yapar?','🦉 Sen kimsin?','🎨 Ebru ne demek?','🎈 Bana bir bilmece sor']},
+ '79':{hi:'Hu hu! Ben Sağduyu. Yeşil düğmeye bas, benimle konuş! İstersen yazabilirsin de.',ph:'Yaz ya da 🎤 bas',s:['🤖 Yapay zekâ nedir?','🦕 Yapay zekâ dinozor çizebilir mi?','🔒 Neleri paylaşmamalıyım?','🧩 Bana bir bilmece sor']},
  '1014':{hi:'Merhaba! Ben baykuş Sağduyu. Yapay zekâ, iyi istem yazmak, sahte videolar ya da kültürel mirasımız hakkında ne merak ediyorsan sor.',ph:'Sorunu yaz ya da 🎤 bas',s:SUG}};
 const ageNow=()=>document.documentElement.dataset.age||'';window.__chatAge=()=>chatAge();
 function chatAge(){const c=AGECHAT[ageNow()];if(!c)return null;
  if(hist.length===0){const f=msgs.querySelector('.m.a');if(f)f.textContent=c.hi;sug.innerHTML=c.s.map(x=>`<button type="button">${x}</button>`).join('');sug.hidden=false}
  inp.placeholder=c.ph;chat.dataset.age=ageNow();return c}
-window.__chatAfter=t=>{const a=ageNow();if((a==='56'||a==='79')&&canSpeak())speak(t);if(a==='56'){sug.hidden=false}};
+window.__chatAfter=t=>{const a=ageNow();if(window.__talking&&window.__talking())return;if((a==='56'||a==='79')&&canSpeak())speak(t);if(a==='56'){sug.hidden=false}};
 fab.addEventListener('click',()=>{const c=chatAge();if(c&&ageNow()==='56'&&hist.length===0&&canSpeak())speak(c.hi)});
 sug.addEventListener('click',()=>stopSpeak(),true);
-(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('cmic');if(!SR||!mic)return;mic.hidden=false;let rec=null;
- const stop=()=>{mic.classList.remove('on');mic.setAttribute('aria-label','Sesle sor');rec=null};
- mic.onclick=()=>{if(rec){rec.stop();return}if(busy)return;stopSpeak();
-  try{rec=new SR()}catch(e){return}rec.lang='tr-TR';rec.interimResults=true;rec.maxAlternatives=1;let txt='';
-  rec.onresult=e=>{txt=Array.from(e.results).map(r=>r[0].transcript).join(' ');inp.value=txt};
-  rec.onerror=e=>{stop();if(e.error==='not-allowed')add('e','Mikrofon izni verilmedi. İstersen yazarak sorabilirsin.')};
-  rec.onend=()=>{stop();const t=txt.trim();if(t)ask(t)};
-  mic.classList.add('on');mic.setAttribute('aria-label','Dinliyorum, bitirmek için bas');inp.value='';inp.placeholder='Dinliyorum… 👂';
-  try{rec.start()}catch(e){stop()}}})();
+/* Sesli sohbet: mikrofon ve eller serbest konuşma modu */
+function speakWait(t){return new Promise(res=>{let ok=0;const fin=()=>{if(!ok){ok=1;res()}};
+ if(tts){speak(t).then(fin,fin);return}if(!synth){fin();return}
+ synth.cancel();fx('hoot');const u=__fun(new SpeechSynthesisUtterance(t)),k=++SPK;u.onend=fin;u.onerror=fin;
+ setTimeout(()=>{if(k===SPK)synth.speak(u);else fin()},380);setTimeout(fin,4500+t.length*110)})}
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('cmic'),tb=$('ctalk'),st=$('tstat');if(!SR||!mic)return;mic.hidden=false;
+ let rec=null,talk=false,miss=0;
+ const listen=()=>new Promise(res=>{let txt='',r;try{r=new SR()}catch(e){res({err:'x'});return}rec=r;r.lang='tr-TR';r.interimResults=true;r.maxAlternatives=1;
+  r.onresult=e=>{txt=Array.from(e.results).map(x=>x[0].transcript).join(' ');inp.value=txt};
+  r.onerror=e=>{r._err=e.error};r.onend=()=>{rec=null;res({t:txt.trim(),err:r._err})};
+  try{r.start()}catch(e){rec=null;res({err:'x'})}});
+ const ui=(m,txt)=>{mic.classList.toggle('on',m==='listen');if(st){st.dataset.m=m||'';st.textContent=txt||'';st.hidden=!talk}
+  inp.placeholder=m==='listen'?'Dinliyorum… 👂':(AGECHAT[ageNow()]||{}).ph||'Sorunu yaz…'};
+ mic.onclick=async()=>{if(talk){endTalk();return}if(rec){rec.stop();return}if(busy)return;stopSpeak();inp.value='';ui('listen');
+  const r=await listen();ui('');if(r.err==='not-allowed'){add('e','Mikrofon izni verilmedi. İstersen yazarak sorabilirsin.');return}if(r.t)ask(r.t)};
+ const BYE=/(hoşça kal|hosca kal|görüşürüz|gorusuruz|bay bay|bye|konuşmayı bitir|kapat|bitti|yeter)/i;
+ async function loop(){while(talk){
+  ui('listen','👂 Dinliyorum… Konuş!');inp.value='';const r=await listen();if(!talk)break;
+  if(r.err==='not-allowed'){add('e','Mikrofon izni verilmedi. Tarayıcı ayarlarından mikrofona izin ver ya da yazarak sor.');endTalk(true);break}
+  if(!r.t){if(++miss>=2){ui('speak','🦉 Konuşuyorum…');await speakWait('Hu hu, sesini duyamadım. Konuşmak istersen yeşil düğmeye yeniden bas.');endTalk(true);break}
+   ui('speak','🦉 Konuşuyorum…');await speakWait('Seni duyamadım, bir daha söyler misin?');continue}
+  miss=0;
+  if(BYE.test(r.t)){add('u',r.t);const g='Hoşça kal! Seninle konuşmak çok güzeldi. Hu hu!';add('a',g);ui('speak','🦉 Konuşuyorum…');await speakWait(g);endTalk(true);break}
+  ui('think','🤔 Düşünüyorum…');await ask(r.t);if(!talk)break;
+  const last=hist[hist.length-1];if(last&&last.role==='assistant'){ui('speak','🦉 Konuşuyorum…');await speakWait(last.content)}}}
+ function startTalk(){if(talk)return;talk=true;miss=0;chat.classList.add('talking');tb.classList.add('on');tb.innerHTML='⏹ Konuşmayı bitir';sug.hidden=true;stopSpeak();
+  const g=hist.length?'Hu hu, seni dinliyorum!':'Hu hu! Hadi konuşalım. Ne merak ediyorsan sor, ben dinliyorum.';
+  ui('speak','🦉 Konuşuyorum…');speakWait(g).then(()=>{if(talk)loop()})}
+ function endTalk(quiet){if(!talk)return;talk=false;try{rec&&rec.abort()}catch(e){}rec=null;if(!quiet)stopSpeak();chat.classList.remove('talking');tb.classList.remove('on');tb.innerHTML='🗣️ Sağduyu ile konuş';ui('');if(st)st.hidden=true;if(ageNow()==='56')sug.hidden=false}
+ window.__talking=()=>talk;window.__endTalk=()=>endTalk();
+ if(tb&&canSpeak()){tb.hidden=false;tb.onclick=()=>talk?endTalk():startTalk()}
+ if(st)st.onclick=()=>endTalk();
+ $('cx').addEventListener('click',()=>endTalk());
+})();
 function typeWords(el,t){return new Promise(res=>{const w=t.split(/(\s+)/);let i=0;el.textContent='';el.classList.add('typing');
- const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches||(window.__talking&&window.__talking());
  const step=()=>{if(reduce){el.textContent=t;i=w.length}else{el.textContent+=w[i++]||'';if(w[i]&&/^\s+$/.test(w[i]))el.textContent+=w[i++]}
   msgs.scrollTop=msgs.scrollHeight;if(i<w.length)setTimeout(step,45+Math.random()*35);else{el.classList.remove('typing');res()}};step()})}
 async function ask(t){
