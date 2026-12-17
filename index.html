@@ -701,6 +701,28 @@ html[data-age="79"] #tiles [data-go="macera"],html[data-age="79"] #tiles [data-g
 
 #msgs .m.a.typing::after{content:'';display:inline-block;width:8px;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;opacity:.6;animation:tcur .8s steps(1) infinite}
 @keyframes tcur{50%{opacity:0}}
+
+/* uçan baykuş */
+#flyowl{position:fixed;left:0;top:0;width:64px;height:64px;z-index:40;cursor:pointer;display:none;border:0;background:none;padding:0;filter:drop-shadow(0 6px 8px rgb(30 10 60/.25))}
+html[data-age] #flyowl{display:block}
+#flyowl svg{width:64px;height:64px;display:block}
+#flyowl .w{position:absolute;top:30px;width:26px;height:14px;border-radius:50%;background:#5b2bb0;transform-origin:center top}
+#flyowl .w.l{left:-12px;transform-origin:right center}#flyowl .w.r{right:-12px;transform-origin:left center}
+#flyowl.fly .w.l{animation:flapL .22s ease-in-out infinite alternate}#flyowl.fly .w.r{animation:flapR .22s ease-in-out infinite alternate}
+@keyframes flapL{from{transform:rotate(25deg)}to{transform:rotate(-35deg)}}@keyframes flapR{from{transform:rotate(-25deg)}to{transform:rotate(35deg)}}
+#flyowl .tip{position:absolute;bottom:68px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font:600 14px/1.2 inherit;opacity:0;transition:opacity .2s}
+#flyowl.perch .tip{opacity:1}
+@media (prefers-reduced-motion:reduce){#flyowl.fly .w{animation:none}}
+/* yaşa göre sevilen şeyler */
+.fav{grid-column:1/-1;align-self:start;margin:0 0 24px;padding:16px 20px;border-radius:16px;background:var(--pl);border:1px solid var(--line)}
+.fav h3{margin:0 0 4px;font-size:20px}.fav>p{margin:0 0 12px;color:var(--soft)}
+.fav .fl{display:flex;flex-wrap:wrap;gap:12px}
+.fav button{display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;padding:10px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1.2 inherit;cursor:pointer;transition:transform .15s,border-color .15s}
+.fav button span{font-size:40px;line-height:1}
+.fav button:hover,.fav button[aria-pressed=true]{border-color:var(--p);transform:translateY(-2px)}
+.fav .fs{display:flex;gap:10px;align-items:flex-start;margin-top:12px;min-height:56px}
+.fav .fs svg{flex:none;width:44px;height:44px}.fav .fs p{margin:0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:17px;line-height:1.45}
+html[data-age="56"] .fav button{width:112px}html[data-age="56"] .fav button span{font-size:52px}
 </style>
 </head>
 <body>
@@ -2141,6 +2163,56 @@ if(window.claude&&window.claude.use){
  y.addEventListener('cancel',e=>e.preventDefault());
  let acct=null;try{acct=localStorage.getItem('kultursense-session')||sessionStorage.getItem('kultursense-session')}catch(e){}
  if(!acct&&!document.querySelector('dialog[open]'))y.showModal();
+})();
+</script>
+
+<script>
+(()=>{
+const FAV={
+ minikler:{t:'Sevdiğin şeyler',d:'Bir resme dokun, Sağduyu anlatsın.',sp:1,i:[
+  ['🐱','Kedi','Bazı telefonlar kedi resmini tanır. Ama bazen köpeğe de kedi der. Yapay zekâ da yanılabilir.'],
+  ['🎈','Balon','Kırmızı balon, mavi balon! Sen renkleri bilirsin. Bilgisayar ise renkleri sayılarla öğrenir.'],
+  ['🧸','Ayıcık','Bazı oyuncaklar konuşur. Oyuncağına adını ve evinin adresini söyleme. Bu senin sırrın.'],
+  ['🖍️','Boya','Ebru, suyun üstüne boya serperek yapılan eski bir sanatımız. Sen de renkleri karıştırmayı dene.'],
+  ['🚗','Araba','Bazı arabalar kendi kendine gidebiliyor. Ama yine de büyükler onları kontrol eder.'],
+  ['🍦','Dondurma','Maraş dondurması o kadar yapışkan ki bıçakla kesilir! Bu da bizim kültürümüzden.']]},
+ oyunlar:{t:'Sevdiğin şeyler ve yapay zekâ',d:'Birine dokun, Sağduyu sana bir şey anlatsın.',sp:1,i:[
+  ['🦕','Dinozor','Yapay zekâ dinozor resmi çizebilir ama dinozorların fotoğrafı hiç çekilmedi. Gördüğün resimler bilim insanlarının tahminidir.'],
+  ['🚀','Uzay','Bazı uzay araçları yolunu yapay zekâ yardımıyla bulur. Ama son kararı yine mühendisler verir.'],
+  ['🤖','Robot','Robotları ve yapay zekâyı insanlar yapar. Onlara ne öğretirsek onu bilirler.'],
+  ['⚽','Futbol','Maç videolarında yapay zekâ topu takip edebilir. Ama düdüğü hakem çalar, kararı insan verir.'],
+  ['🎨','Resim','Yapay zekânın çizdiği resimlerde bazen altı parmaklı eller çıkar. Dikkatli bak, hatayı sen bul!'],
+  ['🧩','Bilmece','Nasreddin Hoca fıkraları bilmece gibidir: hem güldürür hem düşündürür. Yapay zekâ bir fıkrayı yanlış anlatırsa fark eder misin?']]},
+ macera:{t:'İlgi alanların ve yapay zekâ',d:'Birini seç, Sağduyu o konuda yapay zekâyla ilgili bir şey anlatsın.',sp:0,i:[
+  ['🎮','Oyun','Oyunlardaki rakip karakterler de basit bir yapay zekâyla hareket eder. Onların kurallarını çözersen oyunu daha iyi oynarsın.'],
+  ['🎧','Müzik','Yapay zekâ ünlü bir şarkıcının sesini taklit edebilir. Bir şarkıyı paylaşmadan önce gerçekten o kişiye ait mi diye kontrol et.'],
+  ['💻','Kodlama','Yapay zekâ kod yazmana yardım edebilir ama kodun ne yaptığını anlamak senin işin. Anlamadığın kodu kopyalama.'],
+  ['📱','Sosyal medya','Akışında gördüğün videoları bir algoritma seçer. Hep aynı şeyleri görüyorsan farklı kaynaklara da bak.'],
+  ['🏀','Spor','Kulüpler oyuncuların performansını yapay zekâyla inceliyor. Ama takım ruhunu hiçbir veri ölçemez.'],
+  ['🏛️','Tarih','Göbeklitepe 11 bin yıldan daha eski. Yapay zekâ böyle bir bilgiyi yanlış söylerse güvenilir bir kaynaktan kontrol et.']]}};
+const talk=(t,on)=>{if(!on||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';speechSynthesis.speak(u)};
+for(const id in FAV){const sec=document.getElementById(id);const w=sec&&sec.querySelector('.wrap');if(!w)continue;const f=FAV[id];
+ const box=document.createElement('div');box.className='fav';
+ box.innerHTML='<h3>'+f.t+'</h3><p>'+f.d+'</p><div class="fl"></div><div class="fs" aria-live="polite"></div>';
+ const fl=box.querySelector('.fl'),fs=box.querySelector('.fs');
+ f.i.forEach(([e,n,tx])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML='<span aria-hidden="true">'+e+'</span>'+n;
+  b.onclick=()=>{fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fs.innerHTML='<svg aria-hidden="true"><use href="#owl"/></svg><p></p>';fs.querySelector('p').textContent=tx;talk(tx,f.sp)};fl.appendChild(b)});
+ w.prepend(box)}
+// uçan baykuş
+const o=document.createElement('button');o.id='flyowl';o.type='button';o.setAttribute('aria-label','Sağduyu’ya sor');
+o.innerHTML='<i class="w l"></i><i class="w r"></i><svg aria-hidden="true"><use href="#owl"/></svg><span class="tip">Hu hu! Bana dokun</span>';
+document.body.appendChild(o);
+o.onclick=()=>{const f=document.getElementById('fab');if(f)f.click()};
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let x=innerWidth-90,y=110;const place=()=>o.style.transform='translate('+x+'px,'+y+'px)';place();
+const fly=()=>{if(!document.documentElement.dataset.age||document.hidden||rm){setTimeout(fly,3000);return}
+ const W=innerWidth-80,H=innerHeight-160,nx=20+Math.random()*(W-20),ny=90+Math.random()*Math.max(40,H-90),steps=[];
+ for(let k=0;k<=8;k++){const t=k/8,px=x+(nx-x)*t,py=y+(ny-y)*t+Math.sin(t*Math.PI*2)*30,flip=nx<x?' scaleX(-1)':'';steps.push({transform:'translate('+px+'px,'+py+'px)'+flip})}
+ o.classList.remove('perch');o.classList.add('fly');
+ const a=o.animate(steps,{duration:2600+Math.random()*1200,easing:'ease-in-out'});
+ a.onfinish=()=>{x=nx;y=ny;place();o.classList.remove('fly');o.classList.add('perch');setTimeout(()=>o.classList.remove('perch'),2500);setTimeout(fly,5000+Math.random()*4000)}};
+addEventListener('resize',()=>{x=Math.min(x,innerWidth-80);y=Math.min(y,innerHeight-80);place()});
+setTimeout(fly,2000);
 })();
 </script>
 </body>
