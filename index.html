@@ -1997,7 +1997,7 @@ function makeAnimal(i){
 function heroSprite(){const i=heroI!=null&&heroI<HEROES.length?heroI:0;const g=new THREE.Group(),a=makeAnimal(i);a.rotation.y=Math.PI/2+.3;a.position.y=-.95;g.add(a);
  g.material={color:{set(c){for(const x of a.userData.mats){x.emissive.set(c===0xffffff?0:0x7a1020)}}}};return g}
 let HP=null;
-function heroPreview(i){const cv=document.getElementById('hcv');if(!cv)return;const n=document.getElementById('hname');if(n&&HEROES[i])n.textContent=HEROES[i][1]+' koşuyor';
+function heroPreview(i){const cv=document.getElementById('hcv');if(!cv)return;const n=document.getElementById('hname');if(n&&HEROES[i])n.textContent=HEROES[i][1];
  if(!HP||HP.cv!==cv){if(HP)HP.stop();const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
   const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,2,.1,50);C.position.set(.4,1.05,3.3);C.lookAt(0,.75,0);
   S.add(new THREE.HemisphereLight(0xffffff,0x88aa66,1.15));const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(3,6,4);S.add(dl);
