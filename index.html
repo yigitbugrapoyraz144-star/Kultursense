@@ -843,6 +843,14 @@ header{display:none!important}
 .mtile.locked{filter:grayscale(.9);opacity:.55}
 .mtile .mok{font-size:14px;font-weight:700;color:#1f7a47}
 .lv:disabled{cursor:not-allowed;opacity:.55;filter:grayscale(.8)}
+.mlisten{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font:700 22px/1 "Baloo 2",sans-serif;padding:14px 22px;border-radius:999px;border:0;background:#7b44d6;color:#fff;cursor:pointer;box-shadow:0 6px 0 #4a1fa0;animation:mlz 2.4s ease-in-out infinite}
+.mlisten:active{transform:translateY(4px);box-shadow:0 2px 0 #4a1fa0}
+@keyframes mlz{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+details.mgel summary{cursor:pointer;list-style:none}details.mgel summary::-webkit-details-marker{display:none}
+details.mgel summary h3{display:inline;font-size:16px;color:var(--soft)}details.mgel summary::before{content:"▸ ";color:var(--soft)}details.mgel[open] summary::before{content:"▾ "}
+details.mgel[open] summary{margin-bottom:8px}
+.mtile .say{display:block;font-size:14px;opacity:.7;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.mlisten{animation:none}}
 </style>
 </head>
 <body>
@@ -985,9 +993,10 @@ header{display:none!important}
     <div class="intro">
       <svg aria-hidden="true"><use href="#owl"/></svg>
       <h2>Minikler köşesi</h2>
-      <p>5 ve 6 yaş için resimli, sesli oyunlar. Sağduyu ne yapacağını söyler, sen resme dokunursun. Sesi açmayı unutma.</p>
-      <div class="mgel">
-        <h3>Bu oyunlar neyi geliştirir?</h3>
+      <p>Dinle, bak, dokun! 🎧👀👆</p>
+      <button class="mlisten" id="mlisten" type="button">🔊 Sağduyu’yu dinle</button>
+      <details class="mgel">
+        <summary><h3>Aileler için: Bu oyunlar neyi geliştirir?</h3></summary>
         <ul>
           <li><b>Makineyi bul</b><span class="g"><i>Gelişim</i>Canlı ile makineyi ayırt etmeyi öğrenir. Sınıflandırma ve görsel algı gelişir.</span><span class="g kf"><i>Kültürel farkındalık</i>Kedi, kuş, ağaç gibi canlılara merhamet ve özen değerimizi hatırlar. Dedesini, kardeşini makineden ayırarak insanın ve ailenin değerini fark eder.</span></li>
           <li><b>Ne yapmalı?</b><span class="g"><i>Gelişim</i>Zor bir durumda doğru davranışı seçer. Güvenlik ve bir büyüğüne danışma alışkanlığı kazanır.</span><span class="g kf"><i>Kültürel farkındalık</i>Büyüklerine danışma ve aileye güvenme gibi kültürümüzde önemli olan değerleri benimser.</span></li>
@@ -995,7 +1004,7 @@ header{display:none!important}
           <li><b>Eşini bul</b><span class="g"><i>Gelişim</i>Görsel bellek ve dikkat gelişir. Odaklanma süresi uzar.</span><span class="g kf"><i>Kültürel farkındalık</i>Lale, nazar boncuğu, çaydanlık gibi kültürel nesneleri tanır. Misafire çay ikram etmek gibi geleneklerimizi öğrenir.</span></li>
           <li><b>Say ve patlat</b><span class="g"><i>Gelişim</i>Sayı sayma ve sayı-nesne eşleştirme becerisi gelişir. İnce motor beceriler güçlenir.</span><span class="g kf"><i>Kültürel farkındalık</i>Simit, lale ve nazar boncuğu sayarken günlük hayatımızdaki kültürel ögeleri fark eder.</span></li>
         </ul>
-      </div>
+      </details>
       <div class="stk" id="stk"></div>
     </div>
     <div class="mg" id="mg" aria-live="polite"></div>
@@ -1481,12 +1490,12 @@ const MSTK='kultursense-mini-stk';
 const STK=['🦉','🌷','🧿','🎈','⭐','🐢','🦋','🐞','🍉','🚀','🌈','🎨','🐱','🐶','🦊','🐳','🌻','🍓','🏰','🪁'];
 let mstk=load(MSTK,[]);if(!Array.isArray(mstk))mstk=[];
 const mg=$('mg'),rnd=a=>a[Math.floor(Math.random()*a.length)],cap=t=>t[0].toLocaleUpperCase('tr')+t.slice(1);
-const MPR=['Aferin','Süpersin','Harika','Bravo','Çok güzel'],NUM=['bir','iki','üç','dört','beş'];
-function say(t){if(canSpeak())speak(t)}
+const MPR=['Süpersin','Yaşasın','Vay canına','Bravo','Harikasın'],NUM=['bir','iki','üç','dört','beş'];
+function say(t){if(canSpeak())speak(t)}window.__say=say;
 function sayW(t){return new Promise(r=>{let ok=0;const done=()=>{if(!ok){ok=1;r()}};setTimeout(done,Math.min(7000,1200+t.length*60));
  if(tts){tts.speak(t,{language:'tr'}).then(()=>setTimeout(done,250)).catch(()=>{});return}
  if(synth){synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.9;u.onend=()=>setTimeout(done,250);synth.speak(u)}})}
-function mstkDraw(){$('stk').innerHTML=mstk.length?`<p>Çıkartmaların (${mstk.length})</p><div>${mstk.map(e=>`<span>${e}</span>`).join('')}</div>`:'<p>Her oyunu bitirince bir çıkartma kazanırsın.</p>'}
+function mstkDraw(){$('stk').innerHTML=mstk.length?`<p>Çıkartmaların 🎁 ${mstk.length}</p><div>${mstk.map(e=>`<span>${e}</span>`).join('')}</div>`:'<p>Oyunu bitir, çıkartma kap! ⭐</p>'}
 const MG=[
  {e:'🤖',t:'Makineyi bul',c:'#cfe3ff',run:gMak},
  {e:'🙋',t:'Ne yapmalı?',c:'#c9f0d6',run:gNe},
@@ -1495,30 +1504,30 @@ const MG=[
  {e:'🎈',t:'Say ve patlat',c:'#e6dcff',run:gSay}];
 let MS=null;
 let mpass=load('kultursense-mpass',[]);
-function mMenu(){stopSpeak();fsOut();mg.classList.remove('mfull');MS=null;mg.innerHTML=`<p class="mq">Bir oyun seç</p><div class="mmenu">${MG.map((g,i)=>{const lk=i>0&&!mpass.includes(i-1);return `<button class="mtile${lk?' locked':''}" type="button" data-i="${i}" ${lk?'aria-disabled="true"':''} style="--c:${g.c}"><span class="e" aria-hidden="true">${lk?'🔒':g.e}</span>${g.t}${mpass.includes(i)?'<small class="mok">⭐ Geçildi</small>':''}</button>`}).join('')}</div>`}
-mg.addEventListener('click',e=>{const b=e.target.closest('.mtile');if(!b)return;if(b.classList.contains('locked')){say('Bu oyun kilitli. Önce bir önceki oyunu bitir.');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}mPlay(+b.dataset.i)});
+function mMenu(){stopSpeak();fsOut();mg.classList.remove('mfull');MS=null;if(window.__mmOn)say('Hangi oyunu oynayalım? Bir resme dokun!');window.__mmOn=1;mg.innerHTML=`<p class="mq">Hangi oyun? 👇</p><div class="mmenu">${MG.map((g,i)=>{const lk=i>0&&!mpass.includes(i-1);return `<button class="mtile${lk?' locked':''}" type="button" data-i="${i}" ${lk?'aria-disabled="true"':''} style="--c:${g.c}"><span class="e" aria-hidden="true">${lk?'🔒':g.e}</span>${g.t}${mpass.includes(i)?'<small class="mok">⭐ Geçildi</small>':''}</button>`}).join('')}</div>`}
+mg.addEventListener('click',e=>{const b=e.target.closest('.mtile');if(!b)return;if(b.classList.contains('locked')){say('Bu kapı kilitli! Önce öbür oyunu bitir.');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}mPlay(+b.dataset.i)});
 function mPlay(i){stopSpeak();mg.classList.add('mfull');fsGo(mg);MS={i,lock:0};
  mg.innerHTML=`<div class="mtop"><button type="button" id="mback" aria-label="Oyunlardan çık">⬅</button><div class="mdots" id="mdots"></div><button type="button" id="msay" aria-label="Bir daha dinle" ${canSpeak()?'':'hidden'}>🔊</button></div><p class="mq" id="mq"></p><div id="marea"></div><p class="mfb" id="mfb"></p>`;
  $('mback').onclick=mMenu;$('msay').onclick=()=>say(MS.voice);MG[i].run()}
 const mDots=(t,c)=>$('mdots').innerHTML=Array.from({length:t},(_,k)=>`<i class="${k<c?'ok':k===c?'cur':''}"></i>`).join('');
-function mAsk(t,v){MS.c=MS.fb='';$('mq').textContent=t;MS.voice=v||t;$('mfb').textContent='';$('mfb').className='mfb';MS.lock=0;say(MS.voice)}
-function mOk(el,msg,next){const tok=MS;MS.lock=1;if(el)el.classList.add('ok');const p=rnd(MPR);$('mfb').textContent=p+'. '+msg;$('mfb').className='mfb ok';sayW(p+'! '+msg).then(()=>{if(MS===tok)next()})}
+function mAsk(t,v){MS.c=MS.fb='';$('mq').textContent=t;MS.voice=v||t;$('mfb').textContent='';$('mfb').className='mfb';MS.lock=0;say(MS.voice);clearTimeout(window.__mIdle);const tok=MS,q=t;window.__mIdle=setTimeout(()=>{if(MS===tok&&!MS.lock&&$('mq')&&$('mq').textContent===q)say('Hadi, sen yaparsın! '+MS.voice)},12000)}
+function mOk(el,msg,next){const tok=MS;MS.lock=1;if(el)el.classList.add('ok');const p=rnd(MPR);$('mfb').textContent=p+'! '+msg;$('mfb').className='mfb ok';sayW(p+'! '+msg).then(()=>{if(MS===tok)next()})}
 function mNo(el,msg){logA({k:'mini',g:MG[MS.i].t,q:$('mq').textContent,ok:false,c:MS.c||'',fb:MS.fb||''});if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}$('mfb').textContent=msg;$('mfb').className='mfb no';say(msg)}
 function mWin(lesson){const i=MS.i;if(!mpass.includes(i)){mpass.push(i);store('kultursense-mpass',mpass)}dEvent('mini');logA({k:'mini',g:MG[i].t,end:100});let s=STK.find(x=>!mstk.includes(x));if(s){mstk.push(s);store(MSTK,mstk);mstkDraw()}else s=rnd(STK);
- $('mdots').innerHTML='';$('mq').textContent='Oyun bitti';$('mfb').textContent=lesson;$('mfb').className='mfb';
- $('marea').innerHTML=`<div class="mwin"><span class="mst">${s}</span><p>Yeni çıkartma kazandın</p><div class="mwb"><button class="btn p" id="magain" type="button">Bir daha oyna</button><button class="btn o" id="mmenu" type="button">Başka oyun</button></div></div>`;
- $('magain').onclick=()=>mPlay(i);$('mmenu').onclick=mMenu;say('Oyun bitti. Yeni bir çıkartma kazandın. '+lesson)}
+ $('mdots').innerHTML='';$('mq').textContent='Kazandın! 🎉';$('mfb').textContent=lesson;$('mfb').className='mfb';
+ $('marea').innerHTML=`<div class="mwin"><span class="mst">${s}</span><p>Çıkartma senin!</p><div class="mwb"><button class="btn p" id="magain" type="button">🔁 Bir daha</button><button class="btn o" id="mmenu" type="button">🎮 Başka oyun</button></div></div>`;
+ $('magain').onclick=()=>mPlay(i);$('mmenu').onclick=mMenu;say('Yaşasın, kazandın! Çıkartma senin. '+lesson)}
 function mPics(opts,two,onPick){$('marea').innerHTML=`<div class="mpics${two?' two':''}">${opts.map((o,k)=>`<button class="mpic" type="button" data-k="${k}"><span aria-hidden="true">${o[0]}</span><small>${o[1]}</small></button>`).join('')}</div>`;
  $('marea').querySelectorAll('.mpic').forEach(b=>b.onclick=()=>{if(!MS.lock)onPick(+b.dataset.k,b)})}
 
 const CANLI=[['🐱','kedi'],['🐶','köpek'],['👧','kız çocuğu'],['🌻','ayçiçeği'],['🐦','kuş'],['🐟','balık'],['👴','dede'],['🌳','ağaç'],['🐢','kaplumbağa'],['👦','erkek çocuk']];
 const MAKINE=[['🤖','robot'],['💻','bilgisayar'],['📱','telefon'],['🚗','araba'],['📺','televizyon'],['⌚','saat'],['🎧','kulaklık'],['📷','fotoğraf makinesi'],['🚂','tren'],['🖨️','yazıcı']];
 function gMak(){const R=5,tg=shuffle([0,0,0,1,1]),cs=shuffle(CANLI),ms=shuffle(MAKINE);let r=0;
- const round=()=>{if(r>=R)return mWin('Robot, telefon ve bilgisayar makinedir. Yapay zekâ da makinelerde çalışır, canlı değildir.');mDots(R,r);
+ const round=()=>{if(r>=R)return mWin('Robot da telefon da makine. Yapay zekâ canlı değil!');mDots(R,r);
   const fm=!tg[r],ans=fm?ms[r]:cs[r],opts=shuffle([ans,...shuffle(fm?cs:ms).slice(0,2)]);
-  mAsk(fm?'Hangisi bir makine?':'Hangisi canlı?',(fm?'Hangisi bir makine?':'Hangisi canlı?')+' Resme dokun.');
-  MS.c=ans[1];mPics(opts,0,(k,b)=>{const o=opts[k];if(o===ans)mOk(b,fm?`${cap(o[1])} bir makinedir. Makineleri insanlar yapar.`:`${cap(o[1])} canlıdır. Canlılar beslenir ve büyür.`,()=>{r++;round()});
-   else mNo(b,`Bu ${o[1]}. ${fm?'O bir canlı.':'O bir makine.'} Bir daha bak.`)})};round()}
+  mAsk(fm?'Hangisi makine? 🤖':'Hangisi canlı? 🌱',(fm?'Hangisi makine?':'Hangisi canlı?')+' Dokun bakalım!');
+  MS.c=ans[1];mPics(opts,0,(k,b)=>{const o=opts[k];if(o===ans)mOk(b,fm?`${cap(o[1])} bir makine. Bip bip!`:`${cap(o[1])} canlı. Yer, içer, büyür!`,()=>{r++;round()});
+   else mNo(b,`Hımm, bu ${o[1]}. ${fm?'O canlı!':'O makine!'} Tekrar dene.`)})};round()}
 
 const NE=[
  ['Tablette seni üzen bir şey gördün.',['👩','Büyüğüne söyle'],['🤫','Kimseye söyleme'],'Üzülünce hemen bir büyüğüne söyle.'],
@@ -1532,14 +1541,14 @@ const NE=[
  ['Yatma vakti geldi, tablet elinde.',['😴','Bırak ve uyu'],['🌙','Gece oyna'],'İyi uyku seni güçlü yapar.'],
  ['Bayram geldi, büyüklerini ziyaret ediyorsun.',['🤲','Bayramlaş'],['📱','Tablete bak'],'Bayramlaşmak güzel bir geleneğimizdir.']];
 function gNe(){const R=5,qs=shuffle(NE).slice(0,R);let r=0;
- const round=()=>{if(r>=R)return mWin('Ekranda da hayatta da doğru olanı seçiyorsun. Takıldığında bir büyüğüne sor.');mDots(R,r);
+ const round=()=>{if(r>=R)return mWin('Doğruyu seçtin! Takılınca büyüğüne sor.');mDots(R,r);
   const q=qs[r],opts=shuffle([q[1],q[2]]);
   mAsk(q[0],`${q[0]} Ne yapmalısın? ${opts[0][1]} mı, ${opts[1][1]} mı?`);
-  MS.c=q[1][1];MS.fb=q[3];mPics(opts,1,(k,b)=>{if(opts[k]===q[1])mOk(b,q[3],()=>{r++;round()});else mNo(b,'Bu iyi bir fikir değil. Öbür resme bak.')})};round()}
+  MS.c=q[1][1];MS.fb=q[3];mPics(opts,1,(k,b)=>{if(opts[k]===q[1])mOk(b,q[3],()=>{r++;round()});else mNo(b,'Olmaz o! Öbürüne dokun.')})};round()}
 
 const RT=[['🌷','laleye'],['🧿','nazar boncuğuna'],['🍎','elmaya'],['🫖','çaydanlığa'],['⭐','yıldıza']];
 function gRob(){const R=4,N=4,ts=shuffle(RT);let r=0;
- const round=()=>{if(r>=R)return mWin('Robotlar bizim verdiğimiz komutlarla hareket eder. Robota komut vermeye kodlama denir.');mDots(R,r);
+ const round=()=>{if(r>=R)return mWin('Robota yol gösterdin. Buna kodlama denir!');mDots(R,r);
   let me,goal,rocks;const id=(x,y)=>y*N+x;
   for(;;){me=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)];goal=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)];
    if(Math.abs(me[0]-goal[0])+Math.abs(me[1]-goal[1])<3)continue;
@@ -1550,19 +1559,19 @@ function gRob(){const R=4,N=4,ts=shuffle(RT);let r=0;
   const t=ts[r],cmd=[];
   const draw=()=>{$('mgrd').innerHTML=[...Array(N*N).keys()].map(c=>`<div>${c===id(...me)?'🤖':c===id(...goal)?t[0]:rocks.has(c)?'🪨':''}</div>`).join('');$('mcmd').textContent=cmd.join(' ')};
   $('marea').innerHTML=`<div class="mgrid" id="mgrd"></div><div class="marrows"><button class="u" type="button" data-d="0,-1" aria-label="Yukarı">⬆</button><button class="l" type="button" data-d="-1,0" aria-label="Sola">⬅</button><button class="d" type="button" data-d="0,1" aria-label="Aşağı">⬇</button><button class="r" type="button" data-d="1,0" aria-label="Sağa">➡</button></div><div class="mcmd" id="mcmd"></div>`;
-  mAsk(`Robotu ${t[1]} götür`,`Robotu ${t[1]} götür. Oklara dokun. Taşlardan geçemez.`);draw();
+  mAsk(`Robotu ${t[1]} götür ${t[0]}`,`Robotu ${t[1]} götür. Oklara dokun! Taşa dikkat.`);draw();
   $('marea').querySelectorAll('.marrows button').forEach(b=>b.onclick=()=>{if(MS.lock)return;const[dx,dy]=b.dataset.d.split(',').map(Number),nx=me[0]+dx,ny=me[1]+dy;
-   if(nx<0||ny<0||nx>=N||ny>=N)return mNo($('mgrd'),'Oradan çıkamaz. Başka bir ok seç.');
-   if(rocks.has(id(nx,ny)))return mNo($('mgrd'),'Önünde taş var. Başka yoldan git.');
+   if(nx<0||ny<0||nx>=N||ny>=N)return mNo($('mgrd'),'Dur! Oradan çıkamaz.');
+   if(rocks.has(id(nx,ny)))return mNo($('mgrd'),'Ay, taş var! Başka yoldan.');
    me=[nx,ny];cmd.push(b.textContent);draw();
-   if(nx===goal[0]&&ny===goal[1])mOk(null,`Robot ${t[1]} ulaştı. ${cmd.length} komut verdin.`,()=>{r++;round()})})};round()}
+   if(nx===goal[0]&&ny===goal[1])mOk(null,`Vardık! ${cmd.length} adımda.`,()=>{r++;round()})})};round()}
 
 const KUL=[['🌷','Lale','Lale, çinilerimizde çok görülen bir çiçektir.'],['🧿','Nazar boncuğu','Nazar boncuğu camdan yapılır.'],['🫖','Çaydanlık','Misafirlere çay ikram ederiz.'],['🥯','Simit','Simit çok sevilen bir yiyeceğimizdir.'],['🪁','Uçurtma','Uçurtma uçurmak eski bir çocuk oyunudur.'],['🕌','Cami','Eski camiler çinilerle süslenir.'],['🐫','Deve','Develer eskiden uzun yollarda yük taşırdı.'],['🏺','Testi','Testi topraktan yapılır, içinde su serin kalır.'],['☕','Türk kahvesi','Türk kahvesi yüzlerce yıllık bir geleneğimizdir.']];
 function gEs(){const PR=[3,4],pool=shuffle(KUL);let r=0,used=0;
- const round=()=>{if(r>=PR.length)return mWin('Bu resimler bizim kültürümüzden. Kültürümüzü tanımak onu korumanın ilk adımıdır.');mDots(PR.length,r);
+ const round=()=>{if(r>=PR.length)return mWin('Bunlar bizim kültürümüz. Hepsini tanıdın!');mDots(PR.length,r);
   const its=pool.slice(used,used+PR[r]);used+=PR[r];const deck=shuffle([...its,...its]);let up=[],got=0;
   $('marea').innerHTML=`<div class="mmem" style="--n:${PR[r]===3?3:4}">${deck.map((d,k)=>`<button class="mcard" type="button" data-k="${k}" aria-label="Kart ${k+1}">🦉</button>`).join('')}</div>`;
-  mAsk('Aynı iki resmi bul','Kartlara dokun. Aynı iki resmi bul.');
+  mAsk('Eşini bul 🃏','Kartlara dokun. Aynı iki resmi bul!');
   const cs=[...$('marea').querySelectorAll('.mcard')];
   cs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(MS.lock||up.includes(k)||b.classList.contains('got'))return;
    b.classList.add('up');b.textContent=deck[k][0];b.setAttribute('aria-label',deck[k][1]);up.push(k);say(deck[k][1]);
@@ -1573,14 +1582,15 @@ function gEs(){const PR=[3,4],pool=shuffle(KUL);let r=0,used=0;
 
 const SY=[['🌷','lale'],['🍎','elma'],['⭐','yıldız'],['🥯','simit'],['🧿','boncuk'],['🐞','uğur böceği']],BC=['#ffb3c1','#ffe08a','#a8e6c3','#b9d7ff'];
 function gSay(){const R=5;let r=0;
- const round=()=>{if(r>=R)return mWin('Saymayı çok iyi biliyorsun. Bilgisayarlar da sayılarla çalışır.');mDots(R,r);
+ const round=()=>{if(r>=R)return mWin('Saymayı biliyorsun! Bilgisayarlar da sayar.');mDots(R,r);
   const it=rnd(SY),ns=shuffle([1,2,3,4,5]).slice(0,3),tn=rnd(ns);
   $('marea').innerHTML=`<div class="msky">${ns.map((n,k)=>`<button class="mbal" type="button" data-n="${n}" style="background:${BC[k]}" aria-label="${n} tane ${it[1]}">${it[0].repeat(n)}</button>`).join('')}</div>`;
-  mAsk(`${tn} tane ${it[1]} olan balonu patlat`,`${cap(NUM[tn-1])} tane ${it[1]} olan balonu patlat.`);
+  mAsk(`${tn} ${it[0]} olan balonu patlat 🎈`,`${cap(NUM[tn-1])} tane ${it[1]} olan balonu patlat!`);
   $('marea').querySelectorAll('.mbal').forEach(b=>b.onclick=()=>{if(MS.lock)return;const n=+b.dataset.n;
    if(n===tn){b.classList.add('pop');mOk(null,`${cap(NUM[n-1])} tane ${it[1]} vardı.`,()=>{r++;round()})}
-   else mNo(b,`Bu balonda ${NUM.slice(0,n).join(', ')}. ${cap(NUM[n-1])} tane var. Bir daha say.`)})};round()}
+   else mNo(b,`Sayalım: ${NUM.slice(0,n).join(', ')}. ${cap(NUM[n-1])} tane! Bir daha say.`)})};round()}
 mstkDraw();mMenu();
+{const L=$('mlisten');if(L)L.onclick=()=>say('Merhaba minik! Ben Sağduyu. Aşağıdaki oyunlardan birine dokun. Ben sana ne yapacağını söylerim. Hadi oynayalım!')}
 
 
 /* ---------- teacher panel ---------- */
@@ -1877,7 +1887,7 @@ window.__owlTask=()=>{const v=document.documentElement.dataset.age;
    if(i>=0)return{t:'Sıradaki görevin: Oyun '+(i+1)+' – “'+LV[i].t+'”. Hadi başlayalım!',go:()=>{const b=document.querySelector('.lv[data-i="'+i+'"]');b?b.click():startLevel(i)}};
    if(!adv.cert)return{t:'Tüm oyunları bitirdin! Şimdi Büyük Final görevi seni bekliyor.',go:()=>{const b=document.querySelector('.lv[data-i="f"]');b&&b.click()}}}
   if(v==='79'){const k=ORD79.find(k=>!TPASS[k]());if(k){const n=TILES.find(x=>x[0]===k)[2];return{t:'Görev: “'+n+'” oyununda '+TNEED[k]+'.',go:()=>GO[k]()}}}
-  if(v==='56'){const i=MG.findIndex((g,i)=>!mpass.includes(i));if(i>=0)return{t:'Görev: “'+MG[i].t+'” oyununu oyna. Sen yaparsın!',go:()=>mPlay(i)}}
+  if(v==='56'){const i=MG.findIndex((g,i)=>!mpass.includes(i));if(i>=0)return{t:'Hadi “'+MG[i].t+'” oynayalım! '+MG[i].e,go:()=>mPlay(i),v:'Hadi '+MG[i].t+' oynayalım! Bana dokun.'}}
   if(v&&typeof dTask==='function'){const d=dTask();const dt=typeof d==='string'?d:(d&&(d.t||d[0]))||'';if(dt)return{t:'Günün görevi: '+dt,go:null}}}catch(e){console.warn('owltask',e)}
  return null};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.lock){e.preventDefault();toast('Bu oyun kilitli. Önce “'+TILES.find(x=>x[0]===b.dataset.lock)[2]+'” oyununda '+TNEED[b.dataset.lock]+'.');return}const f=GO[b.dataset.go];if(f){e.preventDefault();f()}});
@@ -2475,7 +2485,7 @@ o.innerHTML='<span class="wl"><svg class="owg" viewBox="0 0 70 44" aria-hidden="
 document.body.appendChild(o);
 const tip=o.querySelector('.tip'),TALK='Benimle konuşmak ister misin?';tip.textContent=TALK;
 let task=null,lastTask=Date.now()-45000,tipN=0;
-const TIPS=['Yapay zekâ da yanılabilir; bilgiyi her zaman kontrol et.','Kişisel bilgilerini (adres, şifre) kimseyle paylaşma.','Bir resim çok tuhaf görünüyorsa, yapay zekâ yapmış olabilir.','Kültürümüzü öğrenmek için ailene bir hikâye sor.'];
+const KT=['Mola ver, biraz zıpla! 🤸','Bilmediğin şeyi büyüğüne sor 👨‍👩‍👧','Su içmeyi unutma 💧','Gözlerini dinlendir 👀'];const TIPS=['Yapay zekâ da yanılabilir; bilgiyi her zaman kontrol et.','Kişisel bilgilerini (adres, şifre) kimseyle paylaşma.','Bir resim çok tuhaf görünüyorsa, yapay zekâ yapmış olabilir.','Kültürümüzü öğrenmek için ailene bir hikâye sor.'];
 const nextTask=()=>window.__owlTask?window.__owlTask():null;
 const busy=()=>document.querySelector('dialog[open]')||document.fullscreenElement||document.querySelector('.mfull');
 const sayTip=(t,isTask)=>{tip.textContent=t;o.classList.toggle('task',!!isTask);
@@ -2486,8 +2496,8 @@ o.onclick=()=>{if(task&&task.go&&o.classList.contains('task')){const g=task.go;t
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let x=innerWidth-160,y=140;const place=()=>o.style.transform='translate('+x+'px,'+y+'px)';place();
 const perch=()=>{let hold=2800;
- if(!busy()&&Date.now()-lastTask>45000){task=nextTask();if(task){lastTask=Date.now();sayTip(task.t+(task.go?' (Tıkla, seni götüreyim)':''),!!task.go);hold=9000}
-  else if(document.documentElement.dataset.age){lastTask=Date.now()-20000;sayTip('İpucu: '+TIPS[tipN++%TIPS.length]);hold=6500}else sayTip(TALK)}
+ if(!busy()&&Date.now()-lastTask>45000){task=nextTask();if(task){lastTask=Date.now();const mini=document.documentElement.dataset.age==='56';sayTip(task.t+(task.go&&!mini?' (Tıkla, seni götüreyim)':mini?' 👆':''),!!task.go);hold=9000;if(mini&&task.v&&window.__say&&navigator.userActivation&&navigator.userActivation.hasBeenActive)window.__say(task.v)}
+  else if(document.documentElement.dataset.age){lastTask=Date.now()-20000;if(document.documentElement.dataset.age==='56'){const k=KT[tipN++%KT.length];sayTip(k);if(window.__say&&navigator.userActivation&&navigator.userActivation.hasBeenActive)window.__say(k.replace(/[^\p{L}\p{N}\s,.!?’']/gu,''))}else sayTip('İpucu: '+TIPS[tipN++%TIPS.length]);hold=6500}else sayTip(TALK)}
  else sayTip(TALK);
  o.classList.add('perch');setTimeout(()=>{o.classList.remove('perch','task')},hold);return hold};
 const fly=()=>{if(document.hidden||rm){if(rm&&!document.hidden)perch();setTimeout(fly,rm?12000:3000);return}
