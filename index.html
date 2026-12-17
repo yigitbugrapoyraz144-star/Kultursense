@@ -928,6 +928,16 @@ details.mgel[open] summary{margin-bottom:8px}
 @keyframes tsp{50%{box-shadow:0 0 0 6px rgba(31,157,85,.18)}}
 .chat.talking .sug{display:none}
 @media (prefers-reduced-motion:reduce){.tstat{animation:none!important}}
+
+/* ===== Oyunlardaki soru ve açıklama kutuları: büyük ve okunaklı ===== */
+#adlg #abody .g3:not(.qlow) .g3q{background:#fff;border:3px solid #7a4cf0;border-radius:18px;padding:12px 16px;box-shadow:0 4px 0 #c9b8f5,0 8px 24px rgba(29,18,48,.18);align-items:center}
+#adlg #abody .g3:not(.qlow) .g3q p{font:700 clamp(20px,2.4vw,32px)/1.3 "Baloo 2",Nunito,sans-serif;color:#1d1230;letter-spacing:.005em}
+#adlg #abody .g3 .g3q .spk{width:48px;height:48px;border-radius:14px}
+#adlg #abody .g3 .g3q .spk svg{width:26px;height:26px}
+#adlg #abody .g3 .g3hud{font:700 clamp(16px,1.6vw,22px)/1.3 "Baloo 2",Nunito,sans-serif;padding:8px 18px;border-radius:14px;background:#1d1230e6;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#adlg #abody .g3 .g3t{font:700 clamp(18px,2vw,26px)/1.35 "Baloo 2",Nunito,sans-serif;padding:14px 18px;border-radius:16px;text-align:center}
+@media (max-width:520px){#adlg #abody .g3:not(.qlow) .g3q{padding:8px 10px;border-width:2px}#adlg #abody .g3:not(.qlow) .g3q p{font-size:17px}#adlg #abody .g3 .g3q .spk{width:40px;height:40px}#adlg #abody .g3 .g3hud{font-size:15px;padding:6px 12px}}
+@media (orientation:landscape) and (max-height:560px){#adlg #abody .g3:not(.qlow) .g3q{padding:6px 12px;border-width:2px}#adlg #abody .g3:not(.qlow) .g3q p{font-size:18px}#adlg #abody .g3 .g3q .spk{width:38px;height:38px}#adlg #abody .g3 .g3hud{font-size:15px;padding:5px 12px}#adlg #abody .g3 .g3t{font-size:17px;padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -2169,9 +2179,9 @@ $('gmin').onclick=rotToggle;adlg.addEventListener('close',()=>{adlg.classList.re
 let G3=null;
 function hasGL(){try{const c=document.createElement('canvas');return !!(window.THREE&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function wrapTxt(x,t,w,h){let fs=56,lines;for(;fs>=22;fs-=2){x.font=`700 ${fs}px Nunito,system-ui,sans-serif`;lines=[];for(const para of String(t).split('\n')){let cur='';for(const wd of para.split(' ')){const tr=cur?cur+' '+wd:wd;if(x.measureText(tr).width>w&&cur){lines.push(cur);cur=wd}else cur=tr}lines.push(cur)}if(lines.length*fs*1.18<=h&&lines.every(l=>x.measureText(l).width<=w))break}return{lines,fs}}
-function cardTex(t,o={}){const W=o.w||512,H=o.h||256,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- x.fillStyle=o.bg||'#ffffff';x.strokeStyle=o.bd||'#5b23b8';x.lineWidth=12;x.beginPath();x.roundRect(6,6,W-12,H-12,36);x.fill();x.stroke();
- x.fillStyle=o.fg||'#1d1230';x.textAlign='center';x.textBaseline='middle';const{lines,fs}=wrapTxt(x,t,W-64,H-48);const lh=fs*1.18;lines.forEach((l,i)=>x.fillText(l,W/2,H/2+(i-(lines.length-1)/2)*lh));
+function cardTex(t,o={}){const K=2,W=(o.w||512)*K,H=(o.h||256)*K,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.scale(K,K);const W0=W/K,H0=H/K;
+ x.fillStyle=o.bg||'#ffffff';x.strokeStyle=o.bd||'#5b23b8';x.lineWidth=12;x.beginPath();x.roundRect(6,6,W0-12,H0-12,36);x.fill();x.stroke();
+ x.fillStyle=o.fg||'#1d1230';x.textAlign='center';x.textBaseline='middle';const{lines,fs}=wrapTxt(x,t,W0-36,H0-28);const lh=fs*1.18;lines.forEach((l,i)=>x.fillText(l,W0/2,H0/2+(i-(lines.length-1)/2)*lh));
  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;return tx}
 function emoTex(e){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='100px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,64,72);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 function label(t,w,h,o){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:cardTex(t,o),transparent:true}));return m}
