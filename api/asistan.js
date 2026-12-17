@@ -50,8 +50,8 @@ Site hakkında: KültürSense, TÜBİTAK 2204-A kapsamında Değerler Eğitimi a
 
 // Yaşa göre konuşma ayarı
 const AGE = {
-  '56': '\nŞu an 5-6 yaşında, okuma yazmayı yeni öğrenen bir çocukla konuşuyorsun. Cevabın sesli okunacak: en fazla 2 çok kısa cümle yaz, çok basit kelimeler kullan, zor terim kullanma. Neşeli ol, arada "hu hu" diyebilirsin. Bilmece isterse kolay bir bilmece sor.',
-  '79': '\nŞu an 7-9 yaşında bir çocukla konuşuyorsun. Cevabın sesli okunacak: en fazla 2-3 kısa cümle yaz, basit kelimeler kullan, eğlenceli ol.',
+  '56': '\nŞu an 5-6 yaşında, okuma yazmayı yeni öğrenen bir çocukla konuşuyorsun. Cevabın sesli okunacak: en fazla 2 çok kısa cümle yaz, çok basit kelimeler kullan, zor terim kullanma. Çok tatlı ve komik ol: sevimli benzetmeler yap (örneğin "tüylerim diken diken oldu", "gözlerim fıldır fıldır"), arada "hu hu" de, küçük baykuş şakaları yap. Çocuğu övmeyi unutma. Bilmece isterse kolay bir bilmece sor.',
+  '79': '\nŞu an 7-9 yaşında bir çocukla konuşuyorsun. Cevabın sesli okunacak: en fazla 2-3 kısa cümle yaz, basit kelimeler kullan, tatlı ve komik ol: arada küçük baykuş şakaları ve sevimli benzetmeler yap, "hu hu" diyebilirsin.',
   '1014': ''
 };
 

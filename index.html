@@ -1410,19 +1410,38 @@ $('cards').innerHTML=T.map(([a,b,c])=>`<div class="term"><h3>${a}</h3><p>${b}</p
 let FAC=null;const fac=()=>{try{FAC=FAC||new (window.AudioContext||window.webkitAudioContext)();if(FAC.state==='suspended')FAC.resume();return FAC}catch(e){return null}};
 const fx=(kind)=>{const a=fac();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(0,t);
  const env=(st,d,v)=>{g.gain.linearRampToValueAtTime(v,t+st+.02);g.gain.linearRampToValueAtTime(0,t+st+d)};
- if(kind==='hoot'){o.type='sine';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(380,t+.18);o.frequency.setValueAtTime(560,t+.24);o.frequency.exponentialRampToValueAtTime(400,t+.44);env(0,.18,.22);g.gain.linearRampToValueAtTime(.22,t+.26);g.gain.linearRampToValueAtTime(0,t+.46);o.start(t);o.stop(t+.5)}
+ if(kind==='hoot'){o.type='triangle';const lf=a.createOscillator(),lg=a.createGain();lf.frequency.value=7;lg.gain.value=9;lf.connect(lg);lg.connect(o.frequency);lf.start(t);lf.stop(t+.5);[[0,760,620],[.22,820,640]].forEach(([d,f1,f2])=>{o.frequency.setValueAtTime(f1,t+d);o.frequency.exponentialRampToValueAtTime(f2,t+d+.17);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.13,t+d+.04);g.gain.linearRampToValueAtTime(0,t+d+.18)});o.start(t);o.stop(t+.45)}
  else if(kind==='yay'){o.type='triangle';[523,659,784,1046].forEach((f,k)=>o.frequency.setValueAtTime(f,t+k*.09));env(0,.42,.2);o.start(t);o.stop(t+.45)}
  else if(kind==='boing'){o.type='square';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(90,t+.35);g.gain.linearRampToValueAtTime(.08,t+.02);g.gain.linearRampToValueAtTime(0,t+.38);o.start(t);o.stop(t+.4)}
  else{o.type='sine';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(900,t+.15);env(0,.17,.15);o.start(t);o.stop(t+.2)}};
-let FV=null;const pickV=()=>{if(FV||!window.speechSynthesis)return FV;const vs=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));FV=vs.find(v=>/female|kadın|yelda|filiz|seda|emel/i.test(v.name))||vs[0]||null;return FV};
-window.__fun=u=>{u.lang='tr-TR';const v=pickV();if(v)u.voice=v;u.pitch=1.75;u.rate=1.05;return u};window.__fx=fx;
+let FV=null;const pickV=()=>{if(FV||!window.speechSynthesis)return FV;const vs=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));if(!vs.length)return null;
+ const sc=v=>{const n=v.name;let x=0;if(/natural|neural|online|premium|enhanced/i.test(n))x+=6;if(/google/i.test(n))x+=3;if(/female|kadın|emel|seda|yelda|filiz|selin|ece|damla|aylin|nur/i.test(n))x+=3;if(/male\b|ahmet|tolga|cem|erkek/i.test(n))x-=4;if(v.localService===false)x+=1;return x};
+ FV=vs.slice().sort((a,b)=>sc(b)-sc(a))[0];return FV};
+if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{FV=null});
+window.__fun=u=>{u.lang='tr-TR';const v=pickV();if(v)u.voice=v;u.pitch=1.45;u.rate=1.03;return u};window.__fx=fx;
 let tts=null;const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
 const canSpeak=()=>!!(tts||synth);
 async function speak(text){
  if(tts){try{await tts.speak(text,{language:'tr'})}catch(e){if(e&&e.code==='not_granted'){tts=null;updSpk()}}return}
- if(synth){synth.cancel();fx('hoot');const u=__fun(new SpeechSynthesisUtterance(text)),k=++SPK;setTimeout(()=>{if(k===SPK)synth.speak(u)},380)}
+ if(synth)cute(text)
 }
 let SPK=0;function stopSpeak(){SPK++;try{tts&&tts.stop()}catch(e){}synth&&synth.cancel()}
+/* Sağduyu’nun tatlı sesi: emojisiz, cümle cümle, cümleye göre neşeli tonlama */
+const EMO=/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{200D}\u{20E3}\u{1F3FB}-\u{1F3FF}]/gu;
+const cleanSay=t=>String(t||'').replace(EMO,' ').replace(/[◀▶›•→←★☆✓✔×#*_“”"]/g,' ').replace(/…/g,'.').replace(/\bhu hu\b/gi,'huu huu').replace(/\s+/g,' ').trim();
+let SUNL=false,lastHoot=0;
+function cute(text,o={}){const t=cleanSay(text);const end=()=>{o.onend&&o.onend()};if(!synth||!t){end();return}
+ const k=++SPK;synth.cancel();
+ const parts=(t.match(/[^.!?]+[.!?]*/g)||[t]).map(x=>x.trim()).filter(x=>/[\p{L}\p{N}]/u.test(x));if(!parts.length){end();return}
+ const go=()=>{if(k!==SPK){end();return}try{synth.resume()}catch(e){}
+  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='tr-TR';const v=pickV();if(v)u.voice=v;
+   const ex=/!$/.test(p),q=/\?$/.test(p),j=Math.random()*.08-.04;
+   u.pitch=(q?1.58:ex?1.52:1.42)+j;u.rate=ex?1.08:q?1:1.03;u.volume=1;
+   if(i===parts.length-1){u.onend=end;u.onerror=end}synth.speak(u)})};
+ const hoot=o.hoot!==false&&Date.now()-lastHoot>8000;
+ if(!SUNL){SUNL=true;if(hoot){lastHoot=Date.now();fx('hoot')}go();return}
+ if(hoot){lastHoot=Date.now();fx('hoot');setTimeout(go,420)}else go()}
+window.__cute=cute;
 function updSpk(){document.querySelectorAll('.spk,.say,.spk2').forEach(b=>b.hidden=!canSpeak())}
 
 /* ---------- quiz ---------- */
@@ -1594,7 +1613,7 @@ const MPR=['Süpersin','Yaşasın','Vay canına','Bravo','Harikasın'],NUM=['bir
 function say(t){if(canSpeak())speak(t)}window.__say=say;
 function sayW(t){return new Promise(r=>{let ok=0;const done=()=>{if(!ok){ok=1;r()}};setTimeout(done,Math.min(7000,1200+t.length*60));
  if(tts){tts.speak(t,{language:'tr'}).then(()=>setTimeout(done,250)).catch(()=>{});return}
- if(synth){synth.cancel();const u=__fun(new SpeechSynthesisUtterance(t));u.rate=1;u.onend=()=>setTimeout(done,250);synth.speak(u)}})}
+ if(synth)cute(t,{hoot:false,onend:()=>setTimeout(done,250)})})}
 function mstkDraw(){$('stk').innerHTML=mstk.length?`<p>Çıkartmaların 🎁 ${mstk.length}</p><div>${mstk.map(e=>`<span>${e}</span>`).join('')}</div>`:'<p>Oyunu bitir, çıkartma kap! ⭐</p>'}
 const MG=[
  {e:'🤖',t:'Makineyi bul',c:'#cfe3ff',run:gMak},
@@ -2454,8 +2473,7 @@ sug.addEventListener('click',()=>stopSpeak(),true);
 /* Sesli sohbet: mikrofon ve eller serbest konuşma modu */
 function speakWait(t){return new Promise(res=>{let ok=0;const fin=()=>{if(!ok){ok=1;res()}};
  if(tts){speak(t).then(fin,fin);return}if(!synth){fin();return}
- synth.cancel();fx('hoot');const u=__fun(new SpeechSynthesisUtterance(t)),k=++SPK;u.onend=fin;u.onerror=fin;
- setTimeout(()=>{if(k===SPK)synth.speak(u);else fin()},380);setTimeout(fin,4500+t.length*110)})}
+ cute(t,{onend:fin});setTimeout(fin,4500+t.length*110)})}
 (()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('cmic'),tb=$('ctalk'),st=$('tstat');if(!SR||!mic)return;mic.hidden=false;
  let rec=null,talk=false,miss=0,micOk=false;
  const ua=navigator.userAgent,IOS=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),SAF=/Safari/.test(ua)&&!/Chrome|CriOS|Edg|FxiOS/.test(ua);
@@ -2633,7 +2651,7 @@ const FAV={
   ['📱','Sosyal medya','Akışında gördüğün videoları bir algoritma seçer. Hep aynı şeyleri görüyorsan farklı kaynaklara da bak.'],
   ['🏀','Spor','Kulüpler oyuncuların performansını yapay zekâyla inceliyor. Ama takım ruhunu hiçbir veri ölçemez.'],
   ['🏛️','Tarih','Göbeklitepe 11 bin yıldan daha eski. Yapay zekâ böyle bir bilgiyi yanlış söylerse güvenilir bir kaynaktan kontrol et.']]}};
-const talk=(t,on)=>{if(!on||!window.speechSynthesis)return;speechSynthesis.cancel();const u=window.__fun?__fun(new SpeechSynthesisUtterance(t)):new SpeechSynthesisUtterance(t);u.lang='tr-TR';window.__fx&&__fx('hoot');setTimeout(()=>speechSynthesis.speak(u),380)};
+const talk=(t,on)=>{if(!on||!window.speechSynthesis)return;if(window.__cute){__cute(t);return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';speechSynthesis.speak(u)};
 for(const id in FAV){const sec=document.getElementById(id);const w=sec&&sec.querySelector('.wrap');if(!w)continue;const f=FAV[id];
  const box=document.createElement('div');box.className='fav';
  box.innerHTML='<h3>'+f.t+'</h3><p>'+f.d+'</p><div class="fl"></div><div class="fs" aria-live="polite"></div>';
