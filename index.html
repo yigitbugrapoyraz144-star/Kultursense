@@ -764,6 +764,62 @@ header{display:none!important}
 .tile .ti{align-self:stretch}
 .tile .tbar{display:block;height:10px;border-radius:6px;background:#ece6fb;margin-bottom:6px;overflow:hidden}
 .tile .tbar i{display:block;height:100%;min-width:10px;border-radius:6px;background:linear-gradient(90deg,#ffcd3c,#ff9a3c)}
+.yzs{position:relative;padding:20px;border-radius:24px;background:linear-gradient(180deg,#d9ecff 0%,#efe6ff 100%);overflow:hidden}
+.yzs::before,.yzs::after{content:"";position:absolute;background:#fff;opacity:.7;border-radius:40px;pointer-events:none}
+.yzs::before{width:140px;height:40px;top:18px;right:8%;box-shadow:40px -14px 0 -4px #fff}
+.yzs::after{width:100px;height:30px;bottom:24px;left:4%;opacity:.45}
+.yzstars{position:relative;z-index:1;display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.yzstars i{width:26px;height:26px;background:#cfc4ec;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.yzstars i.c{background:#a58bf0;animation:yzp 1s ease-in-out infinite alternate}
+.yzstars i.y{background:#ffc21a}
+.yzstars i.n{background:#ff8fa0}
+@keyframes yzp{to{transform:scale(1.2)}}
+.yzhead{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.yzowl{width:84px;height:84px;flex:none;animation:yzb 2.4s ease-in-out infinite}
+@keyframes yzb{50%{transform:translateY(-6px) rotate(-3deg)}}
+.yzb{position:relative;margin:0!important;background:#fff;border-radius:20px;padding:14px 20px;font:700 clamp(20px,2.4vw,28px)/1.3 "Baloo 2",sans-serif;color:#1d1230;box-shadow:0 4px 0 #c9b8f5}
+.yzb::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:14px solid #fff;border-left:0}
+.yzb b{color:#5b23b8}
+.yzs .yzg{position:relative;z-index:1;gap:18px}
+.yzs .yzc{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:56px 22px 22px;margin-top:30px;border:0;border-radius:22px;font-size:clamp(17px,1.6vw,20px);line-height:1.5;box-shadow:0 6px 0 rgba(29,18,48,.12);transition:transform .15s,box-shadow .15s}
+.yzs .yz0{background:#fff7d6}
+.yzs .yz1{background:#e3f7ec}
+.yzs .yzc:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 10px 0 rgba(29,18,48,.12)}
+.yzs .yzc:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(29,18,48,.12)}
+.yzs .yzav{position:absolute;top:-30px;left:50%;margin-left:-34px;width:68px;height:68px;border-radius:50%;background:#fff;border:4px solid #5b23b8;display:grid;place-items:center;font:800 34px/1 "Baloo 2",sans-serif;color:#5b23b8}
+.yzs .yzav svg{width:52px;height:52px}
+.yzs .yzav.on{animation:yzr .4s ease-out}
+@keyframes yzr{0%{transform:scale(.4) rotate(-30deg)}70%{transform:scale(1.15)}100%{transform:none}}
+.yzs .yzl{position:absolute;top:14px;left:16px;margin:0;width:34px;height:34px}
+.yzs .yz1 .yzl{background:#1f8a5b}
+.yzs .yz0 .yzl{background:#d08a00}
+.yzs .yzc.r{background:#c9f2da;box-shadow:0 0 0 4px #2f9e5b,0 6px 0 rgba(29,18,48,.12)}
+.yzs .yzc.w{background:#ffd9df;box-shadow:0 0 0 4px #d62f4b,0 6px 0 rgba(29,18,48,.12);animation:yzw .35s}
+@keyframes yzw{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.yzs .yzf{position:relative;z-index:1;margin-top:18px;padding:16px 20px;border-radius:18px;font-size:clamp(17px,1.6vw,20px);background:#fff}
+.yzs .yzf.ok{background:#fff;box-shadow:inset 6px 0 0 #2f9e5b}
+.yzs .yzf.no{background:#fff;box-shadow:inset 6px 0 0 #d62f4b}
+@media(max-width:640px){.yzowl{width:60px;height:60px}.yzs{padding:14px}}
+@media (prefers-reduced-motion:reduce){.yzowl,.yzstars i.c,.yzs .yzav.on,.yzs .yzc.w{animation:none}}
+.yzs{min-height:calc(100dvh - 150px);display:flex;flex-direction:column;justify-content:center}
+#abody.quiz{position:relative;padding:24px;border-radius:24px;background:linear-gradient(180deg,#d9ecff 0%,#efe6ff 100%);display:flex;flex-direction:column;justify-content:center}
+#abody.quiz>.qhead{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+#abody.quiz>.qhead svg{width:80px;height:80px;flex:none;animation:yzb 2.4s ease-in-out infinite}
+#abody.quiz>.qhead .q{position:relative;margin:0;background:#fff;border-radius:20px;padding:14px 20px;font:700 clamp(19px,2.2vw,26px)/1.35 "Baloo 2",sans-serif;color:#1d1230;box-shadow:0 4px 0 #c9b8f5}
+#abody.quiz>.qhead .q::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:14px solid #fff;border-left:0}
+#abody.quiz .opt{min-height:64px;padding:14px 18px;margin-bottom:12px;border:0;border-radius:18px;font-size:clamp(17px,1.6vw,20px);background:#fff;color:#1d1230;box-shadow:0 5px 0 rgba(29,18,48,.12);transition:transform .15s,box-shadow .15s}
+#abody.quiz .opt:nth-child(4n+1){background:#fff7d6}
+#abody.quiz .opt:nth-child(4n+2){background:#e3f7ec}
+#abody.quiz .opt:nth-child(4n+3){background:#ffe6ea}
+#abody.quiz .opt:nth-child(4n+4){background:#e2ecff}
+#abody.quiz .opt:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 8px 0 rgba(29,18,48,.12)}
+#abody.quiz .opt:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(29,18,48,.12)}
+#abody.quiz .opt>span:first-child{width:38px;height:38px;border-radius:50%;background:#5b23b8;color:#fff;font-weight:800}
+#abody.quiz .opt.ok{box-shadow:0 0 0 4px #2f9e5b,0 5px 0 rgba(29,18,48,.12)}
+#abody.quiz .opt.no{box-shadow:0 0 0 4px #d62f4b,0 5px 0 rgba(29,18,48,.12)}
+#abody.quiz .fb{background:#fff;border:0;border-radius:18px;font-size:clamp(17px,1.6vw,20px);padding:16px 20px}
+@media(max-width:640px){#abody.quiz{padding:14px}#abody.quiz>.qhead svg{width:56px;height:56px}}
+@media (prefers-reduced-motion:reduce){#abody.quiz>.qhead svg{animation:none}}
 </style>
 </head>
 <body>
@@ -1812,13 +1868,14 @@ function runTest(kind){const ord=TQ.map((x,i)=>i),ans=[];let i=0;anext.hidden=tr
 
 /* insan mı, yapay zekâ mı */
 const YZ=[['Dün dedemle bahçede domates topladık, ellerimiz toprak oldu ama çok güldük.','Domates, besleyici değeri yüksek ve birçok yemekte kullanılan çok yönlü bir sebzedir.',1,'Yapay zekâ yazıları çoğu zaman genel bilgi verir; içinde kişisel bir anı yoktur.'],['Kapadokya, eşsiz doğal güzellikleri ve zengin tarihiyle ziyaretçilerine unutulmaz bir deneyim sunan büyüleyici bir bölgedir.','Kapadokya’da balona binemedik çünkü rüzgâr çıktı. Ben de biraz üzüldüm.',0,'Çok süslü ve reklam gibi genel cümleler yapay zekânın ipucu olabilir.'],['Nasreddin Hoca 1850 yılında İstanbul’da doğmuş ünlü bir ressamdır.','Nasreddin Hoca’nın fıkralarını en çok babaannem anlatır.',0,'Yapay zekâ bazen kendinden emin bir şekilde bilgi uydurur. Nasreddin Hoca ressam değildir.'],['Kedim sabah yüzümü yalayarak beni uyandırdı. Okula geç kalıyordum.','Kediler bağımsız yapıları ve sevimli davranışlarıyla dünya çapında sevilen evcil hayvanlardır.',1,'Gerçek bir yaşanmışlık yerine herkesin bildiği genel bilgiler yazılmış.'],['Ödevimi bitirdim ama matematikte bir soruyu anlamadım, yarın öğretmenime soracağım.','Elbette! İşte matematik ödevin için adım adım çözüm: Birinci adım…',1,'“Elbette! İşte…” gibi kalıplar yapay zekâ cevaplarında çok görülür.'],['Ebru sanatı; sabır, yaratıcılık ve estetiğin mükemmel uyumunu yansıtan, nesilden nesile aktarılan değerli bir mirastır.','Okulda ebru yaptık. İlk denemede boyam suya batıp gitti, ikincisinde lale çıktı.',0,'Kusursuz ama kimseye ait olmayan süslü cümleler yapay zekânın ipucu olabilir.'],['Bugün maçta gol attım ama ayakkabımın bağı çözüldüğü için az kalsın düşüyordum.','Futbol; takım çalışmasını, disiplini ve fiziksel sağlığı destekleyen, dünyanın en popüler sporlarından biridir.',1,'Kişisel deneyim yok, ansiklopedi gibi genel bir anlatım var.'],['Bir yapay zekâ modeli olarak duygularım yok ama bu konuda sana yardımcı olabilirim.','Bu sabah çok uykum vardı. Kahvaltıda annem simit aldı.',0,'Bazen yapay zekâ kendini ele verir: “Bir yapay zekâ modeli olarak…”']];
-function openYZ(){fsGo();wide(1);const qs=shuffle(YZ).slice(0,6);let i=0,ok=0;aOpen('İnsan mı, yapay zekâ mı?','');
+const YZROB='<svg viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="26" rx="8" fill="#7a5cff"/><rect x="13" y="20" width="22" height="11" rx="4" fill="#e9e2ff"/><circle cx="19" cy="25.5" r="2.6" fill="#1d1230"/><circle cx="29" cy="25.5" r="2.6" fill="#1d1230"/><path d="M24 14V8" stroke="#7a5cff" stroke-width="3"/><circle cx="24" cy="7" r="3.5" fill="#ffcd3c"/></svg>',YZKID='<svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="14" fill="#f3c19d"/><path d="M10 23q1-15 14-15t14 15q-5-8-14-7t-14 7z" fill="#5a3825"/><circle cx="19" cy="26" r="2.2" fill="#1d1230"/><circle cx="29" cy="26" r="2.2" fill="#1d1230"/><path d="M19 32q5 4 10 0" stroke="#1d1230" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+function openYZ(){fsGo();wide(1);const qs=shuffle(YZ).slice(0,6),res=[];let i=0,ok=0;aOpen('İnsan mı, yapay zekâ mı?','');
  const show=()=>{if(i>=qs.length){EXTRA.yzBest=Math.max(EXTRA.yzBest||0,ok);xsave();logA({k:'oyun',g:'İnsan mı, yapay zekâ mı?',end:Math.round(ok/6*100)});dEvent('yz');tilesDraw();renderAdv();
    abody.innerHTML=`<div class="story"><svg aria-hidden="true"><use href="#owl"/></svg><p>${ok}/6 doğru. İpuçlarını hatırla: kişisel anı yoksa, cümleler çok genel ve süslüyse, kendinden emin ama yanlış bilgi varsa ya da “Elbette! İşte…” diye başlıyorsa yapay zekâ yazmış olabilir. Yine de emin olmanın en iyi yolu kaynağa bakmaktır.</p></div>`;vsay(abody.textContent);
    anext.textContent='Yeniden oyna';anext.hidden=false;anext.onclick=openYZ;aalt.textContent='Kapat';aalt.hidden=false;aalt.onclick=()=>adlg.close();return}
   const q=qs[i];$('as').textContent=`${i+1} / 6`;anext.hidden=true;aalt.hidden=true;
-  abody.innerHTML=`<p class="q">Hangisini yapay zekâ yazmış olabilir?</p><div class="yzg">${[0,1].map(k=>`<button class="yzc" type="button" data-k="${k}"><span class="yzl">${k?'B':'A'}</span>${esc(q[k])}</button>`).join('')}</div><p class="yzf" id="yzf"></p>`;vsay('Hangisini yapay zekâ yazmış olabilir? A: '+q[0]+' B: '+q[1]);
-  abody.querySelectorAll('.yzc').forEach(b=>b.onclick=()=>{if(abody.querySelector('.yzc.r'))return;const k=+b.dataset.k,right=k===q[2];if(right)ok++;
+  abody.innerHTML=`<div class="yzs"><div class="yzstars" aria-label="${ok} doğru">${qs.map((x,j)=>`<i class="${j<i?(res[j]?'y':'n'):j===i?'c':''}"></i>`).join('')}</div><div class="yzhead"><svg class="yzowl" aria-hidden="true"><use href="#owl"/></svg><p class="q yzb">Hangisini <b>yapay zekâ</b> yazmış olabilir?</p></div><div class="yzg">${[0,1].map(k=>`<button class="yzc yz${k}" type="button" data-k="${k}"><span class="yzav" aria-hidden="true">?</span><span class="yzl">${k?'B':'A'}</span><span class="yzt">${esc(q[k])}</span></button>`).join('')}</div><p class="yzf" id="yzf"></p></div>`;vsay('Hangisini yapay zekâ yazmış olabilir? A: '+q[0]+' B: '+q[1]);
+  abody.querySelectorAll('.yzc').forEach(b=>b.onclick=()=>{if(abody.querySelector('.yzc.r'))return;const k=+b.dataset.k,right=k===q[2];if(right)ok++;res[i]=right;abody.querySelectorAll('.yzc').forEach((c,j)=>{const av=c.querySelector('.yzav');av.innerHTML=j===q[2]?YZROB:YZKID;av.classList.add('on')});const st=abody.querySelectorAll('.yzstars i')[i];st.className=right?'y':'n';
    abody.querySelectorAll('.yzc')[q[2]].classList.add('r');if(!right)b.classList.add('w');
    logA({k:'oyun',g:'İnsan mı, yapay zekâ mı?',q:q[q[2]].slice(0,70)+'…',ok:right,c:`${q[2]?'B':'A'} metni`,fb:q[3]});
    $('yzf').innerHTML=`<b>${right?'Doğru.':'Bu sefer olmadı.'}</b> ${esc(q[3])}`;$('yzf').className='yzf '+(right?'ok':'no');vsay((right?'Doğru. ':'Bu sefer olmadı. ')+q[3]);
@@ -2378,6 +2435,10 @@ const fly=()=>{if(document.hidden||rm){setTimeout(fly,3000);return}
 addEventListener('resize',()=>{x=Math.min(x,innerWidth-140);y=Math.min(y,innerHeight-140);place()});
 setTimeout(fly,2000);
 })();
+</script>
+<script>
+(()=>{const ab=document.getElementById('abody');if(!ab)return;const fix=()=>{const q=[...ab.children].find(c=>c.matches&&c.matches('p.q'));const has=q&&ab.querySelector('.opt');ab.classList.toggle('quiz',!!has);if(has&&!(q.parentElement.classList.contains('qhead'))){const h=document.createElement('div');h.className='qhead';h.innerHTML='<svg aria-hidden="true"><use href="#owl"/></svg>';q.before(h);h.append(q)}else if(!has&&ab.querySelector(':scope>.qhead .opt')===null&&!ab.querySelector('.opt'))ab.classList.remove('quiz')};
+ new MutationObserver(()=>{if(ab.querySelector(':scope>.qhead')){ab.classList.toggle('quiz',!!ab.querySelector('.opt'));return}fix()}).observe(ab,{childList:true})})();
 </script>
 </body>
 </html>
