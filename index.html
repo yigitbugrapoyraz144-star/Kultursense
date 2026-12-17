@@ -949,6 +949,37 @@ details.mgel[open] summary{margin-bottom:8px}
 .cert .crib::before{left:-18px;border-left-color:transparent}
 .cert .crib::after{right:-18px;border-right-color:transparent}
 .cert .cslo{color:#5b23b8!important;font-weight:700;font-size:18px;margin:8px auto;max-width:520px}
+
+/* Yıldız Öğrenciler panosu */
+.swall{margin-top:24px;border-radius:24px;padding:20px 22px;background:linear-gradient(135deg,#3b1d8f,#5b2fc4);color:#fff;box-shadow:0 6px 0 #2a1470}
+.swall .swh{display:flex;align-items:center;gap:14px}
+.swall .swh svg{flex:none}
+.swall h3{margin:0;font:700 clamp(20px,2.4vw,28px)/1.2 "Baloo 2",sans-serif;color:#ffcd3c}
+.swall .swh p{margin:4px 0 0;font-size:17px;color:#efe8ff}
+.swall .swl{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.swall .swl li{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;color:#1d1230;border-radius:16px;padding:12px 8px;border:3px solid #ffcd3c;text-align:center}
+.swall .swl li.new{animation:swin .6s ease-out}
+.swall .se{font-size:34px;line-height:1}
+.swall .swl b{font:700 20px/1.2 "Baloo 2",sans-serif;word-break:break-word}
+.swall .swl small{color:#6a5a8a;font-size:13px}
+.swall .swn{margin:12px 0 0;font-size:13px;color:#d9ccff}
+.swall .swn button{background:none;border:0;color:#ffcd3c;text-decoration:underline;font:inherit;cursor:pointer;padding:4px}
+@keyframes swin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.cadd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:12px}
+.cadd label{flex:1 1 220px;display:flex;flex-direction:column;gap:4px;font-weight:600}
+.cadd .btn{min-height:48px}
+.cadd p{flex-basis:100%;margin:0}
+@media (prefers-reduced-motion:reduce){.swall .swl li.new{animation:none}}
+
+.swall .swl{grid-template-columns:1fr;gap:8px;counter-reset:none}
+.swall .swl li{flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 16px;text-align:left}
+.swall .swl li:nth-child(1){background:#fff6d6}.swall .swl li:nth-child(2){background:#f1f1f6}.swall .swl li:nth-child(3){background:#fbeee3}
+.swall .swl li.ex{border-color:#d9ccff;border-style:dashed}
+.swall .rk{flex:none;width:40px;text-align:center;font:700 24px/1 "Baloo 2",sans-serif;color:#5b23b8}
+.swall .swl b{flex:1}
+.swall .swl b em{font-style:normal;font-size:12px;font-weight:600;color:#7a6aa0;background:#efe9ff;border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:6px}
+.swall .ss{flex:none;font:700 18px/1 "Baloo 2",sans-serif;color:#b07800}
+@media (min-width:900px){.swall .swl{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1082,6 +1113,7 @@ details.mgel[open] summary{margin-bottom:8px}
         <p>Kahramanını seç, oyunları sırayla geç, finalde sertifikanı kap! 🏆</p>
       </div>
       <ol class="path" id="path"></ol>
+      <div class="swall" id="swall" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -1917,12 +1949,31 @@ function showCert(n){
  const h=heroI!=null?HEROES[heroI]:DEFH,d=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
  $('as').textContent=n!=null?`${n} / 10 doğru`:'';adots.innerHTML='';
  abody.innerHTML=`<div class="cert"><div class="cstar" aria-hidden="true">⭐ ⭐ ⭐</div><div class="cowl"><svg width="84" height="84" aria-hidden="true"><use href="#owl"/></svg><span class="big-e" aria-hidden="true">${h[0]}</span></div><p>KültürSense</p><h3>Dijital Rehber Sertifikası</h3><div class="crib">Akıllı Baykuş’un Yıldız Öğrencisi</div><div class="nm" id="cname"></div><p class="cslo">Hu hu! Artık Sağduyu’nun yıldız öğrencisisin. Yapay zekâyı akıllıca, kültürünü gururla kullan! 🦉⭐</p><p>${adv.done.length===10?'10 oyunu ve Büyük Final’i':'Büyük Final’i'} başarıyla tamamladı.<br>Kahramanı: ${esc(h[1])} · ${esc(d)}</p></div>
- <label class="noprint">Sertifikadaki ad (isteğe bağlı, hiçbir yere kaydedilmez)<input class="namei" id="cin" maxlength="40" autocomplete="off"></label>`;
- $('cin').oninput=e=>{$('cname').textContent=e.target.value};if(window.__say)setTimeout(()=>__say('Hu hu! Tebrikler! Artık akıllı baykuşun yıldız öğrencisisin!'),400);
+ <div class="noprint cadd"><label>Adını yaz (sadece adın, soyadı yazma)<input class="namei" id="cin" maxlength="24" autocomplete="off" placeholder="Örnek: Ayşe"></label><button type="button" class="btn p" id="cadd">⭐ Adımı panoya yaz</button><p class="small" id="cmsg">Adın sertifikaya ve bu cihazdaki Yıldız Öğrenciler panosuna yazılır.</p></div>`;
+ $('cin').oninput=e=>{$('cname').textContent=e.target.value};
+ $('cadd').onclick=()=>{const nm=$('cin').value.trim().replace(/\s+/g,' ');if(!nm){$('cmsg').textContent='Önce adını yaz, sonra bas. 🙂';$('cin').focus();return}
+  if(!SW.some(x=>x.n===nm&&x.d===d)){SW.push({n:nm,e:h[0],d,s:Object.values(adv.stars||{}).reduce((a,b)=>a+(+b||0),0),f:n==null?null:n});if(SW.length>60)SW=SW.slice(-60);store(SWK,SW);drawWall()}
+  $('cadd').disabled=true;$('cadd').textContent='✅ Panoya yazıldı';$('cmsg').textContent='Tebrikler '+nm+'! Adın Yıldız Öğrenciler panosunda. 🎉';
+  if(window.__say)__say('Hu hu! Tebrikler '+nm+'! Adın yıldız öğrenciler panosuna yazıldı!')};if(window.__say)setTimeout(()=>__say('Hu hu! Tebrikler! Artık akıllı baykuşun yıldız öğrencisisin!'),400);
  aalt.textContent=n==null?'Finali yeniden oyna':'Kapat';aalt.hidden=false;aalt.onclick=()=>n==null?startFinal():adlg.close();
  anext.textContent='Yazdır';anext.hidden=false;anext.onclick=()=>{document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)};
 }
-renderAdv();render();
+/* ---------- Yıldız Öğrenciler panosu (sadece bu cihazda) ---------- */
+const SWK='kultursense-yildizlar';let SW=load(SWK,[]);if(!Array.isArray(SW))SW=[];
+const SXK='kultursense-yildiz-ornek',SHK='kultursense-yildiz-ornek-gizli';
+let SX=load(SXK,null);
+if(!Array.isArray(SX)){const NM=['Elif','Yusuf','Zeynep','Ömer','Defne','Mert','Ecrin','Kerem','Asel','Emir','Nehir','Aras','Duru','Çınar','Lina','Efe','Mira','Alparslan','Ela','Göktuğ'];
+ const pool=NM.slice().sort(()=>Math.random()-.5).slice(0,8);SX=pool.map(n=>({n,e:HEROES[Math.floor(Math.random()*HEROES.length)][0],s:12+Math.floor(Math.random()*18),f:7+Math.floor(Math.random()*4),x:1}));store(SXK,SX)}
+let SHIDE=!!load(SHK,false);
+function drawWall(){const w=$('swall');if(!w)return;
+ const all=SW.map(x=>({...x,s:x.s==null?0:x.s})).concat(SHIDE?[]:SX).sort((a,b)=>(b.s-a.s)||((a.x?1:0)-(b.x?1:0))||((b.f||0)-(a.f||0)));
+ const top=all.slice(0,10),med=['🥇','🥈','🥉'];
+ w.innerHTML=`<div class="swh"><svg width="64" height="64" aria-hidden="true"><use href="#owl"/></svg><div><h3>🏆 Akıllı Baykuş’un Yıldız Öğrencileri</h3><p>${SW.length?`Finali geçenler yıldızlarına göre sıralandı. Sıradaki sen ol! ⭐`:'Finali geç, adın bu sıralamaya yazılsın! 🦉⭐'}</p></div></div>`
+ +(top.length?`<ol class="swl">${top.map((x,i)=>`<li class="${x.x?'ex':''}${!x.x&&x===SW[SW.length-1]?' new':''}"><span class="rk">${i<3?med[i]:(i+1)+'.'}</span><span class="se" aria-hidden="true">${x.e}</span><b>${esc(x.n)}${x.x?' <em>örnek</em>':''}</b><span class="ss">⭐ ${x.s}</span></li>`).join('')}</ol>`:'')
+ +`<p class="swn">Gerçek isimler sadece bu cihazda saklanır, internete gönderilmez.${SX.length?` “Örnek” yazan isimler deneme amaçlıdır. <button type="button" id="swex">${SHIDE?'Örnekleri göster':'Örnekleri gizle'}</button>`:''}${SW.length?' <button type="button" id="swclr">Gerçek listeyi temizle</button>':''}</p>`;
+ const c=$('swclr');if(c)c.onclick=()=>{if(confirm('Yıldız Öğrenciler listesi bu cihazdan silinsin mi?')){SW=[];store(SWK,SW);drawWall()}};
+ const ex=$('swex');if(ex)ex.onclick=()=>{SHIDE=!SHIDE;store(SHK,SHIDE);drawWall()}}
+renderAdv();render();drawWall();
 /* ---------- aile / öğretmen girişi ---------- */
 const ROLEN={aile:'Aile',ogretmen:'Öğretmen'};
 let users=load('kultursense-users',[]),me=null;
